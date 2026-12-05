@@ -11,15 +11,18 @@
 #columns(2)[
 	La programación moderna nos ha acostumbrado a trabajar detrás de múltiples capas de abstracción. Aunque estas capas nos permiten construir software rápidamente sin preocuparnos por los detalles del hardware, también pueden hacernos perder de vista los principios fundamentales de la máquina. Al aprender un lenguaje de bajo nivel como Rust, ignorar estos fundamentos ya no es una opción; comprender qué ocurre en la memoria y en el procesador no solo es necesario, sino indispensable para dominar el lenguaje.
 
-	Porque llego Rust?
+	#titulo_falso[¿Por qué llegó Rust?]
+	Las primeras computadoras, como la famosa ENIAC, se programaban conectando cables y moviendo interruptores. Después llegó el lenguaje ensamblador, que permitió escribir las instrucciones de la máquina con palabras legibles. Más tarde, lenguajes como Fortran (1957) y C (1972) acercaron el código a la forma en que pensamos las personas.
 
-	En un comienzo solo era una maquina cuya "programacion" era conectar y desconcetar cables la famosa ENIAC, con el tiempo surgieron los lenguages ensambladores que permitieron escribir instrucciones en un idioma mas comprensible acercando al programador el comportamiento de la maquina de forma legible.
+	Cada paso hizo más fácil programar, pero dejó una pregunta abierta: ¿quién cuida la memoria? Rust es una de las respuestas más recientes.
 
-	Esta primera evolucion  dio paso a una cadena de  avances y ideas que nos acercarian a rust como;
+	#en-simple[
+		La memoria es como un casillero compartido. Si alguien usa un casillero que ya fue entregado a otra persona, hay problemas. Rust revisa las reglas *antes* de que el programa funcione.
+	]
 
-	Fortan
-
-	Al comienzo unicamente era una computadora llamada eniac que programar era conecctar y desconcetar cables no llego hasta los lenguages de asembly que pudimos escribir en un idioma mas iterativo y compresnsivo
+	#a-fondo[
+		En C, usar memoria después de liberarla (_use-after-free_) es comportamiento indefinido. Rust lo rechaza en compilación mediante _ownership_ y _borrowing_, sin recolector de basura. Esa garantía aplica al código seguro; en bloques `unsafe` la responsabilidad vuelve a quien programa.
+	]
 
 	#titulo_falso[Historia]
   En 2006, Graydon Hoare llegó a su edificio y encontró el ascensor fuera de servicio por un fallo de software. Obligado a subir 21 pisos a pie, reflexionó sobre cómo muchos sistemas críticos seguían dependiendo de herramientas propensas a errores evitables.

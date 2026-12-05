@@ -264,3 +264,16 @@
     content[#texto]
   })
 }
+
+// ── Dos niveles de lectura ────────────────────────────────────
+#let caja-nivel(etiqueta, color, cuerpo) = block(
+  width: 100%,
+  inset: (left: 10pt, right: 8pt, y: 8pt),
+  stroke: (left: 3pt + color),
+  fill: color.lighten(93%),
+)[
+  #text(weight: "bold", fill: color)[#etiqueta] \
+  #cuerpo
+]
+#let en-simple(cuerpo) = caja-nivel("En simple", rgb("#2E7D5B"), cuerpo)
+#let a-fondo(cuerpo) = caja-nivel("A fondo", rgb("#2F5D8C"), cuerpo)

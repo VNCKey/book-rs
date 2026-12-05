@@ -1,155 +1,166 @@
-//-----------PORTADA A4 - VNCKEY "DIVIÉRTETE CON RUST" (La Tríada Borromeo Premium)-----------
+// Portada: galaxia espiral con figuras de física y matemática
+#set page(paper: "a4", margin: 0pt, fill: rgb("#030305"))
+#set text(font: "EB Garamond", fill: white)
+#let cols = (rgb("#CE422B"), rgb("#F5C07A"), rgb("#4B90D6"))
 
-#import "@preview/cetz:0.5.2": canvas, draw
+// Dibuja una polilínea; puntos en cm respecto al centro del arte
+#let linea(pts, s) = place(curve(stroke: s,
+  curve.move((pts.first().at(0) * 1cm, pts.first().at(1) * 1cm)),
+  ..pts.slice(1).map(p => curve.line((p.at(0) * 1cm, p.at(1) * 1cm)))))
 
-#set page(
-  paper: "a4",
-  margin: (inside: 0cm, outside: 0cm, top: 0cm, bottom: 0cm),
-)
 
-// Paleta de la Tríada de Rust (Refinada para alto contraste)
-#let c-black = rgb("#030305")
-#let c-rust = rgb("#CE422B")    // Ownership
-#let c-gold = rgb("#F5C07A")    // Borrowing
-#let c-blue = rgb("#4B90D6")    // Lifetimes
-#let c-white = rgb("#FFFFFF")
-#let sub-title = rgb("#f7d186")
+#let oro = rgb("#F5C07A")
+#let fino = 0.6pt + oro.transparentize(30%)
+#let tau = 2 * calc.pi
+#let curva(n, f, s: fino) = linea(range(n + 1).map(i => f(i / n)), s)
 
-// ============================================================
-// FONDO NEGRO PURO
-// ============================================================
-#place(top, rect(width: 100%, height: 100%, fill: c-black))
+// proyección de un punto 3D con dos giros fijos
+#let p3(cx, cy, e, (x, y, z)) = {
+  let (u, w) = (x * calc.cos(0.6) - z * calc.sin(0.6), x * calc.sin(0.6) + z * calc.cos(0.6))
+  let v = y * calc.cos(0.45) - w * calc.sin(0.45)
+  (cx + u * e, cy + v * e)
+}
 
-// ============================================================
-// MARCA VNCKEY (Branding Minimalista)
-// ============================================================
-#place(top + left, dx: 2.2cm, dy: 3cm)[
-  #text(size: 24pt, weight: "black", fill: c-white, tracking: 3pt, font: "EB Garamond")[VNCKey]
-]
+// centro: galaxia espiral (estrellas sobre brazos logarítmicos)
+#let azar(n) = calc.fract(calc.abs(calc.sin(n * 12.9898) * 43758.5453))
 
-#place(bottom + right, dx: -1cm, dy: -1cm)[
-  #text(size: 24pt, fill: c-white, tracking: 3pt, font: "EB Garamond")[Villanueva, Alex]
-]
+#let centro() = {
+  let (cx, cy) = (10.5, 18.5)
+  // disco inclinado y girado
+  let proy(r, a) = {
+    let (x, y) = (1.22 * r * calc.cos(a), 1.22 * r * calc.sin(a) * 0.52)
+    let g = -0.42
+    (cx + x * calc.cos(g) - y * calc.sin(g), cy + x * calc.sin(g) + y * calc.cos(g))
+  }
+  let punto((x, y), radio, color) = place(dx: x * 1cm - radio, dy: y * 1cm - radio,
+    circle(radius: radio, fill: color, stroke: none))
+  let tono = gradient.linear(white, cols.at(1), cols.at(0), cols.at(2))
 
-// ============================================================
-// TÍTULO PRINCIPAL (Composición de Impacto)
-// ============================================================
-#place(top + left, dx: 2.2cm, dy: 5.5cm)[
-  #stack(
-    dir: ttb,
-    spacing: 10pt,
-    text(
-      size: 48pt,
-      weight: "black",
-      fill: c-white,
-      font: "EB Garamond",
-      tracking: -2pt,
-    )[Software seguro],
+  // resplandor del núcleo
+  place(dx: (cx - 3.4) * 1cm, dy: (cy - 3.4) * 1cm, circle(radius: 3.4cm, stroke: none,
+    fill: gradient.radial((cols.at(1).transparentize(35%), 0%), (cols.at(0).transparentize(85%), 40%), (cols.at(0).transparentize(100%), 100%))))
 
-    text(
-      size: 72pt,
-      weight: "black",
-      fill: gradient.linear(c-rust, c-gold, angle: 10deg),
-      font: "EB Garamond",
-      tracking: -2pt,
-    )[Rust],
+  for i in range(5200) {
+    let t = azar(i + 1)
+    let r = 0.15 + 5.4 * calc.pow(t, 1.25)
+    let brazo = calc.rem(i, 2) * calc.pi
+    let ruido = (azar(i + 7000) + azar(i + 9000) - 1) * 0.75
+    let a = brazo + 2.7 * calc.ln(r + 0.35) + ruido
+    let radio = (0.12 + 0.55 * calc.pow(azar(i + 3000), 5)) * 1mm
+    punto(proy(r + (azar(i + 5000) - 0.5) * 0.35, a), radio, tono.sample(t * 100%).transparentize(10% + t * 35%))
+  }
+  // núcleo denso y halo disperso
+  for i in range(700) {
+    punto(proy(1.1 * calc.pow(azar(i + 11000), 1.8), azar(i + 13000) * tau), 0.18mm, rgb("#FFF1D6").transparentize(25%))
+  }
+  for i in range(350) {
+    punto(proy(6.2 * azar(i + 17000), azar(i + 19000) * tau), 0.1mm, white.transparentize(55%))
+  }
+}
 
-    v(25pt),
-    text(
-      size: 22pt,
-      weight: "bold",
-      fill: sub-title,
-      font: "EB Garamond",
-    )[Diviértete reescribiendo el mundo],
-  )
-]
+#let nodo(x, y, r, color: oro) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm,
+  circle(radius: r * 1cm, fill: color, stroke: none))
+#let aro(x, y, r, s: fino) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: s))
+#let ruta(..p) = linea(p.pos(), fino)
 
-#place(center + horizon, dx: 0cm, dy: 6.5cm)[
-  #canvas({
-    import draw: *
+#let satelites() = {
+  let (rust, _, azul) = cols
 
-    let s = 0.45cm
-
-    let proj(x, y, z) = {
-      let ax = 60deg
-      let az = 40deg
-      let rx = x * calc.cos(az) - y * calc.sin(az)
-      let ry = x * calc.sin(az) + y * calc.cos(az)
-      let f_y = ry * calc.cos(ax) + z * calc.sin(ax)
-      return (rx * s, f_y * s)
+  // 1. cono de luz (relatividad): pasado en naranja, futuro en azul
+  let (x, y, R, H) = (3.5, 13.5, 1.05, 1.25)
+  for (lado, color) in ((-1, azul), (1, rust)) {
+    for h in (0.34, 0.67, 1.0) {
+      curva(90, k => (x + h * R * calc.cos(k * tau), y + lado * h * H + h * 0.28 * calc.sin(k * tau)),
+        s: 0.6pt + color.transparentize(70% - h * 55%))
     }
+    for i in range(14) { let t = i / 14 * tau
+      linea(((x, y), (x + R * calc.cos(t), y + lado * H + 0.28 * calc.sin(t))), 0.35pt + color.transparentize(40%)) }
+  }
+  // línea de universo que cruza el presente
+  curva(60, k => { let v = 2 * k - 1; (x + 0.28 * calc.sin(v * 2.6), y - v * 1.55) }, s: 0.9pt + oro)
+  nodo(x, y, 0.08, color: white)
 
-    let n_total = 360 // Resolución longitudinal
-    let steps_v = 15 // Resolución del volumen (longitudinal)
-    let r_tube = 1.2 // Radio del cuerpo del anillo (Grosor 3D)
+  // 2. superficie de error y descenso del gradiente (IA)
+  let alto(u, v) = (0.55 * (u * u + v * v)
+    - 0.9 * calc.exp(-3 * (calc.pow(u - 0.35, 2) + calc.pow(v - 0.2, 2))))
+  let sup(u, v) = (17.5 + (u - v) * 0.82, 13.9 + (u + v) * 0.42 - alto(u, v) * 0.95)
+  let tono = gradient.linear(rust, oro, azul)
+  for i in range(13) {
+    let c = -1 + i / 6
+    let color = tono.sample(calc.abs(c) * 100%).transparentize(25%)
+    curva(40, k => sup(c, -1 + 2 * k), s: 0.45pt + color)
+    curva(40, k => sup(-1 + 2 * k, c), s: 0.45pt + color)
+  }
+  let paso = range(8).map(i => { let f = calc.pow(0.62, i); sup(0.35 - 1.2 * f, 0.2 + 0.7 * f * f) })
+  linea(paso, 0.8pt + white)
+  for (px, py) in paso { nodo(px, py, 0.055, color: white) }
 
-    // Función para dibujar un segmento de Toro 3D con luz especular
-    let draw_torus_segment(transform_fn, t_start, t_end, base_col) = {
-      let n_seg = int(n_total * calc.abs(t_end - t_start) / 360) + 1
+  // iconos de Rust (fila inferior)
+  let yi = 25.95
+  // concurrencia: tres hilos trenzados que nunca chocan
+  for k in range(3) {
+    curva(90, t => (6.5 + 1.8 * t, yi + 0.38 * calc.sin(t * 2 * tau + k * tau / 3)),
+      s: 0.7pt + cols.at(k))
+  }
+  // asincronía: un centro (ejecutor) y tareas en órbitas, cada una a su ritmo
+  nodo(10.5, yi, 0.09, color: white)
+  for (k, r) in (0.25, 0.43, 0.61).enumerate() {
+    aro(10.5, yi, r, s: 0.35pt + cols.at(k).transparentize(45%))
+    let a = (0.6, 2.7, 4.5).at(k)
+    curva(30, t => (10.5 + r * calc.cos(a - 1.7 * t), yi + r * calc.sin(a - 1.7 * t)), s: 1pt + cols.at(k))
+    nodo(10.5 + r * calc.cos(a), yi + r * calc.sin(a), 0.07, color: cols.at(k))
+  }
+  // multiplataforma: un mismo origen, tres geometrías de destino
+  let origen = (12.8, yi)
+  for (k, lados) in (3, 4, 6).enumerate() {
+    let (x, y) = (14.2, yi + (k - 1) * 0.52)
+    linea((origen, (x - 0.2, y)), 0.45pt + cols.at(k).transparentize(25%))
+    linea(range(lados + 1).map(i => (x + 0.2 * calc.cos(i / lados * tau), y + 0.2 * calc.sin(i / lados * tau))), 0.7pt + cols.at(k))
+  }
+  nodo(..origen, 0.09, color: white)
 
-      // Dibujamos la malla del volumen
-      for j in range(steps_v) {
-        let v = float(j) / float(steps_v) * 360deg
-        let pts = ()
-        for i in range(n_seg + 1) {
-          let t = (t_start + (t_end - t_start) * float(i) / float(n_seg)) * 1deg
+  // estrellas sueltas
+  for (x, y) in ((6.2, 12.4), (14.4, 11.9), (2.3, 18.4), (18.8, 18.2), (6.4, 23.6), (14.8, 23.8)) {
+    nodo(x, y, 0.05, color: oro.transparentize(40%))
+  }
+}
 
-          let x0 = 10.0 * calc.cos(t)
-          let y0 = 10.0 * calc.sin(t)
-          let z0 = 0.0
+#let cielo() = {
+  for (x, y, r, color) in ((10.5, 18.5, 10.0, cols.at(0)), (17.5, 9.0, 7.0, cols.at(2)), (3.0, 27.0, 7.0, cols.at(2))) {
+    place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
+      fill: gradient.radial(color.transparentize(88%), color.transparentize(100%))))
+  }
+  for i in range(350) {
+    let brillo = calc.pow(azar(i + 23000), 4)
+    place(dx: azar(i + 29000) * 21cm, dy: azar(i + 31000) * 29.7cm,
+      circle(radius: (0.07 + 0.2 * brillo) * 1mm, stroke: none, fill: white.transparentize(80% - brillo * 55%)))
+  }
+}
 
-          let (x1, y1, z1) = transform_fn(x0, y0, z0)
+#let portada(arte, formula) = page[
+  #place(top + left, cielo())
+  #place(top + left, arte)
+  #let margen = 1.8cm
+  #let mayus(t, size: 11pt, fill: white, tracking: 4pt) = text(size, fill: fill, tracking: tracking, upper(t))
 
-          // Ecuación paramétrica de Toro (Anillo con volumen)
-          let tx = x1 + r_tube * calc.cos(v) * calc.cos(t)
-          let ty = y1 + r_tube * calc.sin(v) * calc.sin(t)
-          let z_off = r_tube * calc.cos(v + t * 2.0) // Efecto de torsión visual
-          let tz = z1 + z_off
+  // cabecera: marca en dos colores, arriba a la izquierda
+  #place(top + left, dx: margen, dy: 1.4cm, text(26pt, weight: "bold", tracking: 1pt)[VNCK#text(fill: cols.at(0))[ey]])
 
-          pts.push(proj(tx, ty, tz))
-        }
+  // título centrado
+  #place(top + center, dy: 4cm, text(112pt, weight: "bold", fill: cols.at(0), tracking: -2pt)[Rust])
+  #place(top + center, dy: 7.9cm, mayus(size: 21pt, tracking: 8pt)[Software seguro])
+  #place(top + center, dy: 9.3cm, text(17pt, style: "italic", fill: cols.at(1))[Diviértete reescribiendo el universo])
 
-        // Cálculo de iluminación especular (Brillo en la parte superior del tubo)
-        let light_factor = calc.pow(calc.max(0.0, calc.cos(v - 45deg)), 3)
-        let col = base_col.mix((c-white, light_factor * 50%))
-
-        line(..pts, stroke: 0.8pt + col.transparentize(15%), cap: "round")
-      }
-    }
-
-    // Definición de Planos Ortogonales para los anillos
-    let ring_r(x, y, z) = (x, y, z)
-    let ring_g(x, y, z) = (z, x, y)
-    let ring_b(x, y, z) = (y, z, x)
-
-    // ---- Resplandor central atmosférico ----
-    circle(
-      proj(0, 0, 0),
-      radius: 5.5cm,
-      fill: gradient.radial(c-rust.transparentize(90%), c-black.transparentize(100%)),
-      stroke: none,
-    )
-
-    // ================================================================
-    // Z-ORDERING BORROMEO (6 Cruces Perfectos)
-    // Orden de dibujo para simular que los anillos se entrelazan físicamente:
-    // ================================================================
-
-    // 1. Mitad Trasera: Los anillos se dibujan en orden de alejamiento
-    draw_torus_segment(ring_r, 180, 360, c-rust) // Ownership back
-    draw_torus_segment(ring_g, 0, 180, c-gold) // Borrowing back
-    draw_torus_segment(ring_b, 180, 360, c-blue) // Lifetimes back
-
-    // 2. Mitad Delantera: En orden inverso para que pasen POR ENCIMA
-    draw_torus_segment(ring_b, 0, 180, c-blue) // Lifetimes front (over red)
-    draw_torus_segment(ring_r, 0, 180, c-rust) // Ownership front (over gold)
-    draw_torus_segment(ring_g, 180, 360, c-gold) // Borrowing front (over blue)
+  // guiño a Rust: el primer programa, coloreado a mano
+  #place(top + center, dy: 23.9cm, {
+    set text(font: "JetBrains Mono", size: 11pt, fill: luma(190))
+    let c(color, t) = text(fill: color, t)
+    c(cols.at(0), "fn "); c(cols.at(2), "main"); "() { "
+    c(cols.at(2), "println!"); "("; c(cols.at(1), "\"¡Hola, universo!\""); "); }"
   })
+
+  // pie
+  #place(bottom + right, dx: -margen, dy: -1.25cm, mayus[Alex Villanueva])
 ]
 
-
-//-----------FIN DE LA PORTADA REFINADA-----------
-
-// ============================================================
-// DECORACIONES TÉCNICAS ADICIONALES (Detallitos)
-// ============================================================
+#portada([#centro() #satelites()], $r = a e^(b theta)$)
