@@ -5,7 +5,6 @@
 // HOJA DE RESPETO
 #pagebreak()
 #pagebreak()
-#pagebreak()
 // FIN HOJA DE RESPETO
 
 // ▓ CONFIGURACION GLOBAL
@@ -14,14 +13,16 @@
 
 #include "/src/contents/frond_matter.typ"
 
-#pagebreak()
-
-
+// ÍNDICE
 #outline(depth: 3)
 
-#pagebreak()
+#include "/src/contents/prefacio.typ"
+
+#pagebreak(weak: true)
 
 //Módulos:
 #include "/src/contents/mod.typ"
 
 #bibliography("/refs.bib")
+
+#include "/src/contents/sobre_autor.typ"

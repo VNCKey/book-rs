@@ -35,7 +35,7 @@
 // ── Template principal ────────────────────────────────────────
 #let template(doc) = {
   // Configuración de texto y fuentes globales
-  set text(font: body-font, size: 12pt)
+  set text(font: body-font, size: 12pt, lang: "es")
   show heading: set text(font: "EB Garamond")
   show raw: set text(font: ("JetBrains Mono", "IBM Plex Mono"))
 

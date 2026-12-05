@@ -1,114 +1,159 @@
 #import "/src/config/global.typ": *
 
-// 1. PORTADILLA
-#page(numbering: none)[
+// PORTADA INTERIOR
+#page(numbering: none, header: none)[
   #set align(center)
+  #v(1fr)
 
-  #v(15%)
+  #block(below: 0.6cm, text(84pt, weight: "bold", fill: rust-orange)[Rust])
 
-  #text(32pt, weight: "bold")[Software seguro con Rust]
+  #text(18pt, tracking: 7pt)[SOFTWARE SEGURO]
 
-  #v(1em)
-
-  #text(18pt, style: "italic")[Diviértete reescribiendo el mundo]
-
-  #v(4em)
-
-  #text(16pt, weight: "medium")[Villanueva Alarcon, Luis Alexander]
+  #text(14pt, style: "italic", fill: rust-mid)[Diviértete reescribiendo el universo]
 
   #v(1fr)
 
-  #image("../assets/rustLogo.svg", width: 50%)
+  #text(15pt)[Luis Alexander Villanueva Alarcón]
 
-  #v(2em)
+  #v(1fr)
 
-  #text(20pt, fill: gray)[Edición 2026]
+  #text(18pt, weight: "bold")[VNCK#text(fill: rust-orange)[ey]]
 ]
 
-// ... (mantener página de título y copyright) ...
+// Galaxia pequeña, hermana de la portada, para fondo blanco
+#let galaxia-mini(ancho: 6cm) = {
+  let azar(n) = calc.fract(calc.abs(calc.sin(n * 12.9898) * 43758.5453))
+  let tono = gradient.linear(rgb("#E0A04E"), rgb("#CE422B"), rgb("#4B90D6"))
+  box(width: ancho, height: ancho * 0.7, {
+    for i in range(3800) {
+      let t = azar(i + 1)
+      let r = 0.03 + 0.97 * calc.pow(t, 1.25)
+      let a = calc.rem(i, 2) * calc.pi + 2.7 * calc.ln(5.4 * r + 0.35) + (azar(i + 7000) + azar(i + 9000) - 1) * 0.75
+      let (x, y) = (r * calc.cos(a), r * calc.sin(a) * 0.52)
+      let (c, n) = (calc.cos(-0.42), calc.sin(-0.42))
+      let radio = (0.18 + 0.55 * calc.pow(azar(i + 3000), 5)) * 1mm
+      place(center + horizon, dx: (x * c - y * n) * ancho * 0.48, dy: (x * n + y * c) * ancho * 0.48,
+        circle(radius: radio, stroke: none, fill: tono.sample(t * 100%)))
+    }
+  })
+}
 
-// 2. DEDICATORIA
-#page(numbering: none)[
-  #v(25%)
+// CRÉDITOS Y LICENCIA
+#page(numbering: none, header: none)[
+  #set text(size: 10.5pt)
+  #set par(justify: false, leading: 0.55em, spacing: 1.1em)
+  #let rotulo(t) = text(weight: "bold", fill: rust-orange)[#t]
+
+  #text(24pt, weight: "bold")[Software seguro con Rust]
+
+  por Luis Alexander Villanueva Alarcón (#text(weight: "bold")[VNCK#text(fill: rust-orange)[ey]])
+
+  Copyright © 2026 Luis Alexander Villanueva Alarcón. \
+  Publicado como libro abierto. Compuesto en Typst.
+
+  #v(1em)
+  #grid(columns: (1fr, 1fr), column-gutter: 1.5em, row-gutter: 0.7em,
+    [#rotulo[Autor:] Alex Villanueva], [#rotulo[Diseño y portada:] VNCKey],
+    [#rotulo[Idioma original:] español], [#rotulo[Composición:] Typst],
+  )
+
+  #v(1em)
+  #rotulo[Historial de ediciones] \
+  2026: Primera edición (en desarrollo)
+
+  Correcciones, código fuente y traducciones: \
+  #link("https://github.com/VNCKey/book-rs")
+
+  #v(1fr)
+  #align(center, galaxia-mini(ancho: 11cm))
+  #v(1fr)
+  #line(length: 100%, stroke: 0.6pt + rust-orange)
+  #v(0.5em)
+
+  #rotulo[Licencia] \
+  El texto y las figuras se distribuyen bajo Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0): #link("https://creativecommons.org/licenses/by-sa/4.0/deed.es")[ver la licencia]. Puedes copiar, traducir y adaptar este libro citando al autor y compartiendo tu versión con la misma licencia. Los ejemplos de código se distribuyen bajo la licencia MIT.
+
+  Los logotipos y marcas de terceros pertenecen a sus dueños y no están cubiertos por estas licencias.
+
+  #rotulo[Aviso] \
+  El autor ha procurado que la información y el código de este libro sean correctos, pero se ofrecen sin garantías. No asume responsabilidad por errores u omisiones ni por los daños derivados de su uso.
+]
+
+// DEDICATORIA
+#page(numbering: none, header: none)[
   #set align(center)
-  #set text(style: "italic", size: 11pt)
+  #v(1fr)
+
+  // sistema binario: dos estrellas que orbitan un mismo centro
+  #box(width: 11cm, height: 6cm, {
+    let orbita(a, b, giro, color, fase) = {
+      for i in range(150) {
+        let t = i / 150 * 2 * calc.pi
+        let (x, y) = (a * calc.cos(t), b * calc.sin(t))
+        // la estela se desvanece detrás de cada estrella
+        let cola = calc.rem-euclid(fase - t, 2 * calc.pi) / (2 * calc.pi)
+        place(center + horizon,
+          dx: (x * calc.cos(giro) - y * calc.sin(giro)) * 1cm,
+          dy: (x * calc.sin(giro) + y * calc.cos(giro)) * 1cm,
+          circle(radius: (0.25 + (1 - cola) * 0.55) * 1mm, stroke: none,
+            fill: color.transparentize(cola * 85%)))
+      }
+      let (x, y) = (a * calc.cos(fase), b * calc.sin(fase))
+      let (dx, dy) = ((x * calc.cos(giro) - y * calc.sin(giro)) * 1cm, (x * calc.sin(giro) + y * calc.cos(giro)) * 1cm)
+      place(center + horizon, dx: dx, dy: dy, circle(radius: 6mm, stroke: none,
+        fill: gradient.radial(color.transparentize(40%), color.transparentize(100%))))
+      place(center + horizon, dx: dx, dy: dy, circle(radius: 2.4mm, stroke: none, fill: color))
+    }
+    orbita(4.6, 1.7, -0.32, rust-orange, 2.7)
+    orbita(4.6, 1.7, 0.32, rgb("#4B90D6"), 0.45)
+  })
+
+  #v(1.5cm)
+  #set text(style: "italic", size: 15pt)
 
   Para aquellos que ven en el código una forma de arte \
   y en la seguridad de memoria una virtud.
 
-  Y mi gran amigo y padre del codigo Benjamin una gran persona que me enseno todo lo que se
+  #v(0.8cm)
+
+  Y a mi gran amigo y padre del código, #text(fill: rust-orange)[Benjamin], \
+  una gran persona que me enseñó todo lo que sé.
+
+  #v(1.3fr)
 ]
 
-// 3. PREFACIO
-#page[
-  #set align(left)
+// EPÍGRAFE
+#page(numbering: none, header: none)[
+  #set align(center)
+  #v(1fr)
 
-  // Diseño moderno con CeTZ para el título
-  #cetz.canvas({
-    import cetz.draw: *
-    line((0, 1.9), (0, 2.5), stroke: (paint: rust-orange, thickness: 2pt, cap: "round"))
-    content((0.3, 2.2), anchor: "west", [#text(24pt, weight: "bold", fill: rust-dark)[PREFACIO]])
-    circle((0, 2.5), radius: 0.08, fill: rust-orange, stroke: none)
+  // pasos sobre una espiral: crecen hasta llegar al siguiente
+  #box(width: 9cm, height: 9cm, {
+    let punto(k) = {
+      let (r, a) = (0.35 * calc.exp(0.095 * k), 0.52 * k)
+      (r * calc.cos(a), r * calc.sin(a))
+    }
+    for k in range(28) {
+      let (x, y) = punto(k)
+      let color = gradient.linear(rgb("#4B90D6"), rgb("#E0A04E"), rgb("#CE422B")).sample(k / 27 * 100%)
+      place(center + horizon, dx: x * 1cm, dy: y * 1cm,
+        circle(radius: (0.4 + k * 0.075) * 1mm, stroke: none, fill: color))
+    }
+    // el siguiente paso, todavía por compilar
+    let (x, y) = punto(28)
+    place(center + horizon, dx: x * 1cm, dy: y * 1cm,
+      circle(radius: 2.6mm, stroke: (paint: rust-orange, thickness: 1pt, dash: "dashed")))
   })
 
-  #v(1em)
+  #v(1.5cm)
 
-  #columns(2, gutter: 8pt)[
-    #par(
-      justify: true,
-    )[
-      Con este libro quiero llevarte a conocer un grandioso lenguage de Programacion en el que muy pronto te sumergiras con las fasinantes capacidades que tiene y resolverte las dudas mas basicas hasta las mas complejas dandote todos los pilares para que tu mismo puedas construir increibles aplicaciones del que quizas no te imagines aun. Te mostrare conceptos pilares estraegias para comenzar con este libro y guiarte de la mejor manera para que estructures tu tiempo metodologia de aprendizaje y que estudies de la mejor manera me dirigire a ty de una forma particular ya que pretendo que Rust sea tu primer lenguage y aunque digan que eso es imposible para nosotros no lo sera descubriras la computacion misma con Rust desde el punto de entrada donde todo no tiene sentido y donde mas adelante todo tendra sentido, no obstante si ya tienes experiencia con el mundo de la programacion este libro tambien es para ty mi enfoque es abarcar todos los escenarios y aunnque no lo creas descubriras que la metodologia de este libro se adapta a ty, solo confia en ty que no solamente yo como autor te guiare sino alguien mucho mas confiable Rust sera tu maestro shaolin jjaja. Tambien quiero aclararte de este libro porque al final decide hacerlo en este viaje bajaremos al sotano de la informatica al reino del hardware crudo y los bits fisicos. No pretendo de que pienses que unicamente te quedes Rust todos son muy importantes y nacieron para resolver una necesidad, lo impresionante de rust esque te deja claro que la computacion no es magica de recursos infinitos, te ensenare lo importante de cada concepto. Posiblemente jugaste algun videojuego te intereso como son los hackers como se hacen ciertas aplicaciones como las protegen lo importante que es que tengas una aplicacion rapida y que no se cuelge o mayor aun un video juego que nose lagee, la computadora es un conjunto masivo de interruptores electricos un cero y un 1 todo lo que se pueda construir procesa millones de transacciones es una danza coordinada de electrones moviendose a travez de registros buses y compuertas logicas. Ser un programador de elite significa entender este idioma discreto. Significa saber que cuando guardas datos en la memoria , estas reclamando fisicamente un spacio de transistores reales.
-      Humanamente somos capaces de hacer algo incorrecto por accidente como por ejemplo durante mucho tiempo la unica manera para buscar crear cosas de bajo nivel era con el lenguage de programacion C/c++ ahsta el dia de hoy son muy buenos lenguages sin embargo nos permiten intencionalmnete aveces cometer errores ya que no hay nadie quien nos controles y advierta de las posibles fugas errores para nuestros sistemas se sentia la ausencia de seguridad haciendo que tu programa se combierta en una mina de oro para un hacker permitiendole inyectar acciones y tomar el control de tu sistema.
-      RUst es un nuevo paradigma que resuelve la tension hisorica de la informatica de sistemas
-    ]
-    #v(2em)
-    #align(right)[
-      --- Alex Villanueva (VNCKey) \
-      Lima, Mayo 2026
-    ]
+  #text(22pt, style: "italic")[
+    No hace falta entenderlo todo hoy. \
+    Basta con compilar el #text(fill: rust-orange)[siguiente paso].
   ]
 
-]
+  #v(0.8cm)
+  #text(13pt, weight: "bold")[VNCK#text(fill: rust-orange)[ey]]
 
-// 4. SOBRE EL AUTOR
-#page[
-  #cetz.canvas({
-    import cetz.draw: *
-
-    line((0, 0), (0, 2.0), stroke: (paint: rust-orange, thickness: 3pt, cap: "round"))
-
-    content(
-      (0.3, 1.2),
-      anchor: "west",
-      [
-        #text(24pt, weight: "bold", fill: rust-dark)[Sobre el Autor]
-      ],
-    )
-
-    circle((0, 2.0), radius: 0.08, fill: rust-orange, stroke: none)
-  })
-
-
-  #v(2em)
-
-  #grid(
-    columns: (1fr, 2fr),
-    gutter: 2em,
-    [
-      #circle(radius: 40pt, fill: gray.lighten(50%)) // Espacio para tu foto
-    ],
-    [
-      [Tu Nombre] es un apasionado de la tecnología con experiencia en [tu área]. Ha dedicado los últimos años a investigar [tu interés] y a compartir sus conocimientos con la comunidad de Rust.
-
-      Puedes contactar con el autor en [Tu Web/Email/LinkedIn].
-    ],
-  )
-]
-
-// 5. PROLOGO
-#page[
-  #v(2em)
-  #align(center)[
-    #text(18pt)[PROLOGO]
-  ]
+  #v(1.3fr)
 ]

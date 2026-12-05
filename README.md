@@ -1,6 +1,6 @@
 # Diviértete con Rust 🦀
 
-> **[LEER PRIMERO: Nuestra Visión y Misión (Enfoque TDAH/Neurodivergente)](./VISION.md)**
+> **[LEER PRIMERO: Nuestra Visión y Misión (Enfoque TDAH/Neurodivergente)](./docs/VISION.md)**
 
 Un libro sobre programación en Rust, escrito en [Typst](https://typst.app/).
 
@@ -10,6 +10,8 @@ Un libro sobre programación en Rust, escrito en [Typst](https://typst.app/).
 - **Rust + Cargo**: [rustup.rs](https://rustup.rs/)
 - **Typst**: `cargo install --locked typst-cli`
 - **Just**: `cargo install just`
+- **entr**: necesario para `just` (visor web)
+- **Zathura** (opcional): para `just zathura`
 - **Zed** (opcional, recomendado): [zed.dev](https://zed.dev/)
 
 ## Inicio rápido
@@ -41,16 +43,14 @@ Abre **http://localhost:8080/** en tu navegador.
 
 ```
 book-rs/
-├── main.typ          # Entry point del libro
-├── justfile          # Comandos (just)
-├── portada.typ       # Portada del libro
+├── main.typ              # Entrada del libro
+├── justfile              # Comandos (just)
 ├── src/
-│   ├── config/       # Configuración global
-│   ├── chapters/     # Capítulos del libro
-│   ├── contents/     # Contenido principal
-│   └── utils/        # Helpers (diagramas, tablas)
-└── output/
-    └── libro.pdf     # PDF compilado
+│   ├── config/           # Estilo global
+│   ├── utils/portada.typ # Portada
+│   └── contents/         # Preliminares y capítulos
+├── docs/                 # Visión, plan y documentación de Typst
+└── output/libro.pdf      # PDF compilado
 ```
 
 ## Editor recomendado
