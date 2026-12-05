@@ -43,14 +43,18 @@ Abre **http://localhost:8080/** en tu navegador.
 
 ```
 book-rs/
-├── main.typ              # Entrada del libro
-├── justfile              # Comandos (just)
+├── main.typ          # Entrada del libro
+├── justfile          # Comandos (just)
 ├── src/
-│   ├── config/           # Estilo global
-│   ├── utils/portada.typ # Portada
-│   └── contents/         # Preliminares y capítulos
-├── docs/                 # Visión, plan y documentación de Typst
-└── output/libro.pdf      # PDF compilado
+│   ├── config/       # Estilo global
+│   ├── portada/      # Portada y sus dibujos
+│   ├── preliminares/ # Créditos, dedicatoria, prefacio...
+│   ├── capitulos/    # Un directorio por capítulo
+│   ├── final/        # Sobre la portada y sobre el autor
+│   └── assets/       # Imágenes
+├── archivo/          # Material antiguo (no se publica)
+├── docs/             # Visión, plan y documentación de Typst
+└── output/libro.pdf  # PDF compilado
 ```
 
 ## Editor recomendado

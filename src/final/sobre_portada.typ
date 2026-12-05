@@ -1,5 +1,5 @@
 #import "/src/config/global.typ": *
-#import "/src/utils/arte.typ": centro, satelites
+#import "/src/portada/arte.typ": centro, satelites
 
 // SOBRE LA PORTADA (colofón)
 #page[

@@ -1,5 +1,5 @@
 // ▓ PORTADA EXTERIOR
-#include "/src/utils/portada.typ"
+#include "/src/portada/portada.typ"
 
 
 // HOJA DE RESPETO
@@ -11,19 +11,19 @@
 #import "/src/config/global.typ": *
 #show: template
 
-#include "/src/contents/frond_matter.typ"
+#include "/src/preliminares/frond_matter.typ"
 
 // ÍNDICE
 #outline(depth: 3)
 
-#include "/src/contents/prefacio.typ"
+#include "/src/preliminares/prefacio.typ"
 
 #pagebreak(weak: true)
 
 //Módulos:
-#include "/src/contents/mod.typ"
+#include "/src/capitulos/mod.typ"
 
 #bibliography("/refs.bib")
 
-#include "/src/contents/sobre_portada.typ"
-#include "/src/contents/sobre_autor.typ"
+#include "/src/final/sobre_portada.typ"
+#include "/src/final/sobre_autor.typ"

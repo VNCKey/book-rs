@@ -8,9 +8,10 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 
 ## Estructura
 - `main.typ`: portada, hoja en blanco, preliminares, índice, prefacio, capítulos, bibliografía, sobre la portada, sobre el autor.
-- `src/utils/portada.typ`: portada; sus dibujos están en `arte.typ` (los reutiliza `sobre_portada.typ`). `src/contents/frond_matter.typ`: portada interior, créditos, dedicatoria, epígrafe.
-- `src/contents/prefacio.typ`, `sobre_autor.typ`; capítulos en `src/contents/MODULE_I/`.
-- No se publican: `src/chapters/`, `src/borradores/`, `MODULE_I/capitulo_2/`, `book-old-migrate/` (tiene material único; no borrar).
+- `src/config/global.typ`: estilo y cajas. `src/portada/`: `portada.typ` y `arte.typ` (dibujos, los reutiliza `sobre_portada.typ`).
+- `src/preliminares/`: `frond_matter.typ`, `prefacio.typ`. `src/final/`: `sobre_portada.typ`, `sobre_autor.typ`.
+- `src/capitulos/mod.typ` incluye los capítulos. `01-hardware/` se publica; `02-hola-mundo/` todavía no.
+- `archivo/`: material antiguo y pruebas, no se publica; tiene contenido único, no borrar. Sus rutas de import ya no valen.
 - Plan del libro: `docs/TABLA_DE_CONTENIDO.md`. Visión: `docs/VISION.md`.
 
 ## Skills y agente

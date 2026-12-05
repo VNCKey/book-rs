@@ -640,8 +640,8 @@ VOL IV  Bajo el capó                                           │
 
 | Material actual | Aterriza en |
 |-----------------|-------------|
-| `book-old-migrate` + `src/chapters/*` | **Volumen I** (cantera principal) |
-| `MODULE_I` (orden didáctico) | **Volumen I**, Partes A–C |
+| `archivo/libro-antiguo` + `archivo/capitulos-migrados/*` | **Volumen I** (cantera principal) |
+| `src/capitulos` (orden didáctico) | **Volumen I**, Partes A–C |
 | `docs/TABLA_DE_CONTENIDO.md` (ambiciosa) | Serie completa; Parte II–III del doc viejo → **Vol III**; labs → **Vol IV** |
 | `docs/FUNDAMENTOS_CS.md` | **JIT en Vol I** + apéndices/cápsulas; crypto profundo → **Vol IV** |
 | `docs/VISION.md` / `AI_CONTEXT.md` | **Volumen 0** + estilo de toda la serie |
