@@ -2,7 +2,7 @@
 
 // SOBRE EL AUTOR  (pendiente: completar datos y foto)
 #page[
-  #heading(numbering: none, outlined: false)[Sobre el autor]
+  #heading(numbering: none)[Sobre el autor]
 
 
   #v(2em)

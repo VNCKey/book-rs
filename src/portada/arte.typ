@@ -1,5 +1,7 @@
 // Dibujos de la portada, compartidos con "Cómo leer este libro"
-#let cols = (rgb("#CE422B"), rgb("#F5C07A"), rgb("#4B90D6"))
+#import "/src/config/tema.typ": *
+
+#let cols = (rust-orange, oro, azul)
 
 // Dibuja una polilínea; puntos en cm respecto al centro del arte
 #let linea(pts, s) = place(curve(stroke: s,
@@ -7,17 +9,9 @@
   ..pts.slice(1).map(p => curve.line((p.at(0) * 1cm, p.at(1) * 1cm)))))
 
 
-#let oro = rgb("#F5C07A")
 #let fino = 0.6pt + oro.transparentize(30%)
 #let tau = 2 * calc.pi
 #let curva(n, f, s: fino) = linea(range(n + 1).map(i => f(i / n)), s)
-
-// proyección de un punto 3D con dos giros fijos
-#let p3(cx, cy, e, (x, y, z)) = {
-  let (u, w) = (x * calc.cos(0.6) - z * calc.sin(0.6), x * calc.sin(0.6) + z * calc.cos(0.6))
-  let v = y * calc.cos(0.45) - w * calc.sin(0.45)
-  (cx + u * e, cy + v * e)
-}
 
 // centro: galaxia espiral (estrellas sobre brazos logarítmicos)
 #let azar(n) = calc.fract(calc.abs(calc.sin(n * 12.9898) * 43758.5453))
@@ -59,10 +53,9 @@
 #let nodo(x, y, r, color: oro) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm,
   circle(radius: r * 1cm, fill: color, stroke: none))
 #let aro(x, y, r, s: fino) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: s))
-#let ruta(..p) = linea(p.pos(), fino)
 
 #let satelites() = {
-  let (rust, _, azul) = cols
+  let rust = rust-orange
 
   // 1. cono de luz (relatividad): pasado en naranja, futuro en azul
   let (x, y, R, H) = (3.5, 13.5, 1.05, 1.25)

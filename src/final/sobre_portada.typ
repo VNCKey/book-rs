@@ -3,14 +3,14 @@
 
 // SOBRE LA PORTADA (colofón)
 #page[
-  #heading(numbering: none, outlined: false)[Sobre la portada]
+  #heading(numbering: none)[Sobre la portada]
 
   Cada figura de la portada tiene un motivo.
 
   // recorte de la portada centrado en (x, y), con lado w por h en cm
   #let mini(x, y, w, h, dibujo) = {
     let e = calc.min(2.6 / w, 2.2 / h)
-    box(width: 2.8cm, height: 2.4cm, fill: rgb("#030305"), radius: 2mm, clip: true,
+    box(width: 2.8cm, height: 2.4cm, fill: noche, radius: 2mm, clip: true,
       align(center + horizon, scale(e * 100%, reflow: true,
         box(width: w * 1cm, height: h * 1cm, clip: true,
           place(top + left, dx: (w / 2 - x) * 1cm, dy: (h / 2 - y) * 1cm,

@@ -45,7 +45,8 @@ book-rs/
 ├── main.typ             # Entrada: define el orden del libro
 ├── refs.bib             # Bibliografía
 ├── src/
-│   ├── config/          # Estilo global y cajas
+│   ├── config/          # Datos, colores y estilo
+│   ├── componentes/     # Cajas y tarjetas reutilizables
 │   ├── portada/         # Portada y sus dibujos
 │   ├── preliminares/    # Portada interior, créditos, dedicatoria, prefacio
 │   ├── capitulos/       # Un directorio por capítulo (se incluyen en mod.typ)
@@ -58,7 +59,7 @@ book-rs/
 
 ## Cómo escribir
 
-Además del texto normal, el libro usa estas cajas (definidas en `src/config/global.typ`):
+Además del texto normal, el libro usa estas cajas (definidas en `src/componentes/cajas.typ`):
 
 | Caja | Para qué |
 |------|----------|

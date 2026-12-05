@@ -4,7 +4,7 @@
 #page[
   #set align(left)
 
-  #heading(numbering: none, outlined: false)[Prefacio]
+  #heading(numbering: none)[Prefacio]
 
   #v(1em)
 
@@ -38,7 +38,7 @@
 
   #v(1em)
   #align(right)[
-    --- Alex Villanueva (VNCKey) \
+    --- #libro.autor (VNCKey) \
     Lima, mayo de 2026
   ]
 ]
@@ -46,7 +46,7 @@
 
 // CÓMO LEER ESTE LIBRO
 #page[
-  #heading(numbering: none, outlined: false)[Cómo leer este libro]
+  #heading(numbering: none)[Cómo leer este libro]
 
   *Este libro es para todos los niveles, incluso si empiezas desde cero absoluto.* Y si ya programas, aquí también encontrarás profundidad. El texto principal lo puede seguir cualquiera, y unas cajas de color te acompañan:
 

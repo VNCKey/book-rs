@@ -4,20 +4,14 @@
 // ========================================
 
 // ── Imports ────────────────────────────────────────────────────
-#import "@preview/meander:0.4.2"
 #import "@preview/codly:1.3.0": *
 #import "@preview/codly-languages:0.1.1": *
-#import "@preview/cetz:0.4.2"
 #import "@preview/pinit:0.2.2": *
 
-// ── Variables de tema ─────────────────────────────────────────
-#let title = "Rust · Software seguro"
-#let rust-orange = rgb("#CE422B")
-#let rust-dark = rgb("#1C1C1C")
-#let rust-mid = rgb("#6B6B6B")
-
-// Fuentes globales
-#let body-font = ("EB Garamond", "Source Sans Pro")
+// ── Datos y tema (los importadores de este archivo también los reciben) ──
+#import "libro.typ": *
+#import "tema.typ": *
+#let title = libro.nombre + " · " + libro.subtitulo
 
 
 #let colorsp(height: 2em, pos: bottom, fill: black, highlight-pins, point-pin) = {
@@ -37,7 +31,8 @@
   // Configuración de texto y fuentes globales
   set text(font: body-font, size: 12pt, lang: "es")
   show heading: set text(font: "EB Garamond")
-  show raw: set text(font: ("JetBrains Mono", "IBM Plex Mono"))
+  // sin ligaduras: "--" debe verse como dos guiones, tal como se teclea
+  show raw: set text(font: ("JetBrains Mono", "IBM Plex Mono"), ligatures: false, features: (calt: 0))
 
   // Inicializar syntax highlighting
   show: codly-init.with()
@@ -46,14 +41,14 @@
   show raw.where(block: true): it => {
     codly(
       enabled: true,
-      radius: 0pt,
-      inset: (left: .5em, right: .5em, top: .5em, bottom: .5em),
-      fill: white,
-      zebra-fill: white,
+      radius: 7pt,
+      inset: (x: .7em, y: .45em),
+      fill: rgb("#F4F2EF"),
+      zebra-fill: none,
       number-placement: "outside",
       lang-format: (_, _, _) => [],
       number-format: none,
-      stroke: 1pt + rgb("#c2c2c2"),
+      stroke: none,
     )
     it
   }
@@ -125,10 +120,11 @@
   set heading(numbering: "1.")
 
   // ── Links ─────────────────────────────────────────────────
-  show link: it => {
+  // solo los enlaces web se marcan; los internos (índice) quedan limpios
+  show link: it => if type(it.dest) == str {
     set text(fill: rust-orange)
     underline(it)
-  }
+  } else { it }
 
   // ── Tablas ─────────────────────────────────────────────────
   set table(
@@ -176,7 +172,7 @@
   // ── Metadatos del PDF ──────────────────────────────────────
   set document(
   title: title,
-  author: ("Alexander Villanueva"),
+  author: (libro.autor,),
   date: datetime(year: 2026, month: 7, day: 23, hour: 20, minute: 0, second: 0),
   keywords: ("Rust", "Programación", "2026", "Tutorial"),
 )
@@ -205,86 +201,10 @@
 
 // ── Funciones utilitarias ─────────────────────────────────────
 
-#let titulo_principal_falso(texto) = [
-  #v(1.5em)
-  #block(
-    width: 100%, // Esto obliga al bloque a expandirse hasta los márgenes
-    fill: rust-orange.lighten(90%),
-    inset: (x: 16pt, y: 8pt),
-    stroke: (bottom: 1pt + rust-orange),
-  )[
-    #text(18pt, weight: "bold", fill: rust-dark)[#texto]
-  ]
-  #v(0.8em)
-]
-
-#let titulo_falso(texto) = [
-  #v(0.9em)
-  #grid(
-    columns: (auto, 1fr),
-    column-gutter: 5pt,
-    align(left + horizon)[
-      #text(15pt, weight: "bold", fill: rust-orange)[::]
-    ],
-    align(left + horizon)[
-      #text(15pt, weight: "bold", fill: rust-dark)[#texto]
-    ],
-  )
-  #v(-10pt)
-  #line(length: 80%, stroke: 0.6pt + rust-orange.lighten(60%))
-  #v(0.4em)
-]
-
-
-
 // Término destacado en rojo Rust
 #let term(content) = {
   text(fill: rust-orange, weight: "semibold", content)
 }
 
-// Caja de nota importante
-#let importante(texto) = box(width: 100%, height: 60pt)[
-  #grid(
-    columns: (3pt, 1fr),
-    gutter: 8pt,
-    [#line(stroke: 3pt + rgb("#EB9468"), end: (0%, 100%))], [#align(horizon)[#text([#texto])]],
-  )
-]
-
-// Título principal centrado
-#let titulo(contenido) = align(
-  center,
-  box(text(size: 24pt, weight: "bold", fill: red, contenido)),
-)
-
-// Subtítulo centrado
-#let sub_titulo(contenido) = align(
-  center,
-  box(text(size: 18pt, weight: "bold", fill: rgb("#ff4aa1"), contenido)),
-)
-
-// Diagrama con meander
-#let meander_lib(imagen_url, texto) = {
-  meander.reflow({
-    import meander: *
-    placed(top + right, figure(image(imagen_url, width: 140pt)))
-    container()
-    content[#texto]
-  })
-}
-
-// ── Dos niveles de lectura ────────────────────────────────────
-#let caja-nivel(etiqueta, color, cuerpo) = block(
-  width: 100%,
-  inset: (left: 10pt, right: 8pt, y: 8pt),
-  stroke: (left: 3pt + color),
-  fill: color.lighten(93%),
-)[
-  #text(weight: "bold", fill: color)[#etiqueta] \
-  #cuerpo
-]
-#let en-simple(cuerpo) = caja-nivel("En simple", rgb("#2E7D5B"), cuerpo)
-#let a-fondo(cuerpo) = caja-nivel("A fondo", rgb("#2F5D8C"), cuerpo)
-#let error-comun(cuerpo) = caja-nivel("Error común", rust-orange, cuerpo)
-#let pruebalo(cuerpo) = caja-nivel("Pruébalo", rgb("#9A6B00"), cuerpo)
-#let ya-sabes(cuerpo) = caja-nivel("Ya sabes", rust-mid, cuerpo)
+// ── Cajas de lectura ─────────────────────────────────────────
+#import "/src/componentes/cajas.typ": *

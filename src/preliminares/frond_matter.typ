@@ -5,25 +5,25 @@
   #set align(center)
   #v(1fr)
 
-  #block(below: 0.6cm, text(84pt, weight: "bold", fill: rust-orange)[Rust])
+  #block(below: 0.6cm, text(84pt, weight: "bold", fill: rust-orange)[#libro.nombre])
 
-  #text(18pt, tracking: 7pt)[SOFTWARE SEGURO]
+  #text(18pt, tracking: 7pt)[#upper(libro.subtitulo)]
 
-  #text(14pt, style: "italic", fill: rust-mid)[Diviértete reescribiendo el universo]
-
-  #v(1fr)
-
-  #text(15pt)[Luis Alexander Villanueva Alarcón]
+  #text(14pt, style: "italic", fill: rust-mid)[#libro.lema]
 
   #v(1fr)
 
-  #text(18pt, weight: "bold")[VNCK#text(fill: rust-orange)[ey]]
+  #text(15pt)[#libro.autor-completo]
+
+  #v(1fr)
+
+  #text(18pt, weight: "bold", marca)
 ]
 
 // Galaxia pequeña, hermana de la portada, para fondo blanco
 #let galaxia-mini(ancho: 6cm) = {
   let azar(n) = calc.fract(calc.abs(calc.sin(n * 12.9898) * 43758.5453))
-  let tono = gradient.linear(rgb("#E0A04E"), rgb("#CE422B"), rgb("#4B90D6"))
+  let tono = gradient.linear(oro-oscuro, rust-orange, azul)
   box(width: ancho, height: ancho * 0.7, {
     for i in range(3800) {
       let t = azar(i + 1)
@@ -44,25 +44,25 @@
   #set par(justify: false, leading: 0.55em, spacing: 1.1em)
   #let rotulo(t) = text(weight: "bold", fill: rust-orange)[#t]
 
-  #text(24pt, weight: "bold")[Software seguro con Rust]
+  #text(24pt, weight: "bold")[#libro.subtitulo con #libro.nombre]
 
-  por Luis Alexander Villanueva Alarcón (#text(weight: "bold")[VNCK#text(fill: rust-orange)[ey]])
+  por #libro.autor-completo (#text(weight: "bold", marca))
 
-  Copyright © 2026 Luis Alexander Villanueva Alarcón. \
+  Copyright © #libro.anio #libro.autor-completo. \
   Publicado como libro abierto. Compuesto en Typst.
 
   #v(1em)
   #grid(columns: (1fr, 1fr), column-gutter: 1.5em, row-gutter: 0.7em,
-    [#rotulo[Autor:] Alex Villanueva], [#rotulo[Diseño y portada:] VNCKey],
+    [#rotulo[Autor:] #libro.autor], [#rotulo[Diseño y portada:] VNCKey],
     [#rotulo[Idioma original:] español], [#rotulo[Composición:] Typst],
   )
 
   #v(1em)
   #rotulo[Historial de ediciones] \
-  2026: Primera edición (en desarrollo)
+  #libro.anio: Primera edición (en desarrollo)
 
   Correcciones, código fuente y traducciones: \
-  #link("https://github.com/VNCKey/book-rs")
+  #link(libro.repo)
 
   #v(1fr)
   #align(center, galaxia-mini(ancho: 11cm))
@@ -71,7 +71,7 @@
   #v(0.5em)
 
   #rotulo[Licencia] \
-  El texto y las figuras se distribuyen bajo Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0): #link("https://creativecommons.org/licenses/by-sa/4.0/deed.es")[ver la licencia]. Puedes copiar, traducir y adaptar este libro citando al autor y compartiendo tu versión con la misma licencia. Los ejemplos de código se distribuyen bajo la licencia MIT.
+  El texto y las figuras se distribuyen bajo Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0): #link(libro.licencia)[ver la licencia]. Puedes copiar, traducir y adaptar este libro citando al autor y compartiendo tu versión con la misma licencia. Los ejemplos de código se distribuyen bajo la licencia MIT.
 
   Los logotipos y marcas de terceros pertenecen a sus dueños y no están cubiertos por estas licencias.
 
@@ -105,7 +105,7 @@
       place(center + horizon, dx: dx, dy: dy, circle(radius: 2.4mm, stroke: none, fill: color))
     }
     orbita(4.6, 1.7, -0.32, rust-orange, 2.7)
-    orbita(4.6, 1.7, 0.32, rgb("#4B90D6"), 0.45)
+    orbita(4.6, 1.7, 0.32, azul, 0.45)
   })
 
   #v(1.5cm)
@@ -135,7 +135,7 @@
     }
     for k in range(28) {
       let (x, y) = punto(k)
-      let color = gradient.linear(rgb("#4B90D6"), rgb("#E0A04E"), rgb("#CE422B")).sample(k / 27 * 100%)
+      let color = gradient.linear(azul, oro-oscuro, rust-orange).sample(k / 27 * 100%)
       place(center + horizon, dx: x * 1cm, dy: y * 1cm,
         circle(radius: (0.4 + k * 0.075) * 1mm, stroke: none, fill: color))
     }
@@ -153,7 +153,7 @@
   ]
 
   #v(0.8cm)
-  #text(13pt, weight: "bold")[VNCK#text(fill: rust-orange)[ey]]
+  #text(13pt, weight: "bold", marca)
 
   #v(1.3fr)
 ]

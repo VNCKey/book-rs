@@ -14,7 +14,7 @@
 #include "/src/preliminares/frond_matter.typ"
 
 // ÍNDICE
-#outline(depth: 3)
+#include "/src/preliminares/indice.typ"
 
 #include "/src/preliminares/prefacio.typ"
 
@@ -23,6 +23,7 @@
 //Módulos:
 #include "/src/capitulos/mod.typ"
 
+#pagebreak(weak: true)
 #bibliography("/refs.bib")
 
 #include "/src/final/sobre_portada.typ"

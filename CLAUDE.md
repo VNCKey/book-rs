@@ -8,7 +8,9 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 
 ## Estructura
 - `main.typ`: portada, hoja en blanco, preliminares, índice, prefacio, capítulos, bibliografía, sobre la portada, sobre el autor.
-- `src/config/global.typ`: estilo y cajas. `src/portada/`: `portada.typ` y `arte.typ` (dibujos, los reutiliza `sobre_portada.typ`).
+- `src/config/`: `libro.typ` (datos y marca), `tema.typ` (colores y fuentes), `global.typ` (estilo; reexporta los otros dos y las cajas). `src/portada/`: `portada.typ` y `arte.typ` (dibujos, los reutiliza `sobre_portada.typ`).
+- `src/figuras/`: figuras por capítulo (`capitulo_01.typ`, usa `fletcher`).
+- `src/componentes/`: piezas reutilizables (`cajas.typ`, que `global.typ` reexporta; `tarjetas.typ`: `cifra`, `tarjetas`, `tarjeta`).
 - `src/preliminares/`: `frond_matter.typ`, `prefacio.typ`. `src/final/`: `sobre_portada.typ`, `sobre_autor.typ`.
 - `src/capitulos/mod.typ` incluye los capítulos. `01-hardware/` se publica; `02-hola-mundo/` todavía no.
 - `archivo/`: material antiguo y pruebas, no se publica; tiene contenido único, no borrar. Sus rutas de import ya no valen.
