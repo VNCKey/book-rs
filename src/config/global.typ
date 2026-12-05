@@ -11,7 +11,7 @@
 #import "@preview/pinit:0.2.2": *
 
 // ── Variables de tema ─────────────────────────────────────────
-#let title = "Diviértete con Rust 🦀"
+#let title = "Rust · Software seguro"
 #let rust-orange = rgb("#CE422B")
 #let rust-dark = rgb("#1C1C1C")
 #let rust-mid = rgb("#6B6B6B")
@@ -108,7 +108,15 @@
   // ── Página ─────────────────────────────────────────────────
   set page(
     margin: (x: 1.8cm, y: 1.5cm),
-    header: align(right + horizon, title),
+    // título a la izquierda y capítulo actual a la derecha
+    header: context {
+      let pagina = here().page()
+      let previos = query(heading.where(level: 1)).filter(h => h.location().page() <= pagina)
+      set text(size: 9.5pt, fill: rust-mid)
+      title
+      h(1fr)
+      if previos.len() > 0 { previos.last().body }
+    },
     numbering: "1",
     number-align: right,
   )
@@ -167,7 +175,7 @@
 
   // ── Metadatos del PDF ──────────────────────────────────────
   set document(
-  title: "Diviértete con Rust",
+  title: title,
   author: ("Alexander Villanueva"),
   date: datetime(year: 2026, month: 7, day: 23, hour: 20, minute: 0, second: 0),
   keywords: ("Rust", "Programación", "2026", "Tutorial"),
@@ -277,3 +285,6 @@
 ]
 #let en-simple(cuerpo) = caja-nivel("En simple", rgb("#2E7D5B"), cuerpo)
 #let a-fondo(cuerpo) = caja-nivel("A fondo", rgb("#2F5D8C"), cuerpo)
+#let error-comun(cuerpo) = caja-nivel("Error común", rust-orange, cuerpo)
+#let pruebalo(cuerpo) = caja-nivel("Pruébalo", rgb("#9A6B00"), cuerpo)
+#let ya-sabes(cuerpo) = caja-nivel("Ya sabes", rust-mid, cuerpo)

@@ -2,21 +2,7 @@
 
 // SOBRE EL AUTOR  (pendiente: completar datos y foto)
 #page[
-  #cetz.canvas({
-    import cetz.draw: *
-
-    line((0, 0), (0, 2.0), stroke: (paint: rust-orange, thickness: 3pt, cap: "round"))
-
-    content(
-      (0.3, 1.2),
-      anchor: "west",
-      [
-        #text(24pt, weight: "bold", fill: rust-dark)[Sobre el Autor]
-      ],
-    )
-
-    circle((0, 2.0), radius: 0.08, fill: rust-orange, stroke: none)
-  })
+  #heading(numbering: none, outlined: false)[Sobre el autor]
 
 
   #v(2em)

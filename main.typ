@@ -25,4 +25,5 @@
 
 #bibliography("/refs.bib")
 
+#include "/src/contents/sobre_portada.typ"
 #include "/src/contents/sobre_autor.typ"
