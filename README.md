@@ -11,13 +11,16 @@ Un libro **abierto** sobre Rust, en español, para **todos los niveles**: desde 
 
 ## Requisitos
 
-- **Rust + Cargo**: [rustup.rs](https://rustup.rs/)
-- **Typst** (probado con 0.15.1): `cargo install --locked typst-cli`
-- **Just**: `cargo install just`
-- **Zathura** (opcional): para `just zathura`
-- **entr** y **Python 3** (opcional): para el visor web de `just`
+Probado en **Linux**. En **macOS** debería funcionar igual, pero aún no se ha probado: si lo usas, cuéntanos. Windows todavía no está soportado.
 
-Los comandos de `just` esperan Typst en `~/.cargo/bin/typst`.
+| Herramienta | Para qué | Linux | macOS |
+|---|---|---|---|
+| **Typst** 0.15.1 | Compilar el libro | `cargo install --locked typst-cli` | `brew install typst` |
+| **just** | Atajos de comandos | `cargo install just` o el gestor de tu distro | `brew install just` |
+| **Python 3** (opcional) | Visor web (`just`) | Suele venir instalado | Viene instalado |
+| **Rust** (opcional) | Probar los ejemplos | [rustup.rs](https://rustup.rs/) | [rustup.rs](https://rustup.rs/) |
+
+Si instalaste Typst o just con `cargo`, los comandos encuentran `~/.cargo/bin` aunque no esté en tu `PATH`.
 
 ## Inicio rápido
 
@@ -33,10 +36,20 @@ El libro queda en `output/libro.pdf`.
 
 | Comando | Qué hace |
 |---------|----------|
-| `just zathura` | Abre el PDF y recompila al guardar (recomendado para escribir) |
-| `just` | Visor web en http://localhost:8080/viewer.html con recarga. Queda visible en tu red local |
+| `just view` | Abre el PDF en el visor de tu sistema y lo recompila al guardar (recomendado para escribir) |
+| `just view <programa>` | Igual, con el visor que elijas: `just view zathura`, `just view sioyek`, `just view okular`… |
+| `just zathura` | Atajo de `just view zathura` |
+| `just` | Visor web en http://localhost:8080/viewer.html, con recarga. Se ve también desde otros equipos de tu red. Otro puerto: `PORT=8081 just` |
 | `just build` | Solo compila `output/libro.pdf` |
 | `just clean` | Borra los PDF generados |
+
+### Visores de PDF recomendados
+
+Cualquiera sirve si recarga el archivo cuando cambia:
+
+- **Linux**: [Zathura](https://pwmt.org/projects/zathura/) (mínimo, teclas de vim), [Sioyek](https://sioyek.info/) (para libros técnicos), Okular o Evince.
+- **macOS**: [Skim](https://skim-app.sourceforge.io/) (activa *Preferencias → Sincronizar → Buscar cambios*). Vista Previa no siempre recarga sola.
+- **Para escribir**: la extensión [Tinymist](https://github.com/Myriad-Dreamin/tinymist) (VS Code, Neovim, Helix…) muestra la vista previa mientras escribes y salta del PDF al código con un clic.
 
 ## Estructura
 

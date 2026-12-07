@@ -4,7 +4,7 @@ Libro abierto en español, para todos los niveles, desde cero absoluto hasta exp
 Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención, responde en español, corto y sencillo.
 
 ## Comandos
-- `just zathura` (escribir), `just build`, `just` (visor web). Typst 0.15.1.
+- `just view [visor]` (escribir; visor del sistema o el indicado, p. ej. `zathura`), `just build`, `just` (visor web; `PORT=8081 just` si 8080 está ocupado). Typst 0.15.1. Soporte: Linux probado, macOS sin probar, Windows aún no.
 
 ## Estructura
 - `main.typ`: portada, hoja en blanco, preliminares, índice, prefacio, capítulos, bibliografía, sobre la portada, sobre el autor.

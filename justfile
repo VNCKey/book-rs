@@ -1,32 +1,29 @@
 export TYPST_FONT_PATHS := "fonts/fonts"
+# Incluye ~/.cargo/bin por si Typst se instaló con cargo y no está en el PATH
+export PATH := home_directory() / ".cargo" / "bin" + ":" + env("PATH")
 
-# Watch + servir + auto-refresh navegador (Windows/Mac)
+# Visor web con recarga automática (http://localhost:8080/viewer.html)
 default:
     ./scripts/serve.sh
 
-# Solo compilar
+# Solo compilar a output/libro.pdf
 build:
     mkdir -p output
-    ~/.cargo/bin/typst compile main.typ output/libro.pdf
-    rm -f *.pdf
+    typst compile --root . main.typ output/libro.pdf
 
-# Servir PDF en HTTP
+# Abrir el PDF y recompilar al guardar.
+# Sin argumento usa el visor predeterminado del sistema; también: `just view zathura`, `just view sioyek`, `just view skim`.
+view visor="":
+    mkdir -p output
+    typst watch --root . main.typ output/libro.pdf --open {{visor}}
+
+# Atajo para Zathura (Linux)
+zathura: (view "zathura")
+
+# Servir output/ en http://localhost:8080 sin recompilar
 serve:
-    python3 -m http.server 8080 --directory output
+    python3 -m http.server "${PORT:-8080}" --directory output
 
-# Linux: Zathura + auto-recompile
-zathura:
-    @bash -c '\
-        mkdir -p output && \
-        ~/.cargo/bin/typst watch --root . main.typ output/libro.pdf & \
-        WATCH_PID=$! && \
-        zathura output/libro.pdf & \
-        ZATHURA_PID=$! && \
-        trap "kill $WATCH_PID $ZATHURA_PID 2>/dev/null || true" INT TERM EXIT && \
-        wait -n $WATCH_PID $ZATHURA_PID && \
-        kill $WATCH_PID $ZATHURA_PID 2>/dev/null || true'
-
-
-# Limpiar PDFs generados
+# Borrar los PDF generados
 clean:
-    rm -rf output/*.pdf *.pdf
+    rm -f output/*.pdf
