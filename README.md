@@ -45,11 +45,15 @@ El libro queda en `output/libro.pdf`.
 
 ### Visores de PDF recomendados
 
-Cualquiera sirve si recarga el archivo cuando cambia:
+Para escribir conviene un visor que recargue el PDF solo al cambiar, sin perder la página:
 
-- **Linux**: [Zathura](https://pwmt.org/projects/zathura/) (mínimo, teclas de vim), [Sioyek](https://sioyek.info/) (para libros técnicos), Okular o Evince.
-- **macOS**: [Skim](https://skim-app.sourceforge.io/) (activa *Preferencias → Sincronizar → Buscar cambios*). Vista Previa no siempre recarga sola.
-- **Para escribir**: la extensión [Tinymist](https://github.com/Myriad-Dreamin/tinymist) (VS Code, Neovim, Helix…) muestra la vista previa mientras escribes y salta del PDF al código con un clic.
+| Sistema | Recomendado | Otras opciones |
+|---|---|---|
+| **Linux** | [Zathura](https://pwmt.org/projects/zathura/) (mínimo, teclas de vim) | [Sioyek](https://sioyek.info/) (para libros técnicos), Papers, Okular, Evince |
+| **macOS** | [Skim](https://skim-app.sourceforge.io/) (activa en sus preferencias la opción de buscar cambios en el archivo) | Vista Previa no siempre recarga sola |
+| **Windows** | [SumatraPDF](https://www.sumatrapdfreader.org/) | — (los comandos de `just` aún no funcionan en Windows) |
+
+Para escribir también ayuda la extensión [Tinymist](https://github.com/Myriad-Dreamin/tinymist) (VS Code, Neovim, Helix…): muestra la vista previa mientras escribes y salta del PDF al código con un clic.
 
 ## Estructura
 
