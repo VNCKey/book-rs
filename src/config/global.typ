@@ -20,9 +20,9 @@
     fill: rgb(..fill.components().slice(0, -1), 40),
     radius: 2pt,
     dx: -0.2em,
-    dy: -1.0em,
+    dy: -0.85em,
     extended-width: 0.45em,
-    extended-height: 1.4em,
+    extended-height: 1.15em, // menor que la línea: no se tocan
   )
 }
 
@@ -41,20 +41,33 @@
   show raw.where(block: true): it => {
     codly(
       enabled: true,
-      radius: 7pt,
-      inset: (x: .7em, y: .45em),
-      fill: rgb("#F4F2EF"),
+      radius: 0pt,
+      inset: (x: 0pt, y: if it.lang in ("bash", "sh", "console", "shell", "txt") { .25em } else { .42em }), // aire entre líneas
+      fill: none,
       zebra-fill: none,
-      number-placement: "outside",
+      number-placement: "inside",
       lang-format: (_, _, _) => [],
-      number-format: none,
+      // números solo en código; en la terminal confundirían
+      number-format: if it.lang in ("rust", "toml") { n => box(width: 1.8em, text(8pt, fill: luma(150), str(n))) } else { none },
       stroke: none,
     )
-    it
+    // el "padding" del bloque va aquí, como en CSS
+    // terminal = oscura y sin colores; código = claro, con colores y números
+    if it.lang == "txt" { it } // ya envuelto por la rama de terminal
+    else if it.lang in ("bash", "sh", "console", "shell") {
+      block(width: 100%, breakable: false, fill: noche.lighten(5%), radius: 4pt, inset: (x: 12pt, y: 5pt), {
+        show raw: set text(size: 10.5pt, fill: luma(225)) // mismo tamaño que el código
+        raw(it.text, block: true, lang: "txt") // "txt" = sin colores de sintaxis
+      })
+    } else {
+      block(width: 100%, breakable: false, fill: rgb("#F4F2EF"), radius: 8pt, inset: (x: 16pt, y: 11pt), it)
+    }
   }
 
   // ── Headings ──────────────────────────────────────────────
+  // cada capítulo empieza en página nueva
   show heading.where(level: 1): it => [
+    #if it.numbering != none { pagebreak(weak: true) } // solo capítulos numerados
     #grid(
       columns: (6pt, 1fr),
       column-gutter: 2pt,
@@ -92,6 +105,12 @@
     #v(0.3em)
   ]
 
+  // niveles 4 y 5: subtítulos pequeños sin número (no salen en el índice)
+  show heading.where(level: 4): it => block(above: 1.3em, below: 0.7em,
+    text(11.5pt, weight: "bold", fill: rust-dark, it.body))
+  show heading.where(level: 5): it => block(above: 1.1em, below: 0.6em,
+    text(10.5pt, weight: "bold", style: "italic", fill: rust-mid, it.body))
+
   // ── Párrafos ──────────────────────────────────────────────
   set par(
     justify: true,
@@ -127,24 +146,17 @@
   } else { it }
 
   // ── Tablas ─────────────────────────────────────────────────
+  // cabecera oscura, sin marco; solo líneas finas entre filas
   set table(
-    stroke: (paint: rust-orange, thickness: 1pt),
-    fill: (x, y) => if y == 0 { rust-orange.lighten(85%) } else if calc.odd(y) { rgb("#fff5f0") } else { white },
-    inset: 8pt,
+    stroke: (x, y) => if y > 0 { (top: 0.5pt + luma(215)) } else { none },
+    fill: (x, y) => if y == 0 { noche.lighten(7%) } else { none },
+    inset: (x: 9pt, y: 7pt),
+    align: left + horizon,
   )
-
-  show table.cell.where(y: 0): set text(weight: "bold")
-
-  show table.cell: it => {
-    if it.x == 0 or it.y == 0 {
-      set text(white)
-      strong(it)
-    } else if it.body == [] {
-      pad(..it.inset)[_N/A_]
-    } else {
-      it
-    }
-  }
+  show table: set text(size: 10.5pt)
+  show table: set par(justify: false)
+  show table.cell.where(y: 0): set text(fill: white, weight: "bold")
+  show table.cell: it => if it.body == [] and it.y > 0 { pad(..it.inset)[_N/A_] } else { it }
 
   // ── Figuras ────────────────────────────────────────────────
   set figure(

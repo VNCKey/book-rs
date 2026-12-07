@@ -9,10 +9,10 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 ## Estructura
 - `main.typ`: portada, hoja en blanco, preliminares, índice, prefacio, capítulos, bibliografía, sobre la portada, sobre el autor.
 - `src/config/`: `libro.typ` (datos y marca), `tema.typ` (colores y fuentes), `global.typ` (estilo; reexporta los otros dos y las cajas). `src/portada/`: `portada.typ` y `arte.typ` (dibujos, los reutiliza `sobre_portada.typ`).
-- `src/figuras/`: figuras por capítulo (`capitulo_01.typ`, usa `fletcher`).
-- `src/componentes/`: piezas reutilizables (`cajas.typ`, que `global.typ` reexporta; `tarjetas.typ`: `cifra`, `tarjetas`, `tarjeta`).
+- `src/figuras/`: figuras por capítulo (`capitulo_01.typ`, `capitulo_03.typ`; usan `fletcher`).
+- `src/componentes/`: piezas reutilizables (`cajas.typ`, que `global.typ` reexporta; `tarjetas.typ`: `cifra`, `tarjetas`, `tarjeta`; `arbol.typ`; `pasos.typ`: `paso`, `por-sistema`; `leyenda.typ`; `comparar.typ`; `codigo.typ`: `resaltado`; `mod.typ` los reúne).
 - `src/preliminares/`: `frond_matter.typ`, `prefacio.typ`. `src/final/`: `sobre_portada.typ`, `sobre_autor.typ`.
-- `src/capitulos/mod.typ` incluye los capítulos. `01-hardware/` se publica; `02-hola-mundo/` todavía no.
+- `src/capitulos/mod.typ` incluye los capítulos: `01-hardware/` (cap. 1 y 2), `02-hola-mundo/` (cap. 3 y 4, en `sections/`) `03-tipos/` (cap. 5) y de `04-control/` a `19-conclusion/` (cap. 6 a 21: control, funciones, propiedad, structs, enums, colecciones, errores, iteradores, genéricos, traits, lifetimes, módulos, tests, punteros, async, conclusión). Cada capítulo importa solo `/src/config/global.typ` y `/src/componentes/mod.typ`.
 - `archivo/`: material antiguo y pruebas, no se publica; tiene contenido único, no borrar. Sus rutas de import ya no valen.
 - Plan del libro: `docs/TABLA_DE_CONTENIDO.md`. Visión: `docs/VISION.md`.
 
@@ -20,8 +20,9 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 `typst` (documentación en `docs/typst/`), `estilo-libro`, `diseno-libro`, agente `revisor-libro`.
 
 ## Pendiente
+- Capítulos 5 a 20 migrados *fielmente* desde `archivo/` (sin recortar; el autor decide qué reducir, capítulo por capítulo). La conclusión (cap. 21) es nueva: la antigua estaba vacía. Falta revisión del autor. Ejemplos: `python3 scripts/probar-ejemplos.py src/capitulos/*/sections/*.typ` (muchos fallan por ser fragmentos o errores a propósito).
 - "Sobre el autor" con texto de relleno. Prólogo quitado por ahora; quizá se añada después (lo escribe otra persona).
-- Prefacio, "Cómo leer", "Sobre la portada" y "Sobre el autor" no salen en el índice.
+- Capítulos 3 a 6 reescritos con los componentes; ejemplos de Rust probados con `rustc`, comandos de Windows sin probar. Falta revisión del autor.
 - Prefacio ya corregido; conservar la voz del autor.
 - "Sobre la portada" describe las figuras de la portada: actualizar si cambian.
 - Licencia CC BY-SA 4.0 (texto) y MIT (código): escrita en créditos, sin confirmar; faltan archivos LICENSE.

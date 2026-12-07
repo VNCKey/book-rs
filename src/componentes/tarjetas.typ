@@ -30,4 +30,4 @@
   },
 )
 
-#let tarjetas(columnas: 2, ..celdas) = grid(columns: (1fr,) * columnas, gutter: 10pt, ..celdas)
+#let tarjetas(columnas: 2, ..celdas) = block(breakable: false, grid(columns: (1fr,) * columnas, gutter: 10pt, ..celdas))

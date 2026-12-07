@@ -1,0 +1,8 @@
+#include "sections/a_intro.typ"
+#include "sections/b_enteros.typ"
+#include "sections/c_flotantes.typ"
+#include "sections/d_booleanos.typ"
+#include "sections/e_caracteres.typ"
+#include "sections/f_compuestos.typ"
+#include "sections/g_tuplas.typ"
+#include "sections/h_arrays.typ"
