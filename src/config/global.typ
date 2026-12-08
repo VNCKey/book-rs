@@ -11,6 +11,7 @@
 // ── Datos y tema (los importadores de este archivo también los reciben) ──
 #import "libro.typ": *
 #import "tema.typ": *
+#import "/src/componentes/marco.typ": marco-codigo
 #let title = libro.nombre + " · " + libro.subtitulo
 
 
@@ -60,7 +61,7 @@
         raw(it.text, block: true, lang: "txt") // "txt" = sin colores de sintaxis
       })
     } else {
-      block(width: 100%, breakable: false, fill: fondo-codigo, radius: 8pt, inset: (x: 16pt, y: 11pt), it)
+      marco-codigo(it.lang, it)
     }
   }
 

@@ -6,3 +6,4 @@
 #import "comparar.typ": *
 #import "arbol.typ": *
 #import "codigo.typ": *
+#import "salida.typ": *

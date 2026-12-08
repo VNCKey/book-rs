@@ -163,7 +163,7 @@ let x = 10; // también puede ir al final de una línea
 
 Un *bloque* es lo que va entre llaves `{ }`. El *alcance* (_scope_) es hasta dónde vive una variable: al salir del bloque donde nació, desaparece sola.
 
-```rust
+#en-archivo("src/main.rs")[```rust
 fn main() {
     let numero = 5;
     println!("Principal: numero = {}", numero);
@@ -175,15 +175,11 @@ fn main() {
 
     println!("Fuera del bloque: numero = {}", numero);
 }
-```
+```]
 
-La salida es:
+Al ejecutarlo verás:
 
-```bash
-Principal: numero = 5
-Dentro del bloque: numero = 20
-Fuera del bloque: numero = 5
-```
+#salida("Principal: numero = 5\nDentro del bloque: numero = 20\nFuera del bloque: numero = 5")
 
 Dentro del bloque hay otro `numero` que vale 20. Al cerrar la llave, ese desaparece y vuelve a verse el original. Así puedes reutilizar nombres sin conflictos y Rust libera la memoria en el momento justo.
 

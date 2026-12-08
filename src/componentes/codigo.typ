@@ -2,8 +2,9 @@
 // highlights: ((line: 1, start: 1, end: 9, fill: color), ...), columnas desde 1.
 #import "@preview/codly:1.3.0": local
 #import "/src/config/tema.typ": *
+#import "marco.typ": marco-codigo, en-archivo
 
-#let resaltado(texto, highlights, lang: "rust", terminal: false) = local(
+#let resaltado(texto, highlights, lang: "rust", terminal: false, archivo: none) = local(
   // en la terminal (fondo oscuro) no hay recuadros: se colorea el texto de cada línea
   highlights: if terminal { () } else { highlights },
   // colores suaves: el código se lee mejor que el resaltado
@@ -22,7 +23,6 @@
       raw(texto, block: true, lang: "txt")
     })
   } else {
-    block(width: 100%, breakable: false, fill: fondo-codigo, radius: 8pt, inset: (x: 16pt, y: 11pt),
-      raw(texto, block: true, lang: lang))
+    marco-codigo(lang, raw(texto, block: true, lang: lang), archivo: archivo)
   },
 )

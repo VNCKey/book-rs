@@ -48,14 +48,14 @@ Cargo ya escribió un programa por ti. Compílalo y ejecútalo en un solo paso:
 
 El corazón es `Cargo.toml`, el «manifiesto»: dice qué es tu proyecto y qué necesita. Cargo lo escribió por ti:
 
-```toml
+#en-archivo("Cargo.toml")[```toml
 [package]
 name = "rustaceans"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-```
+```]
 
 #leyenda(
   lang: "toml",
