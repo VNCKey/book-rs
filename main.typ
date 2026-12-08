@@ -10,6 +10,7 @@
 // ▓ CONFIGURACION GLOBAL
 #import "/src/config/global.typ": *
 #show: template
+#register-glossary(terminos)
 
 #include "/src/preliminares/frond_matter.typ"
 
@@ -22,6 +23,8 @@
 
 //Módulos:
 #include "/src/capitulos/mod.typ"
+
+#include "/src/final/glosario.typ"
 
 #pagebreak(weak: true)
 #bibliography("/refs.bib")

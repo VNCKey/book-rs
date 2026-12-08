@@ -7,7 +7,7 @@ Para escribir en Rust, primero hay que instalarlo. La forma oficial es #link("ht
 
 == Abrir la terminal
 
-Todo este capítulo se hace desde la *terminal*: una ventana donde le das órdenes a la computadora escribiendo, en lugar de hacer clic. Ábrela así:
+Todo este capítulo se hace desde la #termino("terminal")[*terminal*]: una ventana donde le das órdenes a la computadora escribiendo, en lugar de hacer clic. Ábrela así:
 
 - *Linux (Ubuntu):* pulsa `Ctrl` + `Alt` + `T`.
 - *macOS:* pulsa `Cmd` + `Espacio`, escribe «Terminal» y pulsa `Intro`.
@@ -17,7 +17,7 @@ Cuando veas un bloque de código como los de este capítulo, escríbelo en la te
 
 == Linux y macOS
 
-Antes necesitas un *enlazador* (_linker_). Cuando Rust traduce tu programa, lo hace por piezas; el enlazador es quien junta todas esas piezas en un solo programa listo para usar, como quien emplata una receta. Instálalo una sola vez:
+Antes necesitas un #termino("enlazador")[*enlazador*] (_linker_). Cuando Rust traduce tu programa, lo hace por piezas; el enlazador es quien junta todas esas piezas en un solo programa listo para usar, como quien emplata una receta. Instálalo una sola vez:
 
 ```bash
 # macOS
@@ -91,7 +91,7 @@ Los números cambian con cada versión; lo importante es que no aparezca un erro
 
 Para escribir código sirve cualquier editor de texto, pero uno pensado para programar te ayuda mucho: colorea el código, te avisa de los errores mientras escribes y completa las palabras por ti.
 
-Te recomendamos #link("https://code.visualstudio.com")[VS Code], que es gratuito, con la extensión *rust-analyzer*, la herramienta oficial de Rust para editores. Búscala en la pestaña de extensiones de VS Code e instálala. Si ya usas otro editor, como Zed, Helix o Neovim, casi todos funcionan también con rust-analyzer.
+Te recomendamos #link("https://code.visualstudio.com")[VS Code], que es gratuito, con la extensión #termino("rust-analyzer")[*rust-analyzer*], la herramienta oficial de Rust para editores. Búscala en la pestaña de extensiones de VS Code e instálala. Si ya usas otro editor, como Zed, Helix o Neovim, casi todos funcionan también con rust-analyzer.
 
 == Actualización y desinstalación
 

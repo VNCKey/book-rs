@@ -3,7 +3,7 @@
 
 == De `rustc` a Cargo
 
-Compilar a mano con `rustc` sirve para aprender, pero se vuelve incómodo en cuanto el programa crece: librerías externas, varios archivos, un orden de compilación... *Cargo* se encarga de todo eso. Es la herramienta que usarás casi siempre, y ya se instaló junto con Rust.
+Compilar a mano con `rustc` sirve para aprender, pero se vuelve incómodo en cuanto el programa crece: librerías externas, varios archivos, un orden de compilación... #termino("cargo")[*Cargo*] se encarga de todo eso. Es la herramienta que usarás casi siempre, y ya se instaló junto con Rust.
 
 Vamos a crear tu primer proyecto con Cargo.
 
@@ -22,7 +22,7 @@ Cargo crea una carpeta con todo lo necesario:
 
 #arbol((0, "rustaceans/"), (1, "Cargo.toml"), (1, "src/"), (2, "main.rs"), (1, ".gitignore"))
 
-El archivo `.gitignore` es para _Git_, un programa que guarda el historial de los cambios de tu código. Si tienes Git instalado, Cargo también crea una carpeta oculta, `.git`. Por ahora no necesitas ninguno de los dos.
+El archivo `.gitignore` es para #termino("git")[_Git_], un programa que guarda el historial de los cambios de tu código. Si tienes Git instalado, Cargo también crea una carpeta oculta, `.git`. Por ahora no necesitas ninguno de los dos.
 
 #paso(2)[Ejecútalo]
 
@@ -62,7 +62,7 @@ edition = "2024"
   (rgb("#2F5D8C"), "[package]", [La ficha del proyecto: su nombre, su versión y la edición de Rust.]),
   (rgb("#CE422B"), "version", [`0.1.0` indica que está en desarrollo inicial. La `1.0.0` suele reservarse para cuando el proyecto ya es estable.]),
   (rgb("#9A6B00"), "edition", [Rust no tendrá un «Rust 2.0» que rompa el código viejo: cada pocos años publica una _edición_ (2015, 2018, 2021, 2024). Con `"2024"` usas las reglas más modernas, y las librerías de otras ediciones siguen funcionando contigo.]),
-  (rgb("#2E7D5B"), "[dependencies]", [Aquí irán las librerías (_crates_) que uses, descargadas de #link("https://crates.io")[crates.io]. Por ahora está vacío.]),
+  (rgb("#2E7D5B"), "[dependencies]", [Aquí irán las librerías (#termino("crate")[_crates_]) que uses, descargadas de #link("https://crates.io")[crates.io]. Por ahora está vacío.]),
 )
 
 Tu código vive siempre en `src/main.rs`: Cargo espera encontrarlo ahí. Es la idea de «convención sobre configuración»: si sigues las costumbres, no tienes que explicarle nada.

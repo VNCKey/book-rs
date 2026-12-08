@@ -7,10 +7,11 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 - `just view [visor]` (escribir; visor del sistema o el indicado, p. ej. `zathura`), `just build`, `just` (visor web; `PORT=8081 just` si 8080 está ocupado). Typst 0.15.1. Soporte: Linux probado, macOS sin probar, Windows aún no.
 
 ## Estructura
-- `main.typ`: portada, hoja en blanco, preliminares, índice, prefacio, capítulos, bibliografía, sobre la portada, sobre el autor.
+- `main.typ`: portada, hoja en blanco, preliminares, índice, prefacio, capítulos, glosario, bibliografía, sobre la portada, sobre el autor.
 - `src/config/`: `libro.typ` (datos y marca), `tema.typ` (colores y fuentes), `global.typ` (estilo; reexporta los otros dos y las cajas). `src/portada/`: `portada.typ` y `arte.typ` (dibujos, los reutiliza `sobre_portada.typ`).
 - `src/figuras/`: figuras por capítulo (`capitulo_01.typ`, `capitulo_03.typ`; usan `fletcher`).
 - `src/componentes/`: piezas reutilizables (`cajas.typ`, que `global.typ` reexporta; `tarjetas.typ`: `cifra`, `tarjetas`, `tarjeta`; `arbol.typ`; `pasos.typ`: `paso`, `por-sistema`; `leyenda.typ`; `comparar.typ`; `codigo.typ`: `resaltado` (con `archivo:`); `marco.typ`: barra de los bloques de código, `en-archivo("src/main.rs")[```rust …```]` pone el nombre del archivo; `salida.typ`: `salida` (lo que imprime un programa); `mod.typ` los reúne).
+- Glosario (glossarium): palabras en `src/config/glosario.typ`; en el texto `#termino("clave")[palabra]` donde se explica; se imprime en `src/final/glosario.typ`.
 - `src/preliminares/`: `frond_matter.typ`, `prefacio.typ`. `src/final/`: `sobre_portada.typ`, `sobre_autor.typ`.
 - `src/capitulos/mod.typ` incluye los capítulos: `01-hardware/` (cap. 1 a 3: `a_computadora.typ` «Cómo funciona tu computadora», `b_por_que_rust.typ` «¿Por qué Rust?», `forja.typ` instalación), `02-hola-mundo/` (cap. 4 y 5, en `sections/`) `03-tipos/` (cap. 6) y de `04-control/` a `19-conclusion/` (cap. 7 a 22: control, funciones, propiedad, structs, enums, colecciones, errores, iteradores, genéricos, traits, lifetimes, módulos, tests, punteros, async, conclusión). Cada capítulo importa solo `/src/config/global.typ` y `/src/componentes/mod.typ`.
 - `archivo/`: material antiguo y pruebas, no se publica; tiene contenido único, no borrar. Sus rutas de import ya no valen.

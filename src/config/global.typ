@@ -6,10 +6,12 @@
 // ── Imports ────────────────────────────────────────────────────
 #import "@preview/codly:2.0.0" as codly
 #import "@preview/pinit:0.2.2": *
+#import "@preview/glossarium:0.5.10": make-glossary, register-glossary, print-glossary, gls
 
 // ── Datos y tema (los importadores de este archivo también los reciben) ──
 #import "libro.typ": *
 #import "tema.typ": *
+#import "glosario.typ": terminos
 #import "/src/componentes/marco.typ": marco-codigo
 #let title = libro.nombre + " · " + libro.subtitulo
 
@@ -206,8 +208,14 @@
   }
 
 
+  // glosario: va al final, después de las reglas de figuras (lo pide glossarium)
+  show: make-glossary
+
   doc
 }
+
+// Palabra del glosario: #termino("compilador")[*compilador*] enlaza con su explicación
+#let termino(clave, cuerpo) = gls(clave, display: cuerpo)
 
 // ── Funciones utilitarias ─────────────────────────────────────
 

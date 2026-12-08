@@ -8,7 +8,7 @@
 
 ¡Llegó el momento de escribir tu primer programa! Casi todo el mundo empieza igual: haciendo que la computadora te salude con *«¡Hola, mundo!»* @klabnik2026rust3rd_md. Es pequeño, pero te enseña lo esencial: cómo se escribe, cómo se compila y cómo se ejecuta un programa.
 
-Lo haremos a mano, con *`rustc`*, el compilador oficial de Rust, para ver paso a paso qué ocurre. Más adelante conocerás a Cargo, que hace casi todo esto por ti.
+Lo haremos a mano, con *`rustc`*, el #termino("compilador")[compilador] oficial de Rust, para ver paso a paso qué ocurre. Más adelante conocerás a Cargo, que hace casi todo esto por ti.
 
 Son cinco pasos. Hazlos en orden y no te saltes ninguno.
 
@@ -30,7 +30,7 @@ Ahora tu carpeta se ve así:
 
 #arbol((0, "proyecto/"), (1, "main.rs"))
 
-La extensión *`.rs`* es la que usa el código fuente de Rust @klabnik2026rust3rd_md. El nombre `main.rs` es una costumbre: el archivo podría llamarse de otra forma. Lo que de verdad importa es la _función_ `main` que vas a escribir ahora: por ahí empieza todo programa.
+La extensión *`.rs`* es la que usa el código fuente de Rust @klabnik2026rust3rd_md. El nombre `main.rs` es una costumbre: el archivo podría llamarse de otra forma. Lo que de verdad importa es la #termino("funcion")[_función_] `main` que vas a escribir ahora: por ahí empieza todo programa.
 
 #paso(3)[Escribe el programa]
 
@@ -50,7 +50,7 @@ Cada color del código es una pieza con su propio trabajo:
 #leyenda(
   (rgb("#d93d3d"), "fn main()", [Aquí nace tu programa. `fn` declara una _función_ (un bloque de instrucciones con nombre) y `main` es el nombre que Rust busca para empezar @klabnik2026rust3rd_md. Los paréntesis vacíos dicen que no recibe nada.]),
   (rgb("#3d8ed9"), "{  }", [Las llaves encierran lo que hace la función: todo lo que va entre `{` y `}` le pertenece.]),
-  (rgb("#64d93d"), "println!", [Imprime una línea de texto en pantalla. El `!` avisa que es una _macro_: una instrucción que escribe código por ti al compilar @klabnik2026rust3rd_md.]),
+  (rgb("#64d93d"), "println!", [Imprime una línea de texto en pantalla. El `!` avisa que es una #termino("macro")[_macro_]: una instrucción que escribe código por ti al compilar @klabnik2026rust3rd_md.]),
   (rgb("#d742f5"), "(\"¡Hola, mundo!\");", [El texto que se imprime, entre comillas. Admite tildes y emojis. El `;` final cierra la instrucción.]),
 )
 
@@ -60,7 +60,7 @@ Cada color del código es una pieza con su propio trabajo:
 
 #compilador
 
-Rust traduce todo tu programa _antes_ de ejecutarlo y lo guarda en un archivo nuevo: el _ejecutable_. Por eso, una vez compilado, el programa funciona solo, sin necesitar a Rust. Puedes compartirlo con alguien que no lo tenga instalado, siempre que use el mismo sistema que tú: un programa compilado en Linux no funciona en Windows, ni al revés @klabnik2026rust3rd_md.
+Rust traduce todo tu programa _antes_ de ejecutarlo y lo guarda en un archivo nuevo: el #termino("ejecutable")[_ejecutable_]. Por eso, una vez compilado, el programa funciona solo, sin necesitar a Rust. Puedes compartirlo con alguien que no lo tenga instalado, siempre que use el mismo sistema que tú: un programa compilado en Linux no funciona en Windows, ni al revés @klabnik2026rust3rd_md.
 
 En la carpeta de `main.rs`, ejecuta el compilador:
 

@@ -9,11 +9,11 @@
 	No importa qué tan complicado o avanzado parezca el código en el monitor: al final del día, tu computadora no es más que un inmenso entramado de circuitos y millones de transistores microscópicos, encendiéndose y apagándose en un mar incesante de ceros y unos. Veamos cómo algo tan simple se convierte en todo lo que ves en pantalla.
 
 	== Todo son ceros y unos
-	Piensa en el interruptor de la luz de tu cuarto: solo puede estar encendido o apagado. Dentro de tu computadora hay millones de interruptores así, tan pequeños que no se ven ni con lupa. Se llaman *transistores*.
+	Piensa en el interruptor de la luz de tu cuarto: solo puede estar encendido o apagado. Dentro de tu computadora hay millones de interruptores así, tan pequeños que no se ven ni con lupa. Se llaman #termino("transistor")[*transistores*].
 
-	La computadora no entiende palabras ni dibujos; lo único que sabe es si cada interruptor está encendido o apagado. Para anotarlo usamos dos números: *1* para encendido y *0* para apagado. Cada interruptor guarda un *bit*, el trocito de información más pequeño que existe.
+	La computadora no entiende palabras ni dibujos; lo único que sabe es si cada interruptor está encendido o apagado. Para anotarlo usamos dos números: *1* para encendido y *0* para apagado. Cada interruptor guarda un #termino("bit")[*bit*], el trocito de información más pequeño que existe.
 
-	Un bit solo puede decir «sí» o «no», que es muy poco. Por eso se juntan de ocho en ocho, y a ese grupo lo llamamos *byte*. Con ocho interruptores hay 256 combinaciones distintas: de sobra para darle una a cada letra.
+	Un bit solo puede decir «sí» o «no», que es muy poco. Por eso se juntan de ocho en ocho, y a ese grupo lo llamamos #termino("byte")[*byte*]. Con ocho interruptores hay 256 combinaciones distintas: de sobra para darle una a cada letra.
 
 	#bits-a-letra
 
@@ -22,7 +22,7 @@
 	Esto lo usarás desde tus primeros programas: en Rust eliges si un número ocupa 1, 2, 4 u 8 bytes. Con un solo byte puedes contar hasta 255; si necesitas más, eliges uno más grande. Lo verás en el capítulo de tipos de datos.
 
 	== La cocina de tu computadora
-	Imagina una cocina. El *procesador* (CPU) es el cocinero: hace todo el trabajo, rapidísimo. La *memoria* (RAM) es la mesa: ahí está lo que se usa ahora mismo. Y el *disco* es la despensa: guarda todo lo demás, aunque apagues la computadora.
+	Imagina una cocina. El #termino("procesador")[*procesador*] (CPU) es el cocinero: hace todo el trabajo, rapidísimo. La #termino("ram")[*memoria*] (RAM) es la mesa: ahí está lo que se usa ahora mismo. Y el #termino("disco")[*disco*] es la despensa: guarda todo lo demás, aunque apagues la computadora.
 
 	#tres-piezas
 
@@ -34,7 +34,7 @@
 	Esa segunda virtud es la gran idea de Rust, y la irás descubriendo a lo largo de todo el libro.
 
 	== La memoria: casilleros con dirección
-	La memoria es una fila enorme de casilleros. Cada casillero guarda un byte y tiene un número único, su *dirección*. Cuando tu programa guarda un dato, ocupa uno o varios casilleros; para leerlo de nuevo, el procesador va directo a esa dirección.
+	La memoria es una fila enorme de casilleros. Cada casillero guarda un byte y tiene un número único, su #termino("direccion")[*dirección*]. Cuando tu programa guarda un dato, ocupa uno o varios casilleros; para leerlo de nuevo, el procesador va directo a esa dirección.
 
 	#casilleros
 
@@ -58,7 +58,7 @@
 
 	#desbordamiento
 
-	Este truco se llama *desbordamiento de búfer* (_buffer overflow_). Un _búfer_ es solo un espacio reservado en la memoria, y desbordarlo es pasarse de él, como cuando llenas un vaso con demasiada agua.
+	Este truco se llama #termino("desbordamiento")[*desbordamiento de búfer*] (_buffer overflow_). Un #termino("bufer")[_búfer_] es solo un espacio reservado en la memoria, y desbordarlo es pasarse de él, como cuando llenas un vaso con demasiada agua.
 
 	Con este y otros trucos parecidos, los atacantes lograban tomar el control de un sistema. No era magia oscura; era física pura aplicada a la máquina.
 

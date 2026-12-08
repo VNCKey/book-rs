@@ -32,11 +32,11 @@
   == ¿Qué lo hace diferente?
   Para entenderlo, volvamos a la cocina. Al cocinar, la mesa se llena de platos usados que ocupan sitio, y alguien tiene que recogerlos. Cada lenguaje lo resuelve a su manera:
 
-  - *Java o Python* tienen un ayudante que recoge la mesa por ti; se llama _recolector de basura_. Es muy cómodo, pero de vez en cuando detiene la cocina un momento para limpiar, y no sabes cuándo.
+  - *Java o Python* tienen un ayudante que recoge la mesa por ti; se llama #termino("recolector")[_recolector de basura_]. Es muy cómodo, pero de vez en cuando detiene la cocina un momento para limpiar, y no sabes cuándo.
   - *C o C++* te dejan recoger a ti. Es muy rápido, pero si se te olvida, la mesa se llena; y si recoges un plato que alguien todavía estaba usando, todo se viene abajo.
   - *Rust* tiene un inspector que revisa tus recetas _antes_ de abrir la cocina. Si todo cuadra, cada plato se recoge solo, justo cuando deja de usarse.
 
-  Ese inspector es el *compilador*. Antes de que tu programa funcione, hay que traducir lo que escribiste a los ceros y unos que entiende la máquina: a eso se le llama _compilar_. El compilador de Rust, además de traducir, revisa las reglas de la memoria. Si algo no cuadra, no te deja seguir y te explica por qué, como un profesor que corrige tu examen antes de que lo entregues, no después.
+  Ese inspector es el #termino("compilador")[*compilador*]. Antes de que tu programa funcione, hay que traducir lo que escribiste a los ceros y unos que entiende la máquina: a eso se le llama _compilar_. El compilador de Rust, además de traducir, revisa las reglas de la memoria. Si algo no cuadra, no te deja seguir y te explica por qué, como un profesor que corrige tu examen antes de que lo entregues, no después.
 
   Así se evitan, antes de que existan, fallos que en otros lenguajes aparecen cuando el programa ya está en manos de la gente: aplicaciones que se cierran solas, datos que se mezclan cuando varias tareas trabajan a la vez o agujeros de seguridad como el desbordamiento de búfer. El resultado es un lenguaje casi tan cercano a la máquina como C, pero con la tranquilidad de que muchos de los errores más difíciles de encontrar simplemente no pueden ocurrir.
 
