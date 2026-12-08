@@ -19,6 +19,7 @@
   (key: "procesador", short: "procesador (CPU)", description: [La pieza que hace los cálculos y sigue las instrucciones de los programas. En la cocina del libro, el cocinero.]),
   (key: "ram", short: "RAM", description: [La memoria donde está lo que se usa ahora mismo: muy rápida, pero se borra al apagar. En la cocina del libro, la mesa.]),
   (key: "recolector", short: "recolector de basura", description: [Ayudante de lenguajes como Java o Python que libera la memoria que ya no se usa mientras el programa funciona. Rust no lo necesita.]),
+  (key: "unicode", short: "Unicode", description: [La lista mundial que le da un número a cada símbolo de todos los idiomas, emojis incluidos. La `A` es el 65; el 🦀, el 129 408.]),
   (key: "rust-analyzer", short: "rust-analyzer", description: [Extensión para tu editor que te avisa de los errores y completa el código mientras escribes.]),
   (key: "tipo", short: "tipo", description: [Qué clase de dato es un valor (número, letra, sí o no…) y cuántos bytes ocupa en la memoria. Por ejemplo, `u8` es un número de 0 a 255 que ocupa un byte.]),
   (key: "terminal", short: "terminal", description: [Ventana donde le das órdenes a la computadora escribiendo, en lugar de hacer clic.]),

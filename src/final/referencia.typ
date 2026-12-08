@@ -85,3 +85,38 @@ Orden en que Rust resuelve los operadores, del primero al último (como la multi
 + `||`
 
 Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true) || false```, que da `true`.
+
+== Caracteres <ref-caracteres>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto, auto),
+    [Escribes], [Qué hace], [Ejemplo], [Resultado],
+    [`is_alphabetic()`], [¿Es una letra?], [```rs 'A'.is_alphabetic()```], [`true`],
+    [`is_numeric()`], [¿Es una cifra?], [```rs '7'.is_numeric()```], [`true`],
+    [`is_uppercase()`], [¿Es mayúscula?], [```rs 'A'.is_uppercase()```], [`true`],
+    [`is_lowercase()`], [¿Es minúscula?], [```rs 'a'.is_lowercase()```], [`true`],
+    [`is_whitespace()`], [¿Es un espacio?], [```rs ' '.is_whitespace()```], [`true`],
+    [`to_ascii_uppercase()`], [La pasa a mayúscula], [```rs 'a'.to_ascii_uppercase()```], [`'A'`],
+    [`as u32`], [Su número (código Unicode)], [```rs 'A' as u32```], [`65`],
+  ),
+  caption: [Métodos de los caracteres.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Significa],
+    [`\n`], [Salto de línea],
+    [`\t`], [Tabulador],
+    [`\\`], [Una barra invertida `\`],
+    [`\'`], [Una comilla simple dentro de un `char`: `'\''`],
+    [`\"`], [Una comilla doble dentro de un texto],
+    [`\r`], [Retorno de carro (vuelve al principio de la línea)],
+    [`\0`], [El carácter nulo (el número 0)],
+    [`\u{1F980}`], [Un carácter por su código Unicode: 🦀],
+  ),
+  caption: [Caracteres que se escriben con barra invertida.],
+  supplement: [Tabla],
+)

@@ -1,94 +1,22 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
+#import "/src/figuras/capitulo_06.typ": char-por-dentro
 
-=== Carácter
+== Un carácter: `char`
 
-El tipo `char` en Rust es una representación completa y segura de cualquier carácter Unicode.
+Un `char` guarda *un solo* carácter: una letra, una cifra, un signo o incluso un emoji. Se escribe entre comillas simples: `'A'`. Las comillas dobles, `"Hola"`, son para textos de varias letras, que tienen su propio capítulo.
 
-==== Representación de Caracteres
+Por dentro, cada símbolo es un número. Hay una lista mundial, #termino("unicode")[_Unicode_], que le da un número a cada símbolo de todos los idiomas: la `A` es el 65 que viste en el capítulo 1, y el 🦀 es el 129 408. Un byte solo llega hasta 255, así que Rust le da a cada `char` 4 bytes, sitio de sobra para cualquier número. ¿Y cómo se reparte un número grande entre varios casilleros? Dividiendo entre 256 y guardando lo que sobra, igual que separas las cifras de un número dividiendo entre 10:
 
-Los literales de tipo `char` se escriben entre comillas simples (`'`), distinguiéndose así de las cadenas de
-texto que utilizan comillas dobles (`"`):
-
-```rust
-let letra: char = 'A';
-let minuscula: char = 'ñ';
-let numero: char = '7';
-let simbolo: char = '©';
-let emoji: char = '😎';
-let kanji: char = '字';
-let arabe: char = 'ع';
-```
-
-==== Métodos de Inspección
-
-Rust proporciona una amplia colección de métodos para analizar las propiedades de un carácter:
-
-===== Clasificación de Caracteres
+#char-por-dentro
 
 ```rust
-let c = 'A';
-
-// Propiedades alfabéticas
-println!("¿Alfabético?: {}", c.is_alphabetic());      // true
-println!("¿Alfanumérico?: {}", c.is_alphanumeric());  // true
-println!("¿Mayúscula?: {}", c.is_uppercase());        // true
-println!("¿Minúscula?: {}", c.is_lowercase());        // false
-
-// Propiedades numéricas
-let numero = '7';
-println!("¿Dígito?: {}", numero.is_numeric());        // true
-println!("¿Dígito ASCII?: {}", numero.is_ascii_digit()); // true
-
-// Espacios en blanco
-let espacio = ' ';
-println!("¿Espacio?: {}", espacio.is_whitespace());   // true
-
-// Control y formato
-let tab = '\t';
-println!("¿Control?: {}", tab.is_control());          // true
+let letra = 'A';
+let enie: char = 'ñ';
+let siete = '7';        // un símbolo, no el número 7
+let cangrejo = '🦀';    // la mascota de Rust
 ```
 
-==== Secuencias de Escape
+Fíjate en `'7'`: es el dibujo de la cifra, no un número. No puedes sumarle 1, igual que no puedes sumarle 1 a la letra `A`.
 
-Rust soporta varias secuencias de escape para representar caracteres especiales:
-
-#figure(
-  table(
-    columns: (auto, auto, 1fr),
-    align: (center, center, left),
-    table.header(
-      [*Secuencia*],
-      [*Carácter*],
-      [*Descripción*]
-    ),
-    [`\n`], [Nueva línea], [Line feed (LF)],
-    [`\r`], [Retorno de carro], [Carriage return (CR)],
-    [`\t`], [Tabulador], [Tabulador horizontal],
-    [`\\`], [Barra invertida], [Backslash literal],
-    [`\'`], [Comilla simple], [Necesaria en literales char],
-    [`\0`], [Carácter nulo], [Byte cero],
-    [`\x7F`], [ASCII hex], [Carácter ASCII en hexadecimal (2 dígitos)],
-    [`\u{1F680}`], [Unicode], [Carácter Unicode (hasta 6 dígitos hex)],
-  ),
-  caption: [Secuencias de escape para caracteres],
-  supplement: [Tabla]
-)
-
-```rust
-// Secuencias comunes
-let nueva_linea = '\n';
-let tab = '\t';
-let comilla = '\'';
-let backslash = '\\';
-
-// ASCII hexadecimal
-let delete = '\x7F';  // Carácter DEL
-
-// Unicode con código
-let cohete = '\u{1F680}';  // 🚀
-let corazon = '\u{2764}';  // ❤
-
-println!("Cohete: {}", cohete);
-println!("Corazón: {}", corazon);
-```
+Algunos caracteres no se pueden escribir tal cual, como el salto de línea. Para esos se usa la barra invertida: `'\n'` es «salta a la línea siguiente» y `'\t'` es un tabulador. La lista completa, y los métodos para preguntar si un `char` es letra, cifra o espacio, están en la #ver-referencia(<ref-caracteres>).

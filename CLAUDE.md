@@ -29,3 +29,4 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 - "Sobre la portada" describe las figuras de la portada: actualizar si cambian.
 - Licencia CC BY-SA 4.0 (texto) y MIT (código): escrita en créditos, sin confirmar; faltan archivos LICENSE.
 - Caps. 1 y 2 reescritos para lectores desde cero (dic. 2026): sin jerga, con la analogía de la cocina (CPU cocinero, RAM mesa, disco despensa) y los casilleros de memoria; el cap. 2 la retoma con el inspector (compilador). Falta cita en `refs.bib` para la historia del ascensor de Hoare.
+- Idea para el capítulo de textos (`String`/`&str`): figura UTF-8 con `A` = 1 byte, `ñ` = 2, `字` = 3, `🦀` = 4 (dentro de un texto cada símbolo ocupa lo justo; en un `char`, siempre 4).

@@ -88,15 +88,60 @@
   let no = stack(spacing: 5pt,
     align(center, [#codigo("!", tam: 11pt, color: kit-importante) #etiqueta([«no»], tam: 9pt)]),
     grid(columns: (auto, 1.15cm), gutter: 3pt, align: horizon,
-      [], [],
+      [], hide(cabeza("true")), // cabecera invisible: mismo alto que las otras tablas
       cabeza("!true"), celda(false),
       cabeza("!false"), celda(true),
     ))
   figure(kind: image,
     caption: [Verde es `true` y rojo es `false`. `&&` solo da verde si los dos lados lo son; `||`, si al menos uno lo es.],
-    grid(columns: 3, column-gutter: 1cm, align: bottom,
+    grid(columns: 3, column-gutter: 1cm, align: top,
       no,
       tabla("&&", [«y»], (a, b) => a and b),
       tabla("||", [«o»], (a, b) => a or b),
     ))
+}
+
+// Cómo se reparte 129 408 (el 🦀) en 4 casilleros: dividir entre 256 y guardar lo que sobra.
+// En escalera: lo que sobra en cada división queda justo encima de su casillero,
+// y una flecha lo baja a su sitio.
+#import "@preview/cetz:0.3.4": canvas, draw
+#let char-por-dentro = {
+  let (w, h) = (0.95, 0.6)                 // tamaño de cada casillero
+  let x(j) = 4.6 + 1.05 * j                // borde izquierdo de la columna j
+  let cx(j) = x(j) + w / 2                 // su centro
+  let y-final = 0.6
+  let filas = (("129 408 ÷ 256 = 505", "128"), ("505 ÷ 256 = 1", "249"), ("1 ÷ 256 = 0", "1"))
+  let azul = kit-dato.darken(5%)
+  let caja(j, yc, v, fondo, tinta) = {
+    draw.rect((x(j), yc - h / 2), (x(j) + w, yc + h / 2), radius: 0.06, fill: fondo, stroke: none)
+    draw.content((cx(j), yc), text(10pt, font: kit-mono, weight: "bold", fill: tinta, v))
+  }
+  figure(kind: image,
+    caption: [El 🦀 es el número 129 408. Se divide entre 256, y lo que sobra en cada división baja a su casillero.],
+    canvas(length: 1cm, {
+      // arriba: el símbolo y su número de Unicode (cajas a la medida del texto)
+      let ficha(cuerpo, borde) = box(fill: white, radius: 3pt, inset: (x: 7pt, y: 4pt), stroke: 0.9pt + borde, cuerpo)
+      draw.content((2.35, 4.55), anchor: "east", ficha(codigo("'🦀'", tam: 11pt), luma(190)))
+      draw.line((2.5, 4.55), (3.4, 4.55), stroke: 1.2pt + kit-importante, mark: (end: ">", fill: kit-importante, size: 0.18))
+      draw.content((3.55, 4.55), anchor: "west", stack(dir: ltr, spacing: 6pt,
+        ficha(codigo("129 408", tam: 11pt, color: kit-importante), kit-importante),
+        align(horizon, etiqueta([su número en _Unicode_], color: kit-importante, tam: 9.5pt))))
+      for (k, (cuenta, resto)) in filas.enumerate() {
+        let y = 3.4 - 0.8 * k
+        let j = 3 - k                      // la primera división llena el último casillero
+        // la primera división empieza con el mismo 129 408 de arriba, con el mismo marco naranja
+        let cuenta-vista = if k == 0 {
+          [#box(fill: white, radius: 3pt, inset: (x: 4pt, y: 2pt), outset: (y: 1pt), stroke: 0.9pt + kit-importante, codigo("129 408", color: kit-importante)) #codigo("÷ 256 = 505")]
+        } else { codigo(cuenta) }
+        draw.content((4.4, y), anchor: "east", [#cuenta-vista #std.h(4pt) #etiqueta([sobra])])
+        draw.line((4.5, y), (x(j) - 0.08, y), stroke: (paint: luma(190), thickness: 0.7pt, dash: "dotted"))
+        caja(j, y, resto, azul, white)
+        draw.line((cx(j), y - h / 2 - 0.05), (cx(j), y-final + h / 2 + 0.08),
+          stroke: 1pt + azul, mark: (end: ">", fill: azul, size: 0.18))
+      }
+      caja(0, y-final, "0", kit-gris, rust-dark)
+      for (j, v) in ((1, "1"), (2, "249"), (3, "128")) { caja(j, y-final, v, azul, white) }
+      // abajo: qué son esos cuatro casilleros
+      draw.content(((x(0) + x(3) + w) / 2, y-final - h / 2 - 0.3), etiqueta([los 4 bytes del `char` 🦀], tam: 9pt))
+    }))
 }
