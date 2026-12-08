@@ -69,3 +69,34 @@
       etiqueta(idea, tam: 9.5pt),
     )).flatten(),
   ))
+
+// Tablas de verdad de !, && y ||: verde = true, rojo = false
+#let tablas-verdad = {
+  let celda(v) = box(width: 1.15cm, height: 0.6cm, radius: 3pt,
+    fill: if v { kit-bien.lighten(80%) } else { kit-error.lighten(85%) },
+    align(center + horizon, codigo(if v { "true" } else { "false" }, tam: 8.5pt,
+      color: if v { kit-bien.darken(10%) } else { kit-error })))
+  let cabeza(t) = align(center + horizon, codigo(t, tam: 8.5pt, color: kit-contexto))
+  // tabla 2×2: filas = lado izquierdo, columnas = lado derecho
+  let tabla(op, nombre, f) = stack(spacing: 5pt,
+    align(center, [#codigo(op, tam: 11pt, color: kit-importante) #etiqueta(nombre, tam: 9pt)]),
+    grid(columns: (auto, 1.15cm, 1.15cm), gutter: 3pt, align: horizon,
+      [], cabeza("true"), cabeza("false"),
+      cabeza("true"), celda(f(true, true)), celda(f(true, false)),
+      cabeza("false"), celda(f(false, true)), celda(f(false, false)),
+    ))
+  let no = stack(spacing: 5pt,
+    align(center, [#codigo("!", tam: 11pt, color: kit-importante) #etiqueta([«no»], tam: 9pt)]),
+    grid(columns: (auto, 1.15cm), gutter: 3pt, align: horizon,
+      [], [],
+      cabeza("!true"), celda(false),
+      cabeza("!false"), celda(true),
+    ))
+  figure(kind: image,
+    caption: [Verde es `true` y rojo es `false`. `&&` solo da verde si los dos lados lo son; `||`, si al menos uno lo es.],
+    grid(columns: 3, column-gutter: 1cm, align: bottom,
+      no,
+      tabla("&&", [«y»], (a, b) => a and b),
+      tabla("||", [«o»], (a, b) => a or b),
+    ))
+}

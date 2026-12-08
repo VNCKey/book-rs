@@ -60,3 +60,28 @@ Los métodos y detalles de cada tipo, para buscar cuando los necesites. No hace 
   caption: [Valores especiales de los decimales.],
   supplement: [Tabla],
 )
+
+== Booleanos <ref-booleanos>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto, auto),
+    [Escribes], [Qué hace], [Ejemplo], [Resultado],
+    [`^`], [«O uno o el otro, pero no los dos» (XOR)], [```rs true ^ false```], [`true`],
+    [`as u8`], [Convierte en número: `false` es 0 y `true` es 1], [```rs true as u8```], [`1`],
+  ),
+  caption: [Más operaciones con booleanos.],
+  supplement: [Tabla],
+)
+
+Orden en que Rust resuelve los operadores, del primero al último (como la multiplicación antes que la suma):
+
++ `!` (negar)
++ `*`, `/`, `%`
++ `+`, `-`
++ `^`
++ Comparaciones: `==`, `!=`, `<`, `>`, `<=`, `>=`
++ `&&`
++ `||`
+
+Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true) || false```, que da `true`.
