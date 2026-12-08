@@ -30,17 +30,21 @@
   }
 })
 
+// Marco redondeado con el título sobre el borde (como un «legend»):
+// el título tapa la línea con un fondo blanco, igual que la hoja
 #let caja-nivel(etiqueta, color, tipo, cuerpo) = block(
   breakable: false, // una caja se lee entera
   width: 100%,
-  inset: (left: 10pt, right: 8pt, y: 8pt),
-  stroke: (left: 3pt + color),
-  fill: color.lighten(93%),
+  above: 1.8em, below: 1.4em,
+  inset: (left: 12pt, right: 12pt, top: 11pt, bottom: 9pt),
+  radius: 5pt,
+  stroke: 0.9pt + color,
 )[
-  #block(below: 0.5em, grid(columns: (1fr, auto), align: horizon,
-    text(8.5pt, weight: "bold", fill: color, tracking: 1.5pt, upper(etiqueta)),
-    icono(color, tipo),
-  ))
+  #place(top + left, dx: 0pt, dy: -11pt - 0.62em,
+    box(fill: white, inset: (x: 4pt), outset: (y: 1pt),
+      stack(dir: ltr, spacing: 4pt,
+        box(baseline: 2.5pt, icono(color, tipo)),
+        text(11.5pt, weight: "bold", fill: color, etiqueta))))
   #cuerpo
 ]
 #let en-simple(cuerpo) = caja-nivel("En simple", rgb("#2E7D5B"), "idea", cuerpo)
