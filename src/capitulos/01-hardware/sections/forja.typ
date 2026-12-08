@@ -1,16 +1,23 @@
 #import "/src/config/global.typ": *
 #import "/src/figuras/capitulo_01.typ": herramientas
 
-= Instalación y Herramientas
+= Instalación y herramientas
 
-La forma oficial y recomendada de instalar Rust es a través de #link("https://rustup.rs")[*rustup*],
-una herramienta que gestiona versiones del compilador y del ecosistema de herramientas asociadas.
-A diferencia de instalaciones manuales, #raw("rustup", lang: "bash") permite actualizar, cambiar
-de versión y desinstalar Rust con un solo comando.
+Para escribir en Rust, primero hay que instalarlo. La forma oficial es #link("https://rustup.rs")[*rustup*], un instalador que trae todo lo necesario y que, más adelante, te deja actualizar Rust o desinstalarlo con un solo comando.
+
+== Abrir la terminal
+
+Todo este capítulo se hace desde la *terminal*: una ventana donde le das órdenes a la computadora escribiendo, en lugar de hacer clic. Ábrela así:
+
+- *Linux (Ubuntu):* pulsa `Ctrl` + `Alt` + `T`.
+- *macOS:* pulsa `Cmd` + `Espacio`, escribe «Terminal» y pulsa `Intro`.
+- *Windows:* abre el menú Inicio, escribe «PowerShell» y pulsa `Intro`.
+
+Cuando veas un bloque de código como los de este capítulo, escríbelo en la terminal y pulsa `Intro`.
 
 == Linux y macOS
 
-Antes necesitas un *enlazador* (_linker_), la pieza que une tu código compilado en un programa. Instálalo una sola vez:
+Antes necesitas un *enlazador* (_linker_). Cuando Rust traduce tu programa, lo hace por piezas; el enlazador es quien junta todas esas piezas en un solo programa listo para usar, como quien emplata una receta. Instálalo una sola vez:
 
 ```bash
 # macOS
@@ -19,7 +26,7 @@ xcode-select --install
 sudo apt install build-essential
 ```
 
-En otras distribuciones, instala GCC o Clang. Después, descarga y ejecuta el instalador:
+En otras distribuciones de Linux, instala GCC o Clang. Después, descarga y ejecuta el instalador:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -27,22 +34,20 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 Las opciones `--proto '=https'` y `--tlsv1.2` obligan a que la descarga viaje cifrada.
 
-+ El instalador presentará tres opciones. Selecciona la opción `1` para proceder con la instalación estándar, que incluye todo lo necesario para comenzar.
++ El instalador presentará tres opciones. Selecciona la opción `1` para la instalación estándar, que incluye todo lo necesario para comenzar.
 
 + Al finalizar, el instalador mostrará el mensaje: _"Rust is installed now. Great!"_
 
-+ Para que la terminal reconozca los nuevos comandos, recarga las variables de entorno
-  sin necesidad de cerrarla:
++ Para que la terminal reconozca los nuevos comandos sin cerrarla, escribe:
 ```bash
 source $HOME/.cargo/env
 ```
 
-Alternativamente, cierra y vuelve a abrir la terminal.
+O, más fácil: cierra la terminal y ábrela de nuevo.
 
 == Windows
 
-En Windows, Rust requiere las herramientas de compilación de C++ de Microsoft, ya que el
-compilador las utiliza internamente para generar ejecutables nativos.
+En Windows, Rust necesita unas herramientas de Microsoft para poder crear programas: las herramientas de compilación de C++. El instalador te ayuda a conseguirlas.
 
 + Descarga y ejecuta `rustup-init.exe` desde
   #link("https://rust-lang.org/tools/install/")[rust-lang.org/tools/install].
@@ -50,35 +55,43 @@ compilador las utiliza internamente para generar ejecutables nativos.
 + Si te falta Visual Studio, el instalador *ofrece instalarlo por ti*. Acepta.
 
 + Si lo instalas a mano, selecciona *"Desktop Development with C++"*.
-  Si prefieres una instalación minimalista, ve a la pestaña _"Componentes individuales"_
-  y selecciona únicamente:
+  Si prefieres instalar lo mínimo, ve a la pestaña _"Componentes individuales"_
+  y selecciona solo:
 
-  - MSVC v143 — VS 2022 C++ x64/x86 build tools
+  - MSVC — C++ x64/x86 build tools (la versión más reciente)
   - Windows 11 SDK (la versión más reciente)
 
 + Al finalizar, cierra y vuelve a abrir la terminal para que Windows reconozca los comandos
   #raw("rustc", lang: "bash"), #raw("cargo", lang: "bash") y #raw("rustup", lang: "bash").
 
-Nota: Si prefieres trabajar en un entorno de desarrollo Unix desde Windows, puedes habilitar WSL (Windows Subsystem for Linux) y seguir las instrucciones de instalación para Linux.
+Nota: Windows también puede ejecutar Linux por dentro, con una función llamada WSL (_Windows Subsystem for Linux_). Si la usas, sigue los pasos de Linux.
 
-Independientemente del sistema operativo, ejecuta los siguientes comandos para confirmar que la instalación fue exitosa:
+== Comprobar que funciona
+
+En cualquier sistema, escribe estos dos comandos:
 ```bash
 rustc --version
 cargo --version
 ```
 
-Una salida similar a la siguiente indica que todo está en orden:
+Si ves algo parecido a esto, todo está en orden:
 ```bash
-rustc 1.100.1 (xxxxxxxxx aaaa-mm-dd)
-cargo 1.100.1 (xxxxxxxxx aaaa-mm-dd)
+rustc 1.xx.x (xxxxxxxxx aaaa-mm-dd)
+cargo 1.xx.x (xxxxxxxxx aaaa-mm-dd)
 ```
 
-La versión estable a finales de noviembre de 2026 es la 1.100.1. Si ves una más nueva, perfecto.
+Los números cambian con cada versión; lo importante es que no aparezca un error.
 
 #error-comun[
   - *`command not found: cargo`:* la terminal aún no sabe dónde está. Ciérrala y ábrela de nuevo.
   - *`linker 'cc' not found`:* falta el enlazador. Vuelve al primer paso de Linux y macOS.
 ]
+
+== Un editor para escribir
+
+Para escribir código sirve cualquier editor de texto, pero uno pensado para programar te ayuda mucho: colorea el código, te avisa de los errores mientras escribes y completa las palabras por ti.
+
+Te recomendamos #link("https://code.visualstudio.com")[VS Code], que es gratuito, con la extensión *rust-analyzer*, la herramienta oficial de Rust para editores. Búscala en la pestaña de extensiones de VS Code e instálala. Si ya usas otro editor, como Zed, Helix o Neovim, casi todos funcionan también con rust-analyzer.
 
 == Actualización y desinstalación
 
@@ -116,63 +129,7 @@ No instalaste solo un compilador, sino un equipo completo@klabnik2026rust3rd_md 
 ]
 
 #ya-sabes[
-  Instalaste Rust con `rustup`, comprobaste la versión y sabes actualizarlo, desinstalarlo y abrir su documentación.
+  Abriste la terminal, instalaste Rust con `rustup`, comprobaste que funciona y elegiste un editor. También sabes actualizarlo, desinstalarlo y abrir su documentación.
 ]
 
-A lo largo de los próximos apartados, aprenderemos a usar `cargo` y `rustc` paso a paso para crear nuestros primeros programas.
-
-
-
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLA
-// HOLAHOLA55555
-// #import "@preview/plotsy-3d:0.2.1": plot-3d-parametric-surface
-
-// #let xfunc(u, v) = u * calc.cos(v)
-// #let yfunc(u, v) = u * calc.sin(v)
-// #let zfunc(u, v) = 2.5 * calc.cos(u * 1.5) * calc.exp(-0.2 * u)
-
-// #let color-func(x, y, z, x-lo, x-hi, y-lo, y-hi, z-lo, z-hi) = {
-//   let z-range = if z-hi == z-lo { 1.0 } else { z-hi - z-lo }
-//   let factor = (z - z-lo) / z-range
-//   return rgb("#00f0ff").transparentize(10%).darken((1.0 - factor) * 55%)
-// }
-
-// // -- TAMAÑO AJUSTADO AQUÍ (Punto intermedio: 0.35) --
-// #let scale-factor = 0.35
-// #let (xscale, yscale, zscale) = (0.3, 0.3, 0.3)
-// #let scale-dim = (xscale * scale-factor, yscale * scale-factor, zscale * scale-factor)
-
-// == Pulso Electromagnético (Onda de Propagación)
-// $ x(u,v) = u cos(v), quad y(u,v) = u sin(v), quad z(u,v) = 2.5 cos(1.5u) e^(-0.2u) $
-
-// #plot-3d-parametric-surface(
-//   xfunc,
-//   yfunc,
-//   zfunc,
-//   xaxis: (-8, 8),
-//   yaxis: (-8, 8),
-//   zaxis: (-3, 3),
-//   color-func: color-func,
-//   subdivisions: 25,
-//   scale-dim: scale-dim,
-//   udomain: (0, 8),
-//   vdomain: (0, 7),
-
-//   axis-step: (2, 2, 1),
-//   dot-thickness: 0em,
-//   front-axis-thickness: 0em,
-//   front-axis-dot-scale: (0, 0),
-//   rear-axis-dot-scale: (0, 0),
-//   rear-axis-text-size: 0em,
-//   axis-label-size: 0em,
-//   xyz-colors: (rgb(0, 0, 0, 0), rgb(0, 0, 0, 0), rgb(0, 0, 0, 0)),
-// )
+En el próximo capítulo usaremos `rustc` y `cargo`, paso a paso, para crear tu primer programa.
