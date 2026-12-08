@@ -192,10 +192,6 @@
   show figure: set block(breakable: false)
   show quote.where(block: true): set block(breakable: false)
 
-  show regex("pin\d+"): it => {
-    let n = int(it.text.slice(3))
-    pin(n)
-  }
 
   show raw: it => {
     if it.lang == "bash" and not it.block {
