@@ -19,6 +19,7 @@ Valen para cualquier persona o IA que escriba o revise el libro.
 - Todas las figuras con el kit `src/figuras/kit.typ`. Colores con significado fijo: naranja Rust = lo importante; azul = datos/resultados; rojo = error; verde = bien; gris = contexto.
 - Código con colores y leyenda (`#resaltado` + `#leyenda`) cuando hay que distinguir partes (por ejemplo, declaración frente a expresión).
 - Un ejemplo, una idea. Mejor dos bloques pequeños que uno grande.
+- Lo que aprendimos con la figura del 🦀 (cap. 6, caracteres): una figura que se lee **de arriba abajo, paso a paso** (qué es → cómo se calcula → cómo queda), con **flechas que unen cada dato con su sitio**, explica más que varios párrafos. Sin adornos: si marea, quitar etiquetas, números de paso y flechas de más. **Lo que es lo mismo lleva el mismo color y marco** (el 129 408 arriba y en la división). Datos reales, comprobados con `rustc`, pero sin cuentas de experto que no hagan falta.
 
 ## Cajas y elementos repetidos
 - Mismo aspecto en todo el libro: tablas, cajas, bloques de código y salidas. El estilo vive en reglas globales y componentes, nunca en ajustes sueltos (`align:`, `fill:` en una tabla).
