@@ -4,7 +4,8 @@
 // (bloque oscuro sin barra) y del código (bloque claro).
 #import "/src/config/tema.typ": *
 
-#let salida(texto) = block(breakable: false, above: 1em, below: 1.2em, radius: 5pt, clip: true,
+// colores: (línea: color), p. ej. (1: verde, 4: azul), para enlazar con una #leyenda
+#let salida(texto, colores: (:)) = block(breakable: false, above: 1em, below: 1.2em, radius: 5pt, clip: true,
   width: 100%, fill: noche.lighten(5%), {
     // barra de la ventana, con una línea fina color Rust debajo
     block(width: 100%, fill: noche.lighten(15%), inset: (x: 12pt, y: 5pt), below: 0pt,
@@ -15,6 +16,7 @@
     // lo que imprime el programa
     block(width: 100%, inset: (x: 14pt, y: 9pt), {
       show raw: set text(size: 10.5pt, fill: luma(240))
+      show raw.line: it => text(fill: colores.at(str(it.number), default: luma(240)).lighten(30%), it)
       raw(texto, block: true, lang: "txt")
     })
   })

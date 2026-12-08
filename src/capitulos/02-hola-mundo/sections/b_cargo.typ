@@ -9,6 +9,7 @@ Vamos a crear tu primer proyecto con Cargo.
 
 #paso(1)[Crea el proyecto]
 
+#grid(columns: (1fr, auto), column-gutter: 18pt, align: top, [
 En la carpeta donde quieras guardarlo, escribe (es igual en todos los sistemas):
 
 ```bash
@@ -18,29 +19,29 @@ cd rustaceans
 
 El nombre no es casualidad: _rustaceans_ (en español, _rustáceos_) es como se llaman a sí mismas las personas que programan en Rust.
 
-Cargo crea una carpeta con todo lo necesario:
-
-#arbol((0, "rustaceans/"), (1, "Cargo.toml"), (1, "src/"), (2, "main.rs"), (1, ".gitignore"))
+Cargo crea una carpeta con todo lo necesario; la ves a la derecha.
+], arbol((0, "rustaceans/"), (1, "Cargo.toml"), (1, "src/"), (2, "main.rs"), (1, ".gitignore")))
 
 El archivo `.gitignore` es para #termino("git")[_Git_], un programa que guarda el historial de los cambios de tu código. Si tienes Git instalado, Cargo también crea una carpeta oculta, `.git`. Por ahora no necesitas ninguno de los dos.
+
+Así se crea un _programa_, algo que se ejecuta. Rust también tiene _librerías_: código pensado para que lo usen otros programas, no para ejecutarse solo. Se crean con `cargo new --lib nombre`, y en lugar de `src/main.rs` tienen `src/lib.rs`. Las verás en el capítulo de módulos; por ahora, todo lo que hagas será un programa.
 
 #paso(2)[Ejecútalo]
 
 Cargo ya escribió un programa por ti. Compílalo y ejecútalo en un solo paso:
 
-#resaltado("> cargo run\n   Compiling rustaceans v0.1.0 (~/rustaceans)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s\n     Running `target/debug/rustaceans`\nHello, world!", (
+```bash
+cargo run
+```
 
-  (line: 1, start: 3, end: 11, fill: rgb("#a853e0")),
-  (line: 2, start: 1, end: 45, fill: rgb("#53e055")),
-  (line: 3, start: 1, end: 71, fill: rgb("#53e055")),
-  (line: 4, start: 1, end: 38, fill: rgb("#53e055")),
-  (line: 5, start: 1, end: 13, fill: rgb("#5395e0")),
-), terminal: true)
+Verás algo así:
+
+#salida("   Compiling rustaceans v0.1.0 (~/rustaceans)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s\n     Running `target/debug/rustaceans`\nHello, world!",
+  colores: ("1": rgb("#53e055"), "2": rgb("#53e055"), "3": rgb("#53e055"), "4": rgb("#5395e0")))
 
 #leyenda(
   lang: none,
-  (rgb("#a853e0"), "cargo run", [Tu orden: compila y ejecuta.]),
-  (rgb("#53e055"), "Compiling… Running", [Cargo traduce tu código con `rustc` y lo pone a funcionar. Esas líneas son su informe.]),
+  (rgb("#53e055"), "Compiling… Running", [El informe de Cargo: traduce tu código con `rustc` y lo pone a funcionar.]),
   (rgb("#5395e0"), "Hello, world!", [Lo que imprime el programa. Cargo ya trae un saludo en inglés: puedes cambiarlo por el tuyo en `src/main.rs`.]),
 )
 
@@ -67,26 +68,24 @@ edition = "2024"
 
 Tu código vive siempre en `src/main.rs`: Cargo espera encontrarlo ahí. Es la idea de «convención sobre configuración»: si sigues las costumbres, no tienes que explicarle nada.
 
-=== Dos archivos que aparecen solos
+=== Dos cosas que aparecen solas
 
 Al compilar, Cargo crea dos cosas que tú no escribiste:
 
-#tarjetas(
-  tarjeta("Cargo.lock", none, [El registro])[Anota la versión exacta de cada librería que usaste, para que otra persona compile lo mismo que tú. No lo edites a mano: Cargo lo gestiona.],
-  tarjeta("target/", none, [El taller])[Aquí van los ejecutables y los archivos temporales. Puede pesar varios GB: bórrala con `cargo clean`. Nunca se sube a Git; Cargo ya la excluye en `.gitignore`.],
-)
+- *`Cargo.lock`*: anota la versión exacta de cada librería que usas, para que otra persona compile lo mismo que tú. No lo edites a mano: Cargo se encarga.
+- *`target/`*: la carpeta donde van los ejecutables y los archivos temporales. Puede pesar varios GB; bórrala con `cargo clean` cuando quieras. Nunca se sube a Git: Cargo ya la excluye en `.gitignore`.
 
 == Los comandos de todos los días
 
 #figure(
   table(
-    columns: (auto, 1fr, 1fr),
+    columns: (auto, 1.25fr, 1fr),
     [Comando], [Qué hace], [Cuándo usarlo],
     [`cargo new nombre`], [Crea un proyecto nuevo], [Al empezar algo],
     [`cargo run`], [Compila y ejecuta], [Mientras desarrollas],
-    [`cargo check`], [Busca errores sin generar el programa (muy rápido)], [Mientras editas],
-    [`cargo build`], [Solo compila], [Para tener el ejecutable en `target/debug/`],
-    [`cargo build --release`], [Compila optimizado], [Para publicar o medir velocidad; queda en `target/release/`],
+    [`cargo check`], [Busca errores, muy rápido], [Mientras editas],
+    [`cargo build`], [Compila en `target/debug/`], [Para tener el ejecutable],
+    [`cargo build --release`], [Compila optimizado en `target/release/`], [Para publicar],
     [`cargo clean`], [Borra `target/`], [Para liberar espacio],
   ),
   caption: [Comandos de Cargo. Escribe `cargo --help` para ver más.],

@@ -215,7 +215,9 @@
 }
 
 // Palabra del glosario: #termino("compilador")[*compilador*] enlaza con su explicación
-#let termino(clave, cuerpo) = gls(clave, display: cuerpo)
+// Subrayado de puntitos gris: avisa de que la palabra está en el glosario
+#let termino(clave, cuerpo) = gls(clave, display: underline(
+  stroke: (paint: luma(150), thickness: 0.7pt, dash: "dotted"), offset: 2.5pt, cuerpo))
 
 // ── Funciones utilitarias ─────────────────────────────────────
 
