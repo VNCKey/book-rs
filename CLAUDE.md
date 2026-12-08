@@ -12,7 +12,7 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 - `src/figuras/`: figuras por capítulo (`capitulo_01.typ`, `capitulo_03.typ`; usan `fletcher`).
 - `src/componentes/`: piezas reutilizables (`cajas.typ`, que `global.typ` reexporta; `tarjetas.typ`: `cifra`, `tarjetas`, `tarjeta`; `arbol.typ`; `pasos.typ`: `paso`, `por-sistema`; `leyenda.typ`; `comparar.typ`; `codigo.typ`: `resaltado`; `mod.typ` los reúne).
 - `src/preliminares/`: `frond_matter.typ`, `prefacio.typ`. `src/final/`: `sobre_portada.typ`, `sobre_autor.typ`.
-- `src/capitulos/mod.typ` incluye los capítulos: `01-hardware/` (cap. 1 y 2), `02-hola-mundo/` (cap. 3 y 4, en `sections/`) `03-tipos/` (cap. 5) y de `04-control/` a `19-conclusion/` (cap. 6 a 21: control, funciones, propiedad, structs, enums, colecciones, errores, iteradores, genéricos, traits, lifetimes, módulos, tests, punteros, async, conclusión). Cada capítulo importa solo `/src/config/global.typ` y `/src/componentes/mod.typ`.
+- `src/capitulos/mod.typ` incluye los capítulos: `01-hardware/` (cap. 1 a 3: `a_computadora.typ` «Cómo funciona tu computadora», `b_por_que_rust.typ` «¿Por qué Rust?», `forja.typ` instalación), `02-hola-mundo/` (cap. 4 y 5, en `sections/`) `03-tipos/` (cap. 6) y de `04-control/` a `19-conclusion/` (cap. 7 a 22: control, funciones, propiedad, structs, enums, colecciones, errores, iteradores, genéricos, traits, lifetimes, módulos, tests, punteros, async, conclusión). Cada capítulo importa solo `/src/config/global.typ` y `/src/componentes/mod.typ`.
 - `archivo/`: material antiguo y pruebas, no se publica; tiene contenido único, no borrar. Sus rutas de import ya no valen.
 - Plan del libro: `docs/TABLA_DE_CONTENIDO.md`. Visión: `docs/VISION.md`.
 
@@ -20,9 +20,10 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 `typst` (documentación en `docs/typst/`), `estilo-libro`, `diseno-libro`, agente `revisor-libro`.
 
 ## Pendiente
-- Capítulos 5 a 20 migrados *fielmente* desde `archivo/` (sin recortar; el autor decide qué reducir, capítulo por capítulo). La conclusión (cap. 21) es nueva: la antigua estaba vacía. Falta revisión del autor. Ejemplos: `python3 scripts/probar-ejemplos.py src/capitulos/*/sections/*.typ` (muchos fallan por ser fragmentos o errores a propósito).
+- Capítulos 6 a 21 migrados *fielmente* desde `archivo/` (sin recortar; el autor decide qué reducir, capítulo por capítulo). La conclusión (cap. 22) es nueva: la antigua estaba vacía. Falta revisión del autor. Ejemplos: `python3 scripts/probar-ejemplos.py src/capitulos/*/sections/*.typ` (muchos fallan por ser fragmentos o errores a propósito).
 - "Sobre el autor" con texto de relleno. Prólogo quitado por ahora; quizá se añada después (lo escribe otra persona).
-- Capítulos 3 a 6 reescritos con los componentes; ejemplos de Rust probados con `rustc`, comandos de Windows sin probar. Falta revisión del autor.
+- Capítulos 4 a 7 reescritos con los componentes; ejemplos de Rust probados con `rustc`, comandos de Windows sin probar. Falta revisión del autor.
 - Prefacio ya corregido; conservar la voz del autor.
 - "Sobre la portada" describe las figuras de la portada: actualizar si cambian.
 - Licencia CC BY-SA 4.0 (texto) y MIT (código): escrita en créditos, sin confirmar; faltan archivos LICENSE.
+- Caps. 1 y 2 reescritos para lectores desde cero (dic. 2026): sin jerga, con la analogía de la cocina (CPU cocinero, RAM mesa, disco despensa) y los casilleros de memoria; el cap. 2 la retoma con el inspector (compilador). Falta cita en `refs.bib` para la historia del ascensor de Hoare.

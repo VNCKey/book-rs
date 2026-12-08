@@ -75,6 +75,8 @@
 
   Los logotipos y marcas de terceros pertenecen a sus dueños y no están cubiertos por estas licencias.
 
+  Ilustración del hacker (capítulo 1): «Hacker behind PC», de elconomeno, en #link("https://commons.wikimedia.org/wiki/File:Hacker_behind_PC.svg")[Wikimedia Commons], dominio público (CC0).
+
   #rotulo[Aviso] \
   El autor ha procurado que la información y el código de este libro sean correctos, pero se ofrecen sin garantías. No asume responsabilidad por errores u omisiones ni por los daños derivados de su uso.
 ]
