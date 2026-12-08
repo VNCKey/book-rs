@@ -180,3 +180,38 @@ Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true)
   caption: [Formatos dentro de `{}`.],
   supplement: [Tabla],
 )
+
+== Control de flujo <ref-control>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [```rs for i in (1..=3).rev()```], [Recorre al revés], [`3 2 1`],
+    [```rs for i in (0..10).step_by(2)```], [De dos en dos], [`0 2 4 6 8`],
+    [```rs for (i, x) in notas.iter().enumerate()```], [Posición y valor en cada vuelta], [`(0, 7)`, `(1, 9)`…],
+    [```rs for x in notas.iter().rev()```], [Un array al revés], [`8 10 9 7`],
+    [```rs 'fuera: loop { … break 'fuera; }```], [Sale del bucle con ese nombre], [],
+    [```rs continue 'fuera;```], [Pasa a la siguiente vuelta del bucle con ese nombre], [],
+    [```rs let x = loop { break 5; };```], [El bucle devuelve un valor], [`x = 5`],
+  ),
+  caption: [Más formas de recorrer y de salir de un bucle.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Brazo de `match`], [Encaja con…],
+    [```rs 5 => …```], [El valor 5],
+    [```rs 1 | 2 | 3 => …```], [El 1, el 2 o el 3],
+    [```rs 0..=12 => …```], [Cualquier valor del 0 al 12],
+    [```rs 'a'..='z' => …```], [Cualquier letra minúscula (sin la ñ)],
+    [```rs n if n % 2 == 0 => …```], [Cualquier valor, si además se cumple la condición; lo guarda en `n`],
+    [```rs (0, y) => …```], [Una tupla cuyo primer valor es 0; el segundo se guarda en `y`],
+    [```rs otro => …```], [Cualquier valor, y lo guarda en `otro`],
+    [```rs _ => …```], [Cualquier valor (sin guardarlo)],
+  ),
+  caption: [Patrones de `match`.],
+  supplement: [Tabla],
+)
