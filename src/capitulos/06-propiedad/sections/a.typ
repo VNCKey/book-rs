@@ -1,7 +1,7 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
 
-= Seguridad de Memoria en Rust
+= Propiedad y préstamos
 
 La seguridad de memoria de Rust garantiza que un programa nunca acceda a memoria inválida ni cometa errores peligrosos al manejar recursos. En lenguajes como C y C++, esta responsabilidad recae por completo en el programador, lo que abre la puerta a vulnerabilidades como desbordamientos de búfer, use-after-free, double free o data races.
 
