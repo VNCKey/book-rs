@@ -215,3 +215,18 @@ Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true)
   caption: [Patrones de `match`.],
   supplement: [Tabla],
 )
+
+== Funciones <ref-funciones>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs fn doble(x: i32) -> i32 { x * 2 }```], [Función de una línea],
+    [```rs fn main() { fn ayuda() { … } ayuda(); }```], [Función dentro de otra: solo se puede usar ahí dentro],
+    [```rs /// Suma dos números.```], [Comentario de documentación: `cargo doc` lo muestra como ayuda de la función],
+    [```rs fn nada() -> () { }```], [Lo mismo que no escribir `->`: devuelve `()`],
+  ),
+  caption: [Más sobre funciones.],
+  supplement: [Tabla],
+)
