@@ -4,8 +4,7 @@
 // ========================================
 
 // ── Imports ────────────────────────────────────────────────────
-#import "@preview/codly:1.3.0": *
-#import "@preview/codly-languages:0.1.1": *
+#import "@preview/codly:2.0.0" as codly
 #import "@preview/pinit:0.2.2": *
 
 // ── Datos y tema (los importadores de este archivo también los reciben) ──
@@ -35,33 +34,27 @@
   // sin ligaduras: "--" debe verse como dos guiones, tal como se teclea
   show raw: set text(font: ("JetBrains Mono", "IBM Plex Mono"), ligatures: false, features: (calt: 0))
 
-  // Inicializar syntax highlighting
-  show: codly-init.with()
+  // ── Bloques de código (codly 2) ──────────────────────────
+  // codly pone números de línea y resaltados; el marco (barra, fondo) es nuestro
+  show: codly.set_(radius: 0pt, lang-position: none)
+  show: codly.line-set_(fill: none, stroke: none, inset: (x: 0pt, y: .42em))
+  show: codly.number-set_(numbering: n => box(width: 1.8em, text(8pt, fill: luma(150), str(n))))
+  // colores suaves: el código se lee mejor que el resaltado
+  show: codly.highlight-set_(fill: c => c.lighten(90%), stroke: c => 0.4pt + c.lighten(45%))
 
-  // ── Código inline y bloques ──────────────────────────────
+  // terminal = oscura y sin colores; código = claro, con colores y números
   show raw.where(block: true): it => {
-    codly(
-      enabled: true,
-      radius: 0pt,
-      inset: (x: 0pt, y: if it.lang in ("bash", "sh", "console", "shell", "txt") { .25em } else { .42em }), // aire entre líneas
-      fill: none,
-      zebra-fill: none,
-      number-placement: "inside",
-      lang-format: (_, _, _) => [],
-      // números solo en código; en la terminal confundirían
-      number-format: if it.lang in ("rust", "toml") { n => box(width: 1.8em, text(8pt, fill: luma(150), str(n))) } else { none },
-      stroke: none,
-    )
-    // el "padding" del bloque va aquí, como en CSS
-    // terminal = oscura y sin colores; código = claro, con colores y números
-    if it.lang == "txt" { it } // ya envuelto por la rama de terminal
-    else if it.lang in ("bash", "sh", "console", "shell") {
+    if it.lang == "txt" {
+      // texto de terminal o salida: sin números y con menos aire entre líneas
+      codly.new(it, number-enabled: false, leading: .25em)
+    } else if it.lang in ("bash", "sh", "console", "shell") {
       block(width: 100%, breakable: false, fill: noche.lighten(5%), radius: 4pt, inset: (x: 12pt, y: 5pt), {
         show raw: set text(size: 10.5pt, fill: luma(225)) // mismo tamaño que el código
         raw(it.text, block: true, lang: "txt") // "txt" = sin colores de sintaxis
       })
     } else {
-      marco-codigo(it.lang, it)
+      // números solo en código de Rust y TOML
+      marco-codigo(it.lang, codly.new(it, number-enabled: it.lang in ("rust", "toml")))
     }
   }
 
