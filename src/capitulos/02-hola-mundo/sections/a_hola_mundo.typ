@@ -43,7 +43,7 @@ Abre `main.rs` con tu editor de texto y escribe esto:
   (line: 2, start: 5, end: 12, fill: rgb("#64d93d")),
   (line: 2, start: 13, end: 30, fill: rgb("#d742f5")),
   (line: 3, start: 1, end: 1, fill: rgb("#3d8ed9")),
-), lang: "rust", archivo: "main.rs", rainbow: true, indent-guides: true)
+), lang: "rust", archivo: "main.rs")
 
 Cada color del código es una pieza con su propio trabajo:
 

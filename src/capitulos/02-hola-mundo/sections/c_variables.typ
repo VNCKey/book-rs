@@ -5,19 +5,15 @@
 
 Un programa necesita recordar cosas: tu nombre, un puntaje, una temperatura. Para eso existen las *variables*: nombres que apuntan a un valor.
 
-En Rust hay una regla que sorprende al principio: *por defecto, una variable no puede cambiar*. Se dice que es _inmutable_. No es una limitación, es una decisión de diseño.
-
-#a-fondo[
-  Esa disciplina ayuda a tener seguridad de memoria sin recolector de basura, evita _data races_ (choques entre hilos que tocan el mismo dato) y permite que el compilador optimice con más confianza.
-]
+En Rust hay una regla que sorprende al principio: *por defecto, una variable no puede cambiar*. Se dice que es _inmutable_. No es una limitación, es una decisión de diseño: si un dato no debe cambiar y lo cambias por error, el inspector (el compilador) te avisa antes de que el programa funcione.
 
 == Variables con `let`
 
-`let` crea una variable y le da un valor. Rust suele deducir el tipo por sí solo; también puedes escribirlo para dar claridad.
+`let` crea una variable y le da un valor. Rust deduce solo qué tipo de dato es; también puedes escribirlo tú, como en `puntos: i32` (`i32` es un número entero; enseguida verás cómo leer estos nombres).
 
 #comparar(
-  "let saludo: &str = \"¡Hola, Rust!\";",
-  "let saludo = \"Hola\";\nsaludo = \"Adiós\"; // ERROR",
+  "let edad = 25;\nlet puntos: i32 = 100;",
+  "let edad = 25;\nedad = 26; // ERROR",
 )
 
 #error-comun[
@@ -29,13 +25,40 @@ En Rust hay una regla que sorprende al principio: *por defecto, una variable no 
 Si quieres que el valor pueda cambiar, añade `mut` (de _mutable_).
 
 #comparar(
-  "let mut y = 5;\ny = 20; // permitido",
-  "let y = 5;\ny = 20; // no es mutable",
+  "let mut edad = 25;\nedad = 26; // permitido",
+  "let edad = 25;\nedad = 26; // no es mutable",
 )
 
 #en-simple[
   `mut` no te obliga a cambiar la variable: solo avisa que _puede_ cambiar. Así, quien lea tu código sabe dónde fijarse.
 ]
+
+== Tipos: dejar que Rust deduzca
+
+Cada valor tiene un _tipo_: qué clase de dato es. Rust lo deduce a partir del valor, pero no adivina; puedes escribirlo tú cuando quieras más claridad:
+
+```rust
+let n = 42;              // Rust deduce un entero (i32)
+let f = 3.14;            // un decimal (f64)
+let edad: u8 = 24;       // tú lo indicas
+let temperatura: f32 = 24.5;
+```
+
+Esos nombres raros se leen fácil: una letra y un número.
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    [Letra], [Qué significa], [Ejemplo],
+    [`i`], [Entero, puede ser negativo], [`i32`: -5, 0, 100],
+    [`u`], [Entero, solo positivo], [`u8`: del 0 al 255],
+    [`f`], [Número con decimales], [`f64`: 3.14],
+  ),
+  caption: [Cómo leer el nombre de un tipo numérico.],
+  supplement: [Tabla],
+)
+
+El número dice cuántos bits ocupa: `u8` usa 8 bits, es decir, un byte, el mismo del capítulo 1. Por eso llega hasta 255. Los detalles, en el próximo capítulo.
 
 == Constantes y estáticos
 
@@ -45,10 +68,10 @@ Los dos guardan un valor que vive durante todo el programa y no cambia, pero no 
   table(
     columns: (auto, 1fr, 1fr),
     [], [`const`], [`static`],
-    [Qué es], [Un valor fijo que se copia donde se usa], [Un valor con una dirección fija en memoria],
+    [Qué es], [Un valor fijo que se copia en cada sitio donde se usa], [Un valor fijo guardado en un solo casillero de la memoria, con su dirección],
     [Se calcula], [Al compilar], [Al compilar],
-    [Puede cambiar], [Nunca], [Solo con `static mut` y `unsafe`],
-    [Tipo], [Siempre explícito], [Siempre explícito],
+    [Puede cambiar], [Nunca], [No (hay una excepción avanzada que verás más adelante)],
+    [Tipo], [Siempre escrito], [Siempre escrito],
     [Nombre], [`MAYUSCULAS_CON_GUIONES`], [`MAYUSCULAS_CON_GUIONES`],
   ),
   caption: [`const` frente a `static`.],
@@ -56,11 +79,11 @@ Los dos guardan un valor que vive durante todo el programa y no cambia, pero no 
 )
 
 ```rust
-const MAX_PUNTAJE: u32 = 100;
-static MENSAJE: &str = "Hola desde memoria estática";
+const MAX_PUNTAJE: u32 = 100;  // se copia donde lo uses
+static NIVELES: u32 = 10;      // vive en un solo lugar de la memoria
 ```
 
-Para empezar, usa `const`. Los `static` aparecen cuando necesitas una dirección fija en memoria.
+Para empezar, usa `const`. Los `static` aparecen cuando necesitas que un valor esté en un lugar fijo de la memoria.
 
 == Sombreado: _shadowing_
 
@@ -71,23 +94,15 @@ Puedes volver a usar `let` con el mismo nombre. No cambia la variable anterior: 
   "let x = 5;\nx = x + 1; // x no es mutable",
 )
 
-Sirve para transformar un dato paso a paso, incluso cambiando su tipo, sin perder la inmutabilidad:
+Sirve para transformar un dato paso a paso sin usar `mut`:
 
 ```rust
-let s = "   ";     // un texto (&str)
-let s = s.len();   // ahora es un número (usize): 3
+let puntos = 10;
+let puntos = puntos * 2;   // 20
+let puntos = puntos + 5;   // 25
 ```
 
-== Tipos: dejar que Rust deduzca
-
-Rust deduce el tipo a partir del valor, pero no adivina. Puedes anotarlo cuando quieras más claridad:
-
-```rust
-let n = 42;              // Rust deduce un entero (i32)
-let f = 3.14;            // un decimal (f64)
-let edad: u8 = 24;       // tú lo indicas
-let temperatura: f32 = 24.5;
-```
+Cada `let` crea una variable nueva, así que hasta puede ser de otro tipo; lo verás cuando conozcas los tipos.
 
 == Cómo nombrar las cosas
 
@@ -122,16 +137,16 @@ Con ese mismo mecanismo se puede dar formato a casi todo:
   table(
     columns: (auto, auto, auto),
     [Quiero…], [Escribo], [Resultado],
-    [Varios valores, en orden], [`println!("{} + {} = {}", 3, 4, 3 + 4)`], [`3 + 4 = 7`],
-    [Repetir por posición], [`println!("{0} ama a {1}, y {1} ama a {0}", "Juan", "Ana")`], [`Juan ama a Ana, y Ana ama a Juan`],
-    [Usar nombres], [`println!("{nombre} tiene {edad} años", nombre = "Luis", edad = 25)`], [`Luis tiene 25 años`],
-    [Alinear a la derecha], [`println!("[{:>6}]", 42)`], [`[    42]`],
-    [Alinear a la izquierda], [`println!("[{:<6}]", 42)`], [`[42    ]`],
-    [Centrar con relleno], [`println!("[{:*^6}]", 42)`], [`[**42**]`],
-    [Dos decimales], [`println!("{:.2}", 3.141592)`], [`3.14`],
-    [Ancho y decimales], [`println!("[{:>8.3}]", 3.141592)`], [`[   3.142]`],
-    [Recortar un texto], [`println!("{:.5}", "RustLang")`], [`RustL`],
-    [Ver el valor tal cual (_debug_)], [`println!("{:?}", "Hola")`], [`"Hola"`],
+    [Varios valores, en orden], [```rs println!("{} + {} = {}", 3, 4, 3 + 4)```], [`3 + 4 = 7`],
+    [Repetir por posición], [```rs println!("{0} ama a {1}, y {1} ama a {0}", "Juan", "Ana")```], [`Juan ama a Ana, y Ana ama a Juan`],
+    [Usar nombres], [```rs println!("{nombre} tiene {edad} años", nombre = "Luis", edad = 25)```], [`Luis tiene 25 años`],
+    [Alinear a la derecha], [```rs println!("[{:>6}]", 42)```], [`[    42]`],
+    [Alinear a la izquierda], [```rs println!("[{:<6}]", 42)```], [`[42    ]`],
+    [Centrar con relleno], [```rs println!("[{:*^6}]", 42)```], [`[**42**]`],
+    [Dos decimales], [```rs println!("{:.2}", 3.141592)```], [`3.14`],
+    [Ancho y decimales], [```rs println!("[{:>8.3}]", 3.141592)```], [`[   3.142]`],
+    [Recortar un texto], [```rs println!("{:.5}", "RustLang")```], [`RustL`],
+    [Ver el valor tal cual (_debug_)], [```rs println!("{:?}", "Hola")```], [`"Hola"`],
   ),
   caption: [Formatos más usados de `println!`.],
   supplement: [Tabla],
@@ -185,32 +200,33 @@ Dentro del bloque hay otro `numero` que vale 20. Al cerrar la llave, ese desapar
 
 == Declaraciones y expresiones
 
-Rust distingue dos cosas:
+Todo lo que escribes en Rust es una de estas dos cosas:
 
-#figure(
-  table(
-    columns: (auto, 1fr, 1fr),
-    [], [Declaración], [Expresión],
-    [Qué hace], [Ejecuta una acción], [Produce un valor],
-    [`;` al final], [Sí], [No: si lo pones, deja de dar valor],
-    [Ejemplo], [`let x = 5;`], [`5 + 2`, o un bloque `{ ... }`],
-  ),
-  caption: [Declaraciones frente a expresiones.],
-  supplement: [Tabla],
+- Una *expresión* da un resultado, como una cuenta en la calculadora: `5 + 2` da `7`.
+- Una *declaración* hace algo, pero no da ningún resultado: `let x = 5;` crea una variable, y ya.
+
+#block(breakable: false)[
+En este código, cada color marca una de las dos:
+
+#resaltado("let a = 5 + 2;\nlet b = {\n    let c = 2;\n    let d = 3;\n    c + d\n};", (
+  (line: 1, start: 1, end: 14, fill: rust-orange),
+  (line: 1, start: 9, end: 13, fill: azul),
+  (line: 3, start: 5, end: 14, fill: rust-orange),
+  (line: 4, start: 5, end: 14, fill: rust-orange),
+  (line: 5, start: 5, end: 9, fill: azul),
+))
+
+#leyenda(
+  (rust-orange, "let c = 2;", [*Declaración*: hace algo y no da resultado. Termina en `;`.]),
+  (azul, "c + d", [*Expresión*: da un resultado.]),
 )
+]
 
-Casi todo en Rust es una expresión, y eso tiene un efecto curioso: un bloque también devuelve un valor, el de su última línea sin `;`.
+Fíjate en la primera línea: es una declaración, pero lleva dentro una expresión. `5 + 2` da `7`, y ese resultado se guarda en `a`.
 
-```rust
-let a = 5 + 2;     // una expresión: vale 7
-let b = {          // un bloque también lo es
-    let c = 2;
-    let d = 3;
-    c + d          // sin ";": es el valor del bloque (5)
-};
-```
+Lo curioso es que un bloque `{ }` también da un resultado: el de su última línea, si no lleva `;`. Aquí esa línea es `c + d`, así que el bloque da `5` y `b` vale `5`. El `;` es como decir «haz esto y no me devuelvas nada».
 
-En cambio, `let` no devuelve valor, así que esto no se puede:
+En cambio, `let` es una declaración: no da resultado, así que no se puede guardar:
 
 ```rust
 let y = (let x = 5); // ERROR

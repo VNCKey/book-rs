@@ -38,7 +38,8 @@
 
   // ── Bloques de código (codly 2) ──────────────────────────
   // codly pone números de línea y resaltados; el marco (barra, fondo) es nuestro
-  show: codly.set_(radius: 0pt, lang-position: none)
+  // paréntesis de colores y rayas de sangría: se ve qué está dentro de qué
+  show: codly.set_(radius: 0pt, lang-position: none, rainbow: true, indent-guides: true)
   show: codly.line-set_(fill: none, stroke: none, inset: (x: 0pt, y: .42em))
   show: codly.number-set_(numbering: n => box(width: 1.8em, text(8pt, fill: luma(150), str(n))))
   // colores suaves: el código se lee mejor que el resaltado
@@ -199,9 +200,11 @@
   show raw: it => {
     if it.lang == "bash" and not it.block {
       box(it)
-    } else if it.lang == none and not it.block {
-      // código en línea (`main.rs`): fondo suave, como los bloques de código
-      box(fill: rgb("#F4F2EF"), radius: 2pt, inset: (x: 2.5pt), outset: (y: 2.5pt), it)
+    } else if it.lang in (none, "rs") and not it.block {
+      // código en línea (`main.rs`): fondo suave y transparente, para que se lea
+      // con colores de Rust: ```rs println!("hola")``` ("rs", no "rust": la leyenda usa "rust")
+      // igual sobre la hoja blanca que sobre la cabecera oscura de las tablas
+      box(fill: rgb("#7a5a3a").transparentize(88%), radius: 2pt, inset: (x: 2.5pt), outset: (y: 2.5pt), it)
     } else {
       it
     }
