@@ -15,10 +15,12 @@
   (key: "funcion", short: "función", description: [Bloque de instrucciones con nombre. Todo programa de Rust empieza en la función `main`.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Se reconoce por el `!`, como en `println!`.]),
+  (key: "panico", short: "pánico", description: [Cuando un programa de Rust encuentra un error que no puede resolver, se detiene y te avisa con un mensaje. No es un desastre: es Rust protegiéndote.]),
   (key: "procesador", short: "procesador (CPU)", description: [La pieza que hace los cálculos y sigue las instrucciones de los programas. En la cocina del libro, el cocinero.]),
   (key: "ram", short: "RAM", description: [La memoria donde está lo que se usa ahora mismo: muy rápida, pero se borra al apagar. En la cocina del libro, la mesa.]),
   (key: "recolector", short: "recolector de basura", description: [Ayudante de lenguajes como Java o Python que libera la memoria que ya no se usa mientras el programa funciona. Rust no lo necesita.]),
   (key: "rust-analyzer", short: "rust-analyzer", description: [Extensión para tu editor que te avisa de los errores y completa el código mientras escribes.]),
+  (key: "tipo", short: "tipo", description: [Qué clase de dato es un valor (número, letra, sí o no…) y cuántos bytes ocupa en la memoria. Por ejemplo, `u8` es un número de 0 a 255 que ocupa un byte.]),
   (key: "terminal", short: "terminal", description: [Ventana donde le das órdenes a la computadora escribiendo, en lugar de hacer clic.]),
   (key: "transistor", short: "transistor", description: [Interruptor diminuto que se enciende y se apaga solo con electricidad. Una computadora tiene millones.]),
 )

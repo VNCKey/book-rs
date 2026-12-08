@@ -1,0 +1,7 @@
+# Capítulo 6 original (antes de la revisión de dic. 2026)
+
+Copia exacta de `src/capitulos/03-tipos/sections/` antes de reescribirlo.
+Temas que salieron de la lectura principal y dónde deberían ir:
+
+- Enteros: `as`, conversiones (narrowing) → capítulo de traits/errores. `wrapping_*`, `checked_*`, `saturating_*`, `overflowing_*` → capítulo de errores. Literales de byte `b'A'` → caracteres/consultar. Sufijos, bases, MIN/MAX, abs/pow → «Para consultar» (hecho).
+- Decimales: conversiones con `as` (f64→f32, a enteros) → capítulo de traits/errores. `copysign`, `signum`, `is_sign_*`, `{:10.2}`/`{:<10.2}` → referencia si hace falta. Métodos y valores especiales → Referencia rápida (hecho).

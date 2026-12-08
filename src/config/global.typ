@@ -227,3 +227,7 @@
 
 // ── Cajas de lectura ─────────────────────────────────────────
 #import "/src/componentes/cajas.typ": *
+
+// Enlace a una sección de la Referencia rápida, con su página:
+// #ver-referencia(<ref-enteros>) → «Referencia rápida, página 268»
+#let ver-referencia(destino) = link(destino, context [Referencia rápida, página #counter(page).at(destino).first()])

@@ -25,6 +25,7 @@
 #include "/src/capitulos/mod.typ"
 
 #include "/src/final/glosario.typ"
+#include "/src/final/referencia.typ"
 
 #pagebreak(weak: true)
 #bibliography("/refs.bib")

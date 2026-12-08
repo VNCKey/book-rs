@@ -1,0 +1,62 @@
+#import "/src/config/global.typ": *
+
+#pagebreak(weak: true)
+#heading(numbering: none)[Referencia rápida]
+
+Los métodos y detalles de cada tipo, para buscar cuando los necesites. No hace falta leerla de corrido.
+
+#set heading(numbering: none, outlined: false)
+
+== Enteros <ref-enteros>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto, auto),
+    [Escribes], [Qué hace], [Ejemplo], [Resultado],
+    [`MIN`, `MAX`], [El menor y el mayor valor del tipo], [```rs u8::MAX```], [`255`],
+    [`abs()`], [Quita el signo], [```rs (-7_i32).abs()```], [`7`],
+    [`pow(n)`], [Eleva a una potencia], [```rs 2_i32.pow(3)```], [`8`],
+    [`0b`], [Escribe en binario], [```rs 0b1010```], [`10`],
+    [`0x`], [Escribe en hexadecimal], [```rs 0xFF```], [`255`],
+    [`0o`], [Escribe en octal], [```rs 0o17```], [`15`],
+    [`b'A'`], [El número de una letra (su código ASCII)], [```rs b'A'```], [`65` de tipo `u8`],
+  ),
+  caption: [Detalles de los enteros.],
+  supplement: [Tabla],
+)
+
+== Decimales <ref-decimales>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto, auto),
+    [Escribes], [Qué hace], [Ejemplo], [Resultado],
+    [`round()`], [Redondea al más cercano], [```rs 3.7_f64.round()```], [`4.0`],
+    [`floor()`], [Redondea hacia abajo], [```rs 3.7_f64.floor()```], [`3.0`],
+    [`ceil()`], [Redondea hacia arriba], [```rs 3.2_f64.ceil()```], [`4.0`],
+    [`trunc()`], [Quita los decimales], [```rs 3.7_f64.trunc()```], [`3.0`],
+    [`fract()`], [Se queda solo con los decimales], [```rs 42.75_f64.fract()```], [`0.75`],
+    [`abs()`], [Quita el signo], [```rs (-15.8_f64).abs()```], [`15.8`],
+    [`sqrt()`], [Raíz cuadrada], [```rs 4.0_f64.sqrt()```], [`2.0`],
+    [`cbrt()`], [Raíz cúbica], [```rs 27.0_f64.cbrt()```], [`3.0`],
+    [`powi(n)`], [Potencia con exponente entero], [```rs 4.0_f64.powi(3)```], [`64.0`],
+    [`powf(x)`], [Potencia con exponente decimal], [```rs 4.0_f64.powf(1.5)```], [`8.0`],
+    [`{:.2}`], [Muestra solo 2 decimales], [```rs println!("{:.2}", 3.14159)```], [`3.14`],
+    [`{:e}`], [Notación científica], [```rs println!("{:e}", 123.45)```], [`1.2345e2`],
+  ),
+  caption: [Métodos de los decimales. Al imprimir, `println!` muestra `4.0` como `4`.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Valor], [Qué es], [Cómo sale],
+    [`f64::INFINITY`], [Infinito: por ejemplo, `1.0 / 0.0`. Dividir decimales entre cero no detiene el programa], [`inf`],
+    [`f64::NAN`], [«No es un número»: por ejemplo, la raíz de un negativo], [`NaN`],
+    [`is_nan()`, `is_infinite()`], [Preguntan si un valor es `NaN` o infinito], [`true` o `false`],
+    [`f64::MIN`, `f64::MAX`], [El menor y el mayor decimal posible], [números de 309 cifras],
+  ),
+  caption: [Valores especiales de los decimales.],
+  supplement: [Tabla],
+)

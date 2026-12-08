@@ -1,0 +1,90 @@
+// ══════════════════════════════════════════════════════════════
+// Kit de dibujo del libro: piezas comunes para que todas las figuras
+// se lean igual. Reglas:
+//   · Naranja Rust = lo importante / lo que hace Rust
+//   · Azul = datos y resultados   · Rojo = error   · Verde = bien
+//   · Gris = contexto
+//   · El código siempre en letra de código; el texto, en la del libro
+//   · Una figura = una idea
+// ══════════════════════════════════════════════════════════════
+#import "/src/config/tema.typ": *
+
+#let kit-importante = rust-orange
+#let kit-dato = azul
+#let kit-error = rgb("#B3261E")
+#let kit-bien = rgb("#2E7D5B")
+#let kit-contexto = rust-mid
+#let kit-gris = luma(238)
+#let kit-mono = ("JetBrains Mono", "IBM Plex Mono")
+
+// Texto pequeño de figura: nota gris o de un color
+#let etiqueta(t, color: kit-contexto, peso: "regular", tam: 9pt) = text(tam, fill: color, weight: peso, t)
+#let codigo(t, color: rust-dark, tam: 9.5pt) = text(tam, font: kit-mono, fill: color, t)
+
+// Un casillero de memoria (cuadrado). `tono`: none = gris; un color = relleno de ese color
+#let casillero(contenido, tono: none, ancho: 0.8cm, alto: auto, mono: true) = {
+  let fondo = if tono == none { kit-gris } else { tono }
+  let tinta = if tono == none { rust-dark } else { white }
+  box(width: ancho, height: if alto == auto { ancho } else { alto }, radius: 3pt, fill: fondo,
+    align(center + horizon,
+      if mono { text(10pt, font: kit-mono, weight: "bold", fill: tinta, contenido) }
+      else { text(10.5pt, weight: "bold", fill: tinta, contenido) }))
+}
+
+// Fila de casilleros con índices encima (0, 1, 2…). `tonos`: (índice: color)
+#let fila(valores, indices: true, tonos: (:), ancho: 0.8cm, separacion: 3pt) = grid(
+  columns: (ancho,) * valores.len(), column-gutter: separacion, row-gutter: 4pt,
+  ..if indices { range(valores.len()).map(i => align(center, etiqueta(str(i), tam: 8pt))) },
+  ..valores.enumerate().map(((i, v)) =>
+    casillero(if type(v) == str { v } else { str(v) }, tono: tonos.at(str(i), default: none), ancho: ancho)),
+)
+
+// Corchete bajo un grupo, con su etiqueta
+#let corchete(t, color: kit-contexto) = {
+  box(width: 100%, height: 5pt, stroke: (left: 1pt + color, right: 1pt + color, bottom: 1pt + color))
+  v(-1pt)
+  align(center, etiqueta(t, color: color))
+}
+
+// Círculo naranja con número: orden de los pasos
+#let numero-paso(n) = box(baseline: 25%, circle(radius: 6.5pt, fill: kit-importante, stroke: none,
+  align(center + horizon, text(8pt, weight: "bold", fill: white, str(n)))))
+
+// Regla numérica: barra con su mínimo y máximo, y marcas opcionales (posición 0–1, texto)
+#let regla(minimo, maximo, color: kit-dato, ancho: 100%, marcas: ()) = box(width: ancho, {
+  grid(columns: (1fr,), row-gutter: 3pt,
+    box(width: 100%, height: 9pt, radius: 4.5pt, fill: color.lighten(55%), {
+      for (pos, _) in marcas { place(dx: pos * 100% - 0.5pt, line(angle: 90deg, length: 9pt, stroke: 1pt + color.darken(30%))) }
+    }),
+    box(width: 100%, {
+      place(left, codigo(minimo, color: color.darken(25%)))
+      place(right, codigo(maximo, color: color.darken(25%)))
+      for (pos, t) in marcas { place(dx: pos * 100% - 1.5em, box(width: 3em, align(center, codigo(t, color: color.darken(25%))))) }
+      v(1.1em)
+    }),
+  )
+})
+
+// Caja con título y una idea debajo (para piezas: CPU, compilador…)
+#let caja(titulo, idea: none, tono: none, ancho: auto) = {
+  let fondo = if tono == none { kit-gris } else { tono }
+  let tinta = if tono == none { rust-dark } else { white }
+  box(width: ancho, fill: fondo, radius: 6pt, inset: (x: 9pt, y: 7pt), {
+    set par(justify: false, leading: 0.4em, spacing: 0.4em)
+    set text(fill: tinta, hyphenate: false)
+    text(11pt, weight: "bold", titulo)
+    if idea != none { linebreak(); text(9pt, idea) }
+  })
+}
+
+// Flecha horizontal dibujada (no un carácter), centrada en la fila;
+// el texto va pegado encima y una copia invisible debajo la mantiene en el centro
+#let flecha(t: none, color: kit-contexto, largo: 1.2cm) = {
+  let punta = 5pt
+  let raya = box(width: largo, height: punta, {
+    place(left + horizon, line(length: largo - punta + 1pt, stroke: 1.2pt + color))
+    place(right + horizon, polygon(fill: color, stroke: none, (0pt, 0pt), (punta, punta / 2), (0pt, punta)))
+  })
+  let texto = if t != none { etiqueta(t, color: color, tam: 8pt) } else { [] }
+  box(width: largo, align(center, stack(spacing: 2pt, texto, raya, hide(texto))))
+}
