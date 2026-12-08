@@ -60,7 +60,7 @@
         raw(it.text, block: true, lang: "txt") // "txt" = sin colores de sintaxis
       })
     } else {
-      block(width: 100%, breakable: false, fill: rgb("#F4F2EF"), radius: 8pt, inset: (x: 16pt, y: 11pt), it)
+      block(width: 100%, breakable: false, fill: fondo-codigo, radius: 8pt, inset: (x: 16pt, y: 11pt), it)
     }
   }
 
@@ -202,6 +202,9 @@
   show raw: it => {
     if it.lang == "bash" and not it.block {
       box(it)
+    } else if it.lang == none and not it.block {
+      // código en línea (`main.rs`): fondo suave, como los bloques de código
+      box(fill: rgb("#F4F2EF"), radius: 2pt, inset: (x: 2.5pt), outset: (y: 2.5pt), it)
     } else {
       it
     }

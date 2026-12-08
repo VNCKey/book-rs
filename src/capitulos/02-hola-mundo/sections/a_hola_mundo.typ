@@ -4,7 +4,7 @@
 
 = Tu primer programa
 
-== Hola Mundo: Anatomía básica y compilación manual con rustc
+== ¡Hola, mundo!
 
 ¡Llegó el momento de escribir tu primer programa! Casi todo el mundo empieza igual: haciendo que la computadora te salude con *«¡Hola, mundo!»* @klabnik2026rust3rd_md. Es pequeño, pero te enseña lo esencial: cómo se escribe, cómo se compila y cómo se ejecuta un programa.
 
@@ -14,9 +14,9 @@ Son cinco pasos. Hazlos en orden y no te saltes ninguno.
 
 #paso(1)[Crea la carpeta de tu proyecto]
 
-Abre una terminal (en Windows, PowerShell) y escribe estos dos comandos. El primero crea la carpeta `proyecto`; el segundo entra en ella:
+Abre una terminal (en Windows, PowerShell) y escribe estos dos comandos. El primero crea la carpeta `proyecto`; el segundo entra en ella. Sus nombres vienen del inglés: `mkdir` es _make directory_ («crear carpeta») y `cd` es _change directory_ («cambiar de carpeta»). El símbolo `~` es tu carpeta personal.
 
-#por-sistema("mkdir ~/proyecto\ncd ~/proyecto", "mkdir proyecto\ncd proyecto")
+#por-sistema("mkdir ~/proyecto\ncd ~/proyecto", "mkdir ~\\proyecto\ncd ~\\proyecto")
 
 #paso(2)[Crea el archivo `main.rs`]
 
@@ -24,11 +24,13 @@ Dentro de la carpeta, crea el archivo donde irá tu código:
 
 #por-sistema("touch main.rs", "New-Item main.rs")
 
+En Windows, PowerShell te mostrará unos datos del archivo (fecha, tamaño…); es normal, no es un error.
+
 Ahora tu carpeta se ve así:
 
 #arbol((0, "proyecto/"), (1, "main.rs"))
 
-La extensión *`.rs`* es la que usa el código fuente de Rust @klabnik2026rust3rd_md. Y *`main`* significa «punto de entrada»: por ahí empieza todo programa.
+La extensión *`.rs`* es la que usa el código fuente de Rust @klabnik2026rust3rd_md. El nombre `main.rs` es una costumbre: el archivo podría llamarse de otra forma. Lo que de verdad importa es la _función_ `main` que vas a escribir ahora: por ahí empieza todo programa.
 
 #paso(3)[Escribe el programa]
 
@@ -47,20 +49,18 @@ Cada color del código es una pieza con su propio trabajo:
 
 #leyenda(
   (rgb("#d93d3d"), "fn main()", [Aquí nace tu programa. `fn` declara una _función_ (un bloque de instrucciones con nombre) y `main` es el nombre que Rust busca para empezar @klabnik2026rust3rd_md. Los paréntesis vacíos dicen que no recibe nada.]),
-  (rgb("#3d8ed9"), "{  }", [Las llaves encierran lo que hace la función. Lo que declares dentro solo existe dentro: es su _ámbito_ (_scope_).]),
-  (rgb("#64d93d"), "println!", [Imprime una línea de texto en pantalla. El `!` avisa que es una _macro_: una instrucción que escribe código por ti antes de compilar @klabnik2026rust3rd_md.]),
+  (rgb("#3d8ed9"), "{  }", [Las llaves encierran lo que hace la función: todo lo que va entre `{` y `}` le pertenece.]),
+  (rgb("#64d93d"), "println!", [Imprime una línea de texto en pantalla. El `!` avisa que es una _macro_: una instrucción que escribe código por ti al compilar @klabnik2026rust3rd_md.]),
   (rgb("#d742f5"), "(\"¡Hola, mundo!\");", [El texto que se imprime, entre comillas. Admite tildes y emojis. El `;` final cierra la instrucción.]),
 )
 
 #paso(4)[Compílalo]
 
-#en-simple[
-  El procesador solo entiende ceros y unos. El *compilador* es un traductor: toma el código que escribes y lo convierte en instrucciones que el procesador sí entiende. Además, lo revisa antes y te avisa si algo está mal.
-]
+¿Recuerdas al inspector del capítulo 2? Es el momento de conocerlo: se llama `rustc`. Revisa tu código y, si todo cuadra, lo traduce al idioma del procesador.
 
 #compilador
 
-Rust es un lenguaje compilado _ahead-of-time_ (AOT): el compilador traduce todo tu código a lenguaje máquina _antes_ de ejecutarlo. El resultado es un archivo independiente que puedes compartir, ¡incluso con quien no tiene Rust instalado! @klabnik2026rust3rd_md
+Rust traduce todo tu programa _antes_ de ejecutarlo y lo guarda en un archivo nuevo: el _ejecutable_. Por eso, una vez compilado, el programa funciona solo, sin necesitar a Rust. Puedes compartirlo con alguien que no lo tenga instalado, siempre que use el mismo sistema que tú: un programa compilado en Linux no funciona en Windows, ni al revés @klabnik2026rust3rd_md.
 
 En la carpeta de `main.rs`, ejecuta el compilador:
 
@@ -68,9 +68,11 @@ En la carpeta de `main.rs`, ejecuta el compilador:
 rustc main.rs
 ```
 
-Si no hay errores, no dirá nada, pero habrá creado un ejecutable junto a tu código: `main` en Linux y macOS, `main.exe` en Windows @klabnik2026rust3rd_md.
+Si no hay errores, no dirá nada, pero habrá creado un ejecutable junto a tu código: `main` en Linux y macOS, `main.exe` en Windows @klabnik2026rust3rd_md. En Windows verás también un archivo `main.pdb`; puedes ignorarlo.
 
 #paso(5)[Ejecútalo]
+
+El `./` (o `.\` en Windows) significa «en esta carpeta»: le dice a la terminal que busque el programa aquí mismo.
 
 #por-sistema("./main", ".\\main.exe")
 

@@ -11,7 +11,7 @@
   })
 
 #let arbol(..entradas) = block(
-  fill: rgb("#F4F2EF"), radius: 8pt, inset: (x: 16pt, y: 12pt), breakable: false,
+  fill: fondo-codigo, radius: 8pt, inset: (x: 16pt, y: 12pt), breakable: false,
   align(left, stack(spacing: 7pt, ..entradas.pos().map(((nivel, nombre)) => {
     h(nivel * 18pt)
     if nivel > 0 { text(fill: luma(170))[└ ] }

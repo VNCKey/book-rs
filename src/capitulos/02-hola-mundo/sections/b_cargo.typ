@@ -16,9 +16,13 @@ cargo new rustaceans
 cd rustaceans
 ```
 
+El nombre no es casualidad: _rustaceans_ (en español, _rustáceos_) es como se llaman a sí mismas las personas que programan en Rust.
+
 Cargo crea una carpeta con todo lo necesario:
 
 #arbol((0, "rustaceans/"), (1, "Cargo.toml"), (1, "src/"), (2, "main.rs"), (1, ".gitignore"))
+
+El archivo `.gitignore` es para _Git_, un programa que guarda el historial de los cambios de tu código. Si tienes Git instalado, Cargo también crea una carpeta oculta, `.git`. Por ahora no necesitas ninguno de los dos.
 
 #paso(2)[Ejecútalo]
 
@@ -56,7 +60,7 @@ edition = "2024"
 #leyenda(
   lang: "toml",
   (rgb("#2F5D8C"), "[package]", [La ficha del proyecto: su nombre, su versión y la edición de Rust.]),
-  (rgb("#CE422B"), "version", [`0.1.0` indica que está en desarrollo inicial. Rust usa _versionado semántico_ (SemVer).]),
+  (rgb("#CE422B"), "version", [`0.1.0` indica que está en desarrollo inicial. La `1.0.0` suele reservarse para cuando el proyecto ya es estable.]),
   (rgb("#9A6B00"), "edition", [Rust no tendrá un «Rust 2.0» que rompa el código viejo: cada pocos años publica una _edición_ (2015, 2018, 2021, 2024). Con `"2024"` usas las reglas más modernas, y las librerías de otras ediciones siguen funcionando contigo.]),
   (rgb("#2E7D5B"), "[dependencies]", [Aquí irán las librerías (_crates_) que uses, descargadas de #link("https://crates.io")[crates.io]. Por ahora está vacío.]),
 )
@@ -90,7 +94,7 @@ Al compilar, Cargo crea dos cosas que tú no escribiste:
 )
 
 #pruebalo[
-  Abre `src/main.rs`, borra el `;` del final de la línea del `println!` y ejecuta `cargo check`. Lee el mensaje: el compilador te dice en qué línea está el error y cómo arreglarlo. Vuelve a poner el `;`.
+  Abre `src/main.rs`, borra el `!` de `println!` y ejecuta `cargo check`. Lee el mensaje: el compilador te dice en qué línea está el error y hasta te sugiere cómo arreglarlo (`help: use ! to invoke the macro`). Vuelve a poner el `!`.
 ]
 
 #ya-sabes[

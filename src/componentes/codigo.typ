@@ -5,7 +5,10 @@
 
 #let resaltado(texto, highlights, lang: "rust", terminal: false) = local(
   // en la terminal (fondo oscuro) no hay recuadros: se colorea el texto de cada línea
-  highlights: if terminal { () } else { highlights }, radius: 0pt, fill: none, zebra-fill: none, stroke: none,
+  highlights: if terminal { () } else { highlights },
+  // colores suaves: el código se lee mejor que el resaltado
+  highlight-fill: c => c.lighten(90%), highlight-stroke: c => 0.4pt + c.lighten(45%),
+  radius: 0pt, fill: none, zebra-fill: none, stroke: none,
   inset: (x: 0pt, y: if terminal { .25em } else { .42em }),
   number-placement: "inside",
   number-format: if terminal { none } else { n => box(width: 1.8em, text(8pt, fill: luma(150), str(n))) },
@@ -19,7 +22,7 @@
       raw(texto, block: true, lang: "txt")
     })
   } else {
-    block(width: 100%, breakable: false, fill: rgb("#F4F2EF"), radius: 8pt, inset: (x: 16pt, y: 11pt),
+    block(width: 100%, breakable: false, fill: fondo-codigo, radius: 8pt, inset: (x: 16pt, y: 11pt),
       raw(texto, block: true, lang: lang))
   },
 )

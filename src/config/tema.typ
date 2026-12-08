@@ -6,5 +6,6 @@
 #let oro-oscuro = rgb("#E0A04E") // dorado sobre fondo blanco
 #let azul = rgb("#4B90D6")
 #let noche = rgb("#030305") // fondo de la portada
+#let fondo-codigo = rgb("#FAF9F7") // fondo de los bloques de código (casi blanco)
 
 #let body-font = ("EB Garamond", "Source Sans Pro")
