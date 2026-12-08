@@ -74,7 +74,8 @@
     #line(length: 100%, stroke: 0.4pt + rgb("#E0E0E0"))
   ]
 
-  show heading.where(level: 2): it => [
+  // títulos pegados al texto que les sigue: nunca solos al final de una página
+  show heading.where(level: 2): it => block(sticky: true)[
     #v(0.9em)
     #grid(
       columns: (auto, 1fr),
@@ -91,7 +92,7 @@
     #v(0.4em)
   ]
 
-  show heading.where(level: 3): it => [
+  show heading.where(level: 3): it => block(sticky: true)[
     #v(0.6em)
     #text(13pt, weight: "bold", fill: rust-mid)[
       #text(fill: rust-orange)[▸ ]#it.body
@@ -100,9 +101,9 @@
   ]
 
   // niveles 4 y 5: subtítulos pequeños sin número (no salen en el índice)
-  show heading.where(level: 4): it => block(above: 1.3em, below: 0.7em,
+  show heading.where(level: 4): it => block(above: 1.3em, below: 0.7em, sticky: true,
     text(11.5pt, weight: "bold", fill: rust-dark, it.body))
-  show heading.where(level: 5): it => block(above: 1.1em, below: 0.6em,
+  show heading.where(level: 5): it => block(above: 1.1em, below: 0.6em, sticky: true,
     text(10.5pt, weight: "bold", style: "italic", fill: rust-mid, it.body))
 
   // ── Párrafos ──────────────────────────────────────────────

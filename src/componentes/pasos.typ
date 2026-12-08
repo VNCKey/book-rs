@@ -1,7 +1,7 @@
 // Paso numerado, sobrio: etiqueta pequeña "PASO 1" y título con línea fina
 #import "/src/config/tema.typ": *
 
-#let paso(n, titulo) = block(above: 1.7em, below: 0.9em,
+#let paso(n, titulo) = block(above: 1.7em, below: 0.9em, sticky: true, // pegado a lo que sigue
   grid(columns: 1fr, row-gutter: 7pt,
     text(8.5pt, weight: "bold", fill: rust-orange, tracking: 2pt)[PASO #n],
     grid.cell(stroke: (bottom: 0.5pt + luma(215)), inset: (bottom: 7pt),

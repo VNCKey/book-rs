@@ -4,7 +4,7 @@
 #import "/src/config/tema.typ": *
 #import "marco.typ": marco-codigo, en-archivo
 
-#let resaltado(texto, highlights, lang: "rust", terminal: false, archivo: none) = if terminal {
+#let resaltado(texto, highlights, lang: "rust", terminal: false, archivo: none, ..opciones) = if terminal {
   // en la terminal (fondo oscuro) no hay recuadros: se colorea el texto de cada línea
   block(width: 100%, breakable: false, fill: noche.lighten(5%), radius: 4pt, inset: (x: 12pt, y: 5pt), {
     show raw: set text(size: 10.5pt, fill: luma(225))
@@ -15,5 +15,5 @@
   })
 } else {
   // el estilo (números, colores suaves) viene de las reglas de codly en global.typ
-  marco-codigo(lang, codly.new(raw(texto, block: true, lang: lang), highlights: highlights), archivo: archivo)
+  marco-codigo(lang, codly.new(raw(texto, block: true, lang: lang), highlights: highlights, ..opciones), archivo: archivo)
 }
