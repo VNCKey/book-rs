@@ -152,6 +152,22 @@ Con ese mismo mecanismo se puede dar formato a casi todo:
   supplement: [Tabla],
 )
 
+`println!` tiene hermanos que funcionan igual, con los mismos `{}`:
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribo], [Qué hace], [Ejemplo],
+    [`println!`], [Imprime y salta a la línea siguiente], [```rs println!("Hola")```],
+    [`print!`], [Imprime sin saltar de línea: lo siguiente sale a continuación], [```rs print!("Cargando...")```],
+    [`eprintln!`], [Imprime un mensaje de error. Se ve igual en la terminal, pero va por otro canal, para que los errores no se mezclen con los resultados], [```rs eprintln!("Falta el archivo")```],
+  ),
+  caption: [La familia de `println!`.],
+  supplement: [Tabla],
+)
+
+Hay dos más que verás más adelante: `format!`, que en lugar de mostrar el texto lo guarda (capítulo de colecciones, con los textos), y `panic!`, que detiene el programa a propósito (capítulo de errores). Todas están en la #ver-referencia(<ref-imprimir>).
+
 == Comentarios
 
 Un comentario es texto que el compilador ignora: sirve para explicar el código a quien lo lea (o a ti dentro de un mes).

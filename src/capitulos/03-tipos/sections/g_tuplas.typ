@@ -1,204 +1,69 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
+#import "/src/figuras/capitulo_06.typ": desestructurar
 
-=== Tuplas
+== Tuplas: valores distintos juntos
 
-En Rust, una tupla es un tipo compuesto que permite agrupar varios valores dentro de un único contenedor. Su tamaño es fijo: una vez creada, no puede crecer ni reducirse.
-
-Una tupla es útil cuando:
-- Quieres empaquetar distintos tipos de datos.
-- No necesitas asignar nombre a cada campo.
-- Quieres retornar varios valores desde una función.
-- Deseas manipular datos agrupados de manera temporal y ligera.
-
-Rust las define como `(valor1, valor2, valor3, ...)`.
-
-==== Características principales
-- *Puede contener valores de tipos distintos.*\
-  #raw("(i32, f64, &str)",lang:"rust")
-
-- *El orden importa.*\
-  #raw("(1, \"Hola\")",lang:"rust") es diferente de #raw("(\"Hola\", 1)",lang:"rust").
-
-- *Su tamaño es fijo.*\
-  No se pueden agregar ni remover elementos.
-
-- *Son ligeras y rápidas.*\
-  Las tuplas viven en la stack cuando es posible, por lo que no requieren asignación dinámica.
-
-- *Tipos heterogéneos.*\
-  A diferencia de los arrays, las tuplas pueden contener elementos de diferentes tipos en una misma estructura.
-
-==== Creación de tuplas
-Se definen entre paréntesis:
+Una tupla se escribe entre paréntesis, con los valores separados por comas. Cada uno puede ser de un tipo distinto:
 
 ```rust
-let persona: (&str, i32, bool) = ("Luis", 24, true);
+let jugador = (25, 'A', true);
+let jugador: (i32, char, bool) = (25, 'A', true);  // con el tipo
 ```
 
-Rust también puede inferir los tipos:
+Ojo con la tupla de un solo valor: necesita una coma. Sin ella, los paréntesis son solo paréntesis, como en una cuenta:
 
 ```rust
-let persona = ("Luis", 24, true);  // (&str, i32, bool)
+let x = (5);   // esto es el número 5, no una tupla
+let y = (5,);  // esto sí es una tupla
 ```
 
-==== Acceso por índice
-Cada valor dentro de la tupla se accede usando un índice con punto '#raw(".",lang:"rust")'
+=== Leer un valor
 
-Los índices empiezan en 0.
+Cada valor se lee con un punto y su posición. Se empieza a contar desde 0:
 
 ```rust
-println!("Nombre: {}", persona.0);  // elemento 1: Luis
-println!("Edad: {}", persona.1);    // elemento 2: 24
-println!("Activa: {}", persona.2);  // elemento 3: true
+println!("{}", jugador.0);  // 25
+println!("{}", jugador.1);  // A
+println!("{}", jugador.2);  // true
 ```
 
-==== Desestructuración
-Desempaqueta la tupla en variables:
+Para ver la tupla entera, usa `{:?}` en lugar de `{}`:
 
 ```rust
-let persona = ("Luis", 25, true);
-let (nombre, edad, activo) = persona;
-
-println!("{}", nombre);   // Luis
-println!("{}", edad);     // 25
-println!("{}", activo);   // true
+println!("{:?}", jugador);  // (25, 'A', true)
 ```
 
-*Ignorar valores con '#raw("_",lang:"rust")'*
+¿Por qué? Hay dos formas de imprimir. `{}` es la forma *para personas*: muestra un número o una letra tal cual. Pero una tupla no tiene una única forma bonita de mostrarse (¿con paréntesis?, ¿con comas?, ¿en líneas?), así que Rust no la adivina. `{:?}` es la forma *para programadores* (_debug_): enseña el valor tal como está, con paréntesis, comillas y todo. Con los arrays pasa lo mismo.
+
+#error-comun[
+  `` `(i32, char, bool)` doesn't implement `std::fmt::Display` ``: usaste `{}` con una tupla o un array. Cambia `{}` por `{:?}`.
+]
+
+=== Sacar los valores a variables
+
+También puedes repartir la tupla en variables de una vez. A esto se le llama _desestructurar_:
 
 ```rust
-let persona = ("Luis", 25, true);
-let (_, edad, _) = persona;
-
-println!("{}", edad);  // 25
+let (edad, letra, activo) = jugador;
 ```
 
-==== Debug en tuplas
-Puedes imprimir una tupla con:
+#desestructurar
+
+Si un valor no te interesa, pon `_` en su lugar:
 
 ```rust
-println!("{:?}", persona);  // ("Luis", 24, true)
+let (_, letra, _) = jugador;  // solo letra = 'A'
 ```
 
-Siempre que todos sus elementos implementen `Debug`.
+=== Cambiar un valor
 
-==== Mutabilidad
-La tupla completa debe ser mutable para modificar uno de sus campos.
-
-Ejemplo:
+Como cualquier variable, la tupla necesita `mut` para cambiar:
 
 ```rust
-let mut persona = ("Luis", 25, true);
-persona.0 = "Ana";
-persona.1 = 30;
-persona.2 = false;
-
-println!("{:?}", persona);
+let mut punto = (3, 7);
+punto.0 = 10;
+println!("{:?}", punto);  // (10, 7)
 ```
 
-Resultado:
-
-```yaml
-("Ana", 30, false)
-```
-
-==== Tupla vacía
-Rust tiene una tupla especial: la tupla vacía '#raw("()",lang:"rust")'.
-
-También se llama:
-- unit type
-- unit value
-
-```rust
-fn saludo() {
-    println!("Hola!");
-}
-
-fn main() {
-    let x = saludo();
-    println!("{:?}", x);  // imprime ()
-}
-```
-
-Cuando una función no retorna nada, en realidad retorna Unit type.
-
-==== Rest pattern
-Puedes usar '#raw("..",lang:"rust")' para ignorar múltiples elementos intermedios:
-
-```rust
-let tupla = (1, 2, 3, 4, 5);
-let (primero, .., ultimo) = tupla;
-
-println!("primero = {}, ultimo = {}", primero, ultimo);
-// primero = 1, ultimo = 5
-```
-
-```rust
-let tupla = (1, 2, 3, 4, 5);
-let (primero, segundo, ..) = tupla;
-
-println!("{}, {}", primero, segundo);  // 1, 2
-```
-
-==== Tuplas anidadas
-Puedes combinar tuplas dentro de otras:
-
-```rust
-let anidada = ((1, 2), (3, 4));
-
-println!("{}", (anidada.0).1);  // 2
-println!("{}", (anidada.1).0);  // 3
-```
-
-Para mayor claridad, puedes desestructurar:
-
-```rust
-let anidada = ((1, 2), (3, 4));
-let ((a, b), (c, d)) = anidada;
-
-println!("a={}, b={}, c={}, d={}", a, b, c, d);
-// a=1, b=2, c=3, d=4
-```
-
-==== Tuplas con un solo elemento
-Esto confunde a muchos:
-
-```rust
-let x = (5);    // esto NO es una tupla, solo es un i32
-let y = (5,);   // esto SÍ es una tupla de un elemento
-```
-
-Las tuplas de un solo elemento deben llevar coma final.
-
-==== Comparaciones
-Las tuplas se pueden comparar si todos sus elementos implementan los traits necesarios:
-
-```rust
-fn main() {
-    let t1 = (1, 2);
-    let t2 = (1, 3);
-
-    println!("{}", t1 < t2);   // true
-    println!("{}", t1 == t2);  // false
-}
-```
-
-La comparación se hace elemento por elemento, de izquierda a derecha (orden lexicográfico).
-
-==== Límite de elementos
-Rust implementa automáticamente traits como `Debug`, `Clone`, `PartialEq`, etc., para tuplas de hasta *12 elementos*.
-
-```rust
-// Esto funciona sin problema
-let t = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
-println!("{:?}", t);
-```
-
-Para tuplas con más de 12 elementos, necesitarás implementar manualmente estos traits si los necesitas:
-
-```rust
-// Esto compila, pero Debug no está implementado automáticamente
-let t = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13);
-// println!("{:?}", t);  // Error: Debug no implementado
-```
+Puedes cambiar sus valores, pero no su forma: no puedes añadirle un cuarto valor ni cambiar un `i32` por un `char`.

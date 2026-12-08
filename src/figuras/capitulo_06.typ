@@ -145,3 +145,67 @@
       draw.content(((x(0) + x(3) + w) / 2, y-final - h / 2 - 0.3), etiqueta([los 4 bytes del `char` 🦀], tam: 9pt))
     }))
 }
+
+// Tupla frente a array: compartimentos de tipos distintos frente a una fila de iguales.
+// Encima de cada casillero, cómo se lee: .0 en la tupla, [0] en el array.
+#let tupla-y-array = {
+  let colores = (kit-dato, kit-importante, kit-bien)
+  let columna(arriba, valor, tono, abajo, ancho: 0.95cm) = stack(spacing: 4pt,
+    align(center, codigo(arriba, tam: 8.5pt, color: kit-contexto)),
+    casillero(valor, tono: tono, ancho: ancho, alto: 0.7cm),
+    align(center, etiqueta(abajo, tam: 8.5pt)))
+  let lado(titulo, ejemplo, cuerpo, nota) = align(center, stack(spacing: 7pt,
+    [#text(10.5pt, weight: "bold", fill: rust-dark, titulo) #h(4pt) #codigo(ejemplo, tam: 9pt, color: kit-contexto)],
+    cuerpo,
+    etiqueta(nota, tam: 9pt)))
+  figure(kind: image,
+    caption: [Una tupla junta valores de tipos distintos; un array, una fila de valores del mismo tipo. Encima, cómo se lee cada uno.],
+    grid(columns: 3, column-gutter: 0.9cm, align: bottom,
+      lado([Tupla], "(25, 'A', true)",
+        stack(dir: ltr, spacing: 3pt,
+          columna(".0", "25", kit-dato, [`i32`]),
+          columna(".1", "'A'", kit-importante, [`char`]),
+          columna(".2", "true", kit-bien, [`bool`])),
+        [tipos distintos]),
+      line(angle: 90deg, length: 2.2cm, stroke: 0.6pt + luma(200)),
+      lado([Array], "[7, 9, 10, 8]",
+        stack(dir: ltr, spacing: 3pt,
+          ..(("[0]", "7"), ("[1]", "9"), ("[2]", "10"), ("[3]", "8")).map(((i, v)) =>
+            columna(i, v, kit-dato, [`i32`], ancho: 0.8cm))),
+        [todos del mismo tipo]),
+    ))
+}
+
+// Desestructurar: cada valor de la tupla baja con una flecha a su variable.
+#let desestructurar = {
+  let valores = (("25", kit-dato, "edad"), ("'A'", kit-importante, "letra"), ("true", kit-bien, "activo"))
+  let (w, h) = (1.1, 0.65)
+  let x(j) = 0.4 + 1.5 * j
+  figure(kind: image,
+    caption: [`let (edad, letra, activo) = jugador;` saca cada valor a su propia variable, en orden.],
+    canvas(length: 1cm, {
+      draw.content((x(0) - 0.3, 2.0), anchor: "east", codigo("jugador", tam: 10pt, color: kit-contexto))
+      for (j, (v, c, nombre)) in valores.enumerate() {
+        draw.rect((x(j), 2.0 - h / 2), (x(j) + w, 2.0 + h / 2), radius: 0.06, fill: c, stroke: none)
+        draw.content((x(j) + w / 2, 2.0), text(10pt, font: kit-mono, weight: "bold", fill: white, v))
+        draw.line((x(j) + w / 2, 2.0 - h / 2 - 0.05), (x(j) + w / 2, 0.75),
+          stroke: 1pt + c, mark: (end: ">", fill: c, size: 0.18))
+        draw.rect((x(j) - 0.05, 0.55 - h / 2), (x(j) + w + 0.05, 0.55 + h / 2), radius: 0.06, fill: white, stroke: 0.9pt + c)
+        draw.content((x(j) + w / 2, 0.55), codigo(nombre, tam: 9pt, color: c.darken(15%)))
+      }
+    }))
+}
+
+// Salirse del array: notas tiene las casillas 0 a 3; la [5] no existe.
+#let fuera-de-rango = figure(kind: image,
+  caption: [`notas` tiene las casillas 0 a 3. Pedir `notas[5]` es pedir algo que no existe.],
+  stack(dir: ltr, spacing: 3pt,
+    fila((7, 9, 10, 8), tonos: ("0": kit-dato, "1": kit-dato, "2": kit-dato, "3": kit-dato)),
+    h(12pt),
+    stack(spacing: 4pt,
+      align(center, etiqueta([5], color: kit-error, tam: 8pt)),
+      box(width: 0.8cm, height: 0.8cm, radius: 3pt, stroke: (paint: kit-error, thickness: 1pt, dash: "dashed"),
+        align(center + horizon, text(11pt, weight: "bold", fill: kit-error, [?])))),
+    h(6pt),
+    align(horizon, pad(top: 12pt, etiqueta([no existe], color: kit-error, tam: 9pt))),
+  ))

@@ -120,3 +120,63 @@ Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true)
   caption: [Caracteres que se escriben con barra invertida.],
   supplement: [Tabla],
 )
+
+== Tuplas y arrays <ref-compuestos>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [```rs let (a, .., z) = (1, 2, 3, 4);```], [Toma el primero y el último; `..` salta los de en medio], [`a = 1`, `z = 4`],
+    [```rs let [x, y, resto @ ..] = [1, 2, 3, 4];```], [Toma los dos primeros y guarda el resto], [`resto = [3, 4]`],
+    [```rs (1, 2) < (1, 3)```], [Compara valor a valor, de izquierda a derecha], [`true`],
+    [```rs [1, 2, 3] == [1, 2, 3]```], [¿Son iguales?], [`true`],
+    [```rs (5,)```], [Tupla de un solo valor: lleva coma. `(5)` es solo un 5], [`(5,)`],
+    [```rs ((1, 2), (3, 4)).1.0```], [Tupla dentro de tupla], [`3`],
+    [```rs [[1, 2, 3], [4, 5, 6]][1][2]```], [Array de arrays (filas y columnas)], [`6`],
+    [```rs [1, 2, 3].contains(&3)```], [¿Está el 3?], [`true`],
+    [```rs [1, 2, 3].is_empty()```], [¿Está vacío?], [`false`],
+    [```rs let a: [u32; 3] = (1, 2, 3).into();```], [De tupla a array (si todos son del mismo tipo)], [`[1, 2, 3]`],
+    [```rs println!("{:#?}", notas)```], [Imprime en varias líneas, un valor en cada una], [`[`#linebreak()`  7,`#linebreak()`  9,` …],
+  ),
+  caption: [Más cosas con tuplas y arrays.],
+  supplement: [Tabla],
+)
+
+== Imprimir <ref-imprimir>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Ejemplo],
+    [`println!`], [Imprime y salta de línea], [```rs println!("x = {}", x)```],
+    [`print!`], [Imprime sin saltar de línea], [```rs print!("{} ", x)```],
+    [`eprintln!`], [Imprime un error (salida de errores)], [```rs eprintln!("Error: {}", e)```],
+    [`eprint!`], [Como `eprintln!`, sin saltar de línea], [```rs eprint!("Aviso: ")```],
+    [`format!`], [Crea un `String` en lugar de imprimir], [```rs let s = format!("{}-{}", a, b);```],
+    [`panic!`], [Detiene el programa con un mensaje], [```rs panic!("no puede pasar")```],
+    [`dbg!`], [Muestra el valor, el archivo y la línea (para depurar)], [```rs dbg!(x * 2)```],
+  ),
+  caption: [Macros para imprimir y formatear.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [`{}`], [Para personas (_Display_)], [`5`],
+    [`{:?}`], [Para programadores (_Debug_)], [`(1, 'A')`],
+    [`{:#?}`], [_Debug_ en varias líneas], [—],
+    [`{:>6}`, `{:<6}`, `{:^6}`], [Alinear a la derecha, izquierda o centro en 6 espacios], [`[     5]`],
+    [`{:06}`], [Rellenar con ceros], [`000005`],
+    [`{:.2}`], [Dos decimales], [`3.14`],
+    [`{:+}`], [Mostrar siempre el signo], [`+5`],
+    [`{:b}`, `{:x}`, `{:o}`], [En binario, hexadecimal u octal], [`101`, `ff`, `7`],
+    [`{:e}`], [Notación científica], [`1.5e3`],
+    [`{nombre}`], [Usar una variable por su nombre], [`Luis`],
+    [`{{` y `}}`], [Escribir las llaves `{` y `}` de verdad], [`{}`],
+  ),
+  caption: [Formatos dentro de `{}`.],
+  supplement: [Tabla],
+)
