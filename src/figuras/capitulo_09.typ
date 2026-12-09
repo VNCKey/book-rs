@@ -67,13 +67,13 @@
 
 // Un String en el stack: una ficha enmarcada con ptr (dirección de sus letras), len y cap.
 // Ocupa de x - 0.08 a x + 2.15 y de y + 0.06 a y + 1.66; la fila ptr tiene su centro en y + 1.36.
-#let string-en-pila(x, y, nombre, len, color: kit-importante, apagado: false, ptr: dir-heap) = {
+#let string-en-pila(x, y, nombre, len, color: kit-importante, apagado: false, ptr: dir-heap, tipo: "String", cap: none) = {
   let marco = if apagado { luma(200) } else { color }
   let tinta-et = if apagado { luma(185) } else { kit-contexto }
   let tinta-v = if apagado { luma(180) } else { rust-dark }
   draw.rect((x - 0.08, y + 0.06), (x + 2.15, y + 1.66), fill: white, stroke: 0.9pt + marco, radius: 0.08)
-  nombre-y-tipo(x - 0.2, y + 0.86, nombre, "String", color: if apagado { luma(170) } else { color })
-  let filas = (("ptr", ptr), ("len", str(len)), ("cap", str(len)))
+  nombre-y-tipo(x - 0.2, y + 0.86, nombre, tipo, color: if apagado { luma(170) } else { color })
+  let filas = (("ptr", ptr), ("len", str(len)), ("cap", str(if cap == none { len } else { cap })))
   for (k, (et, v)) in filas.enumerate() {
     let yy = y + 1.16 - k * 0.5
     draw.content((x + 0.05, yy + 0.2), anchor: "west", text(8.5pt, font: kit-mono, fill: tinta-et, et))

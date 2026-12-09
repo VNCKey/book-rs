@@ -19,7 +19,7 @@
 
 // Texto pequeño de figura: nota gris o de un color
 #let etiqueta(t, color: kit-contexto, peso: "regular", tam: 9pt) = text(tam, fill: color, weight: peso, t)
-#let codigo(t, color: rust-dark, tam: 9.5pt) = text(tam, font: kit-mono, fill: color, t)
+#let codigo(t, color: rust-dark, tam: 9.5pt) = text(tam, font: kit-mono, fill: color, ligatures: false, features: (calt: 0), t)
 
 // Un casillero de memoria (cuadrado). `tono`: none = gris; un color = relleno de ese color
 #let casillero(contenido, tono: none, ancho: 0.8cm, alto: auto, mono: true) = {

@@ -230,3 +230,128 @@ Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true)
   caption: [Más sobre funciones.],
   supplement: [Tabla],
 )
+
+== Vectores (`Vec`) <ref-vec>
+
+En los ejemplos, `v` es `vec![3, 1, 2]`. Los que cambian el vector necesitan `let mut v`.
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [```rs vec![0; 3]```], [Tres ceros], [`[0, 0, 0]`],
+    [```rs [1, 2].to_vec()```], [De array a `Vec`], [`[1, 2]`],
+    [```rs Vec::with_capacity(10)```], [Vacío, pero con sitio para 10 (`len` 0, `cap` 10)], [`[]`],
+    [```rs vec![vec![0; 3]; 2]```], [Vector de vectores (filas y columnas)], [`[[0, 0, 0], [0, 0, 0]]`],
+    [```rs v.insert(1, 9)```], [Mete un valor en la posición 1], [`[3, 9, 1, 2]`],
+    [```rs v.remove(0)```], [Quita el de la posición 0 y lo devuelve], [`3`; queda `[1, 2]`],
+    [```rs v.swap_remove(0)```], [Quita y pone el último en su sitio (rápido, cambia el orden)], [`[2, 1]`],
+    [```rs v.truncate(1)```], [Deja solo los primeros], [`[3]`],
+    [```rs v.drain(0..2)```], [Quita un rango], [`[2]`],
+    [```rs v.clear()```], [Lo vacía], [`[]`],
+    [```rs v.is_empty()```], [¿Está vacío?], [`false`],
+    [```rs v.contains(&2)```], [¿Está el 2?], [`true`],
+    [```rs v.first()```, ```rs v.last()```], [El primero y el último (un `Option`)], [`Some(3)`, `Some(2)`],
+    [```rs v.get_mut(0)```], [Préstamo `&mut` a una posición (un `Option`)], [`Some(&mut 3)`],
+    [```rs v.starts_with(&[3, 1])```], [¿Empieza así?], [`true`],
+    [```rs v.sort()```], [Ordena de menor a mayor], [`[1, 2, 3]`],
+    [```rs v.reverse()```], [Le da la vuelta], [`[2, 1, 3]`],
+    [```rs v.swap(0, 2)```], [Intercambia dos posiciones], [`[2, 1, 3]`],
+    [```rs v.rotate_left(1)```], [Gira: el primero pasa al final], [`[1, 2, 3]`],
+    [```rs v.resize(5, 0)```], [Cambia el largo, rellenando con 0], [`[3, 1, 2, 0, 0]`],
+    [```rs vec![1, 1, 2, 1].dedup()```], [Quita repetidos *seguidos*], [`[1, 2, 1]`],
+    [```rs v.extend([4, 5])```], [Añade varios al final], [`[3, 1, 2, 4, 5]`],
+    [```rs a.append(&mut b)```], [Pasa todo `b` al final de `a`; `b` queda vacío], [—],
+    [```rs v.split_off(1)```], [Corta en dos: devuelve desde la posición 1], [`[1, 2]`; queda `[3]`],
+    [```rs [[1, 2], [3]].concat()```], [Junta varias listas en una], [`[1, 2, 3]`],
+    [```rs ["a", "b"].join("-")```], [Junta textos con un separador], [`"a-b"`],
+    [```rs v.capacity()```], [Cuánto cabe sin buscar otro sitio], [`3`],
+    [```rs v.reserve(10)```], [Reserva sitio para 10 más], [—],
+    [```rs v.shrink_to_fit()```], [Devuelve el sitio que sobra], [—],
+  ),
+  caption: [Métodos de `Vec`.],
+  supplement: [Tabla],
+)
+
+Con una condición (quedarse con los mayores de 1, buscar la posición del primero que cumpla algo, ordenar por un criterio) se usan `retain`, `position`, `sort_by_key`…: necesitan _closures_, y están en el capítulo de iteradores. `binary_search` (buscar en un vector ordenado) devuelve un `Result`: capítulo de errores.
+
+== Textos (`String` y `&str`) <ref-textos>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [```rs String::new()```], [Un texto vacío], [`""`],
+    [```rs "hola".to_string()```], [Lo mismo que `String::from("hola")`], [`"hola"`],
+    [```rs saludo.as_str()```], [De `String` a `&str`], [`"hola"`],
+    [```rs a + &b```], [Junta dos textos; `a` se mueve (mejor `format!`)], [`"Hola Ana"`],
+    [```rs t.insert(0, '¡')```], [Mete un `char` en una posición (en bytes)], [`"¡hola"`],
+    [```rs t.insert_str(4, " mundo")```], [Mete un texto en una posición], [`"hola mundo"`],
+    [```rs t.pop()```], [Quita el último `char` (un `Option`)], [`Some('a')`],
+    [```rs t.remove(0)```], [Quita el `char` de esa posición], [`'h'`],
+    [```rs t.truncate(2)```], [Deja solo los primeros bytes], [`"ho"`],
+    [```rs t.replace_range(0..1, "J")```], [Cambia un rango por otro texto], [`"Jepa"`],
+    [```rs t.clear()```], [Lo vacía], [`""`],
+    [```rs "  hi ".trim_start()```, ```rs .trim_end()```], [Quita espacios de un solo lado], [`"hi "`, `"  hi"`],
+    [```rs "--hi--".trim_matches('-')```], [Quita ese símbolo de los lados], [`"hi"`],
+    [```rs "HOLA".to_lowercase()```], [A minúsculas], [`"hola"`],
+    [```rs "hola".starts_with("ho")```], [¿Empieza así? (también `ends_with`)], [`true`],
+    [```rs "hola".find("la")```], [Dónde está, en bytes (un `Option`); `rfind` busca desde el final], [`Some(2)`],
+    [```rs "banana".matches("a").count()```], [Cuántas veces aparece], [`3`],
+    [```rs "banana".replacen("a", "o", 1)```], [Reemplaza solo las primeras veces], [`"bonana"`],
+    [```rs "a,b,c".split(',')```], [Separa por un símbolo (recorrer con `for`)], [`a`, `b`, `c`],
+    [```rs "a,b,c".splitn(2, ',')```], [Separa en 2 trozos como mucho], [`a`, `b,c`],
+    [```rs texto.lines()```], [Separa por líneas], [—],
+    [```rs "ab".repeat(3)```], [Repite], [`"ababab"`],
+    [```rs "Ana".eq_ignore_ascii_case("ANA")```], [¿Iguales, sin mirar mayúsculas?], [`true`],
+    [```rs "Año".is_char_boundary(2)```], [¿Empieza una letra en ese byte?], [`false`],
+    [```rs texto.bytes()```], [Recorre los bytes, no las letras], [`65`, `195`, …],
+    [```rs r"C:\ruta"```], [Texto crudo: `\` no es especial], [`C:\ruta`],
+    [```rs r#"dice "hola""#```], [Texto crudo con comillas dentro], [`dice "hola"`],
+    [Texto en varias líneas], [Un texto entre comillas puede ocupar varias líneas. Si una línea termina en `\`, se une con la siguiente sin salto], [—],
+  ),
+  caption: [Métodos de texto.],
+  supplement: [Tabla],
+)
+
+Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result`: está en el capítulo de errores. Darle la vuelta a un texto o filtrar sus letras usa iteradores.
+
+== `HashMap` y otras colecciones <ref-hashmap>
+
+En los ejemplos, `m` es `HashMap::from([("Ana", 30), ("Luis", 25)])`.
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [```rs HashMap::from([("Ana", 30)])```], [Crea un mapa con pares ya puestos], [—],
+    [```rs m.insert("Ana", 31)```], [Guarda; devuelve el valor viejo (un `Option`)], [`Some(30)`],
+    [```rs m.get_mut("Luis")```], [Préstamo `&mut` al valor (un `Option`)], [`Some(&mut 25)`],
+    [```rs m.remove("Luis")```], [Quita el par y devuelve el valor], [`Some(25)`],
+    [```rs m.remove_entry("Ana")```], [Quita el par y lo devuelve entero], [`Some(("Ana", 30))`],
+    [```rs m.contains_key("Eva")```], [¿Está esa clave?], [`false`],
+    [```rs m.len()```, ```rs m.is_empty()```], [Cuántos pares hay; ¿está vacío?], [`2`, `false`],
+    [```rs for k in m.keys()```], [Recorre solo las claves], [`Ana`, `Luis`],
+    [```rs for v in m.values()```], [Recorre solo los valores (`values_mut` para cambiarlos)], [`30`, `25`],
+    [```rs m.extend([("Eva", 41)])```], [Añade varios pares], [—],
+    [```rs m.entry(k).or_insert(0)```], [El valor de `k`; si no está, lo crea con 0], [`&mut` al valor],
+    [```rs m.entry(k).or_insert_with(Vec::new)```], [Igual, creando el valor solo si hace falta], [—],
+    [```rs m.clear()```], [Lo vacía], [—],
+  ),
+  caption: [Métodos de `HashMap`.],
+  supplement: [Tabla],
+)
+
+`retain` (quedarse con los pares que cumplen algo) y `and_modify` (cambiar un valor si existe) usan _closures_: capítulo de iteradores. Las claves deben poder compararse y «resumirse» (los _traits_ `Eq` y `Hash`): los números y los textos sirven; con tus propios tipos, lo verás en el capítulo de traits.
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Colección], [Para qué],
+    [`BTreeMap`], [Como `HashMap`, pero recorre las claves *en orden*],
+    [`HashSet`], [Valores sin repetir, sin orden: ```rs HashSet::from([1, 2, 2])``` guarda `1` y `2`],
+    [`VecDeque`], [Una lista a la que se añade rápido por los dos lados (`push_front`, `push_back`)],
+  ),
+  caption: [Otras colecciones de `std::collections`.],
+  supplement: [Tabla],
+)
