@@ -1,5 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
+#import "/src/figuras/capitulo_01.typ": camino-ferris
 
 == De `rustc` a Cargo
 
@@ -99,3 +100,6 @@ Al compilar, Cargo crea dos cosas que tú no escribiste:
 #ya-sabes[
   Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás.
 ]
+
+#v(1fr)
+#camino-ferris(([Tu computadora], [¿Por qué Rust?], [Instalar Rust], [Tu primer programa]), [Variables])

@@ -775,8 +775,13 @@
   // puntos por los que pasa el camino: inicio, paradas hechas, Ferris, siguiente parada, final
   let pts = if hechas.len() == 2 {
     ((0, 0.9), (3.0, 0.35), (6.4, 1.05), (9.3, 0.55), (12.6, 0.4), (15.2, 0.95))
-  } else {
+  } else if hechas.len() == 3 {
     ((0, 0.9), (2.5, 0.35), (5.1, 1.0), (7.6, 0.45), (10.4, 0.85), (13.0, 0.4), (15.2, 0.95))
+  } else {
+    // cuatro o más: puntos repartidos a lo ancho, subiendo y bajando
+    let n = hechas.len() + 4
+    let alturas = (0.9, 0.35, 1.0, 0.45, 0.95, 0.4, 0.9, 0.45)
+    range(n).map(i => (i * 15.2 / (n - 1), alturas.at(calc.rem(i, alturas.len()))))
   }
   let f = hechas.len() + 1   // dónde va Ferris
   align(center, canvas(length: 1cm, {
