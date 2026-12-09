@@ -34,32 +34,6 @@
   ),
 )
 
-// árbol: rustup arriba y cuatro piezas del mismo tamaño debajo
-#let herramientas = {
-  let pieza(pos, nombre, idea, fondo: rgb("#F4F2EF"), tinta: rust-dark, ancho: 3.7cm) = node(
-    pos, width: ancho, height: 1.9cm, fill: fondo, inset: 6pt, {
-      set par(justify: false, leading: 0.4em, spacing: 0.6em)
-      set text(fill: tinta, hyphenate: false)
-      par(text(13pt, weight: "bold", nombre))
-      text(9.5pt, idea)
-    })
-  figure(
-    caption: [`rustup` instala todo lo demás. Tú hablarás casi siempre con `cargo`.],
-    diagram(
-      spacing: (8pt, 14pt),
-      node-corner-radius: 7pt,
-      edge-stroke: 1.2pt + luma(190),
-      edge-corner-radius: 6pt,
-      pieza((1.5, 0), [rustup], [instala y actualiza], fondo: rust-orange, tinta: white, ancho: 5cm),
-      pieza((0, 2), [cargo], [crea, compila y descarga librerías], fondo: noche.lighten(7%), tinta: white),
-      pieza((1, 2), [rustc], [el compilador; cargo lo llama]),
-      pieza((2, 2), [clippy y rustfmt], [revisan y ordenan tu código]),
-      pieza((3, 2), [rust-docs], [documentación sin internet]),
-      ..range(4).map(x => edge((1.5, 0), (1.5, 1), (x, 1), (x, 2), "-")),
-    ),
-  )
-}
-
 // ── ¿Cómo funciona una computadora? ───────────────────────────
 // Todas caben en media página (una columna, unos 8 cm).
 
@@ -799,12 +773,17 @@
 #let camino-ferris(hechas, siguiente) = {
   let emoji(e, tam) = text(tam, font: "Noto Color Emoji", e)
   // puntos por los que pasa el camino: inicio, paradas hechas, Ferris, siguiente parada, final
-  let pts = ((0, 0.9), (3.0, 0.35), (6.4, 1.05), (9.3, 0.55), (12.6, 0.4), (15.2, 0.95))
+  let pts = if hechas.len() == 2 {
+    ((0, 0.9), (3.0, 0.35), (6.4, 1.05), (9.3, 0.55), (12.6, 0.4), (15.2, 0.95))
+  } else {
+    ((0, 0.9), (2.5, 0.35), (5.1, 1.0), (7.6, 0.45), (10.4, 0.85), (13.0, 0.4), (15.2, 0.95))
+  }
+  let f = hechas.len() + 1   // dónde va Ferris
   align(center, canvas(length: 1cm, {
     import draw: *
     // el camino ya andado (firme) y el que falta (discontinuo)
-    catmull(..pts.slice(0, 4), stroke: (paint: rust-orange.lighten(30%), thickness: 2.2pt, cap: "round"))
-    catmull(..pts.slice(3), stroke: (paint: luma(185), thickness: 1.6pt, dash: "dashed", cap: "round"))
+    catmull(..pts.slice(0, f + 1), stroke: (paint: rust-orange.lighten(30%), thickness: 2.2pt, cap: "round"))
+    catmull(..pts.slice(f), stroke: (paint: luma(185), thickness: 1.6pt, dash: "dashed", cap: "round"))
     // paradas hechas
     for (k, nombre) in hechas.enumerate() {
       let (x, y) = pts.at(k + 1)
@@ -813,13 +792,158 @@
       content((x, y - 0.42), anchor: "north", text(8pt, fill: rust-mid, nombre))
     }
     // Ferris, contento, a medio camino: diseño del autor y su equipo, con la bandera de Perú
-    let (xf, yf) = pts.at(3)
+    let (xf, yf) = pts.at(f)
     content((xf, yf + 0.42), image("/src/assets/ferris-peru.svg", width: 1.3cm))
     content((xf + 0.95, yf + 1.1), emoji("✨", 11pt))
     // la siguiente parada
-    let (xs, ys) = pts.at(4)
+    let (xs, ys) = pts.at(f + 1)
     circle((xs, ys), radius: 0.17, fill: white, stroke: 1.5pt + luma(150))
     content((xs, ys + 0.5), emoji("🚩", 13pt))
     content((xs, ys - 0.42), anchor: "north", text(8pt, weight: "bold", fill: rust-dark, siguiente))
   }))
 }
+
+// ── Instalación y herramientas ──────────────────────────────
+
+// lo que instala rustup: rustup arriba y cuatro piezas del mismo tamaño debajo; cargo, marcado,
+// porque es con quien hablarás casi siempre
+#let herramientas = {
+  let mono = ("JetBrains Mono", "IBM Plex Mono")
+  figure(
+    kind: image,
+    caption: [`rustup` instala y pone al día todo lo demás. Tú hablarás casi siempre con `cargo`.],
+    canvas(length: 1cm, {
+      import draw: *
+      let (ancho, alto, hueco) = (3.3, 1.55, 0.35)
+      let total = 4 * ancho + 3 * hueco
+      // rustup, arriba en el centro
+      rect((total / 2 - 2.2, 2.55), (total / 2 + 2.2, 3.55), radius: 0.12, fill: rust-orange, stroke: none)
+      content((total / 2, 3.2), text(13pt, weight: "bold", fill: white, font: mono, "rustup"))
+      content((total / 2, 2.82), text(8.5pt, fill: white, [instala, actualiza y desinstala]))
+      // las ramas
+      line((total / 2, 2.55), (total / 2, 2.15), stroke: 1.1pt + luma(170))
+      line((ancho / 2, 2.15), (total - ancho / 2, 2.15), stroke: 1.1pt + luma(170))
+      let piezas = (
+        ("cargo", [crea proyectos, compila y descarga librerías], true),
+        ("rustc", [el compilador; cargo lo llama por ti], false),
+        ("clippy, rustfmt", [revisan y ordenan tu código], false),
+        ("rust-docs", [la documentación, sin internet], false),
+      )
+      for (k, (nombre, idea, tuyo)) in piezas.enumerate() {
+        let x0 = k * (ancho + hueco)
+        let xc = x0 + ancho / 2
+        line((xc, 2.15), (xc, alto + 0.02), stroke: 1.1pt + luma(170))
+        rect((x0, 0), (x0 + ancho, alto), radius: 0.12, fill: if tuyo { rust-orange.lighten(92%) } else { fondo-codigo },
+          stroke: if tuyo { 1.6pt + rust-orange } else { 0.8pt + luma(215) })
+        content((xc, alto - 0.35), text(10pt, weight: "bold", fill: if tuyo { rust-orange.darken(10%) } else { rust-dark }, font: mono, nombre))
+        content((xc, 0.55), box(width: (ancho - 0.4) * 1cm, align(center, {
+          set par(justify: false, leading: 0.35em)
+          text(8.5pt, fill: rust-mid, idea)
+        })))
+      }
+      // la marca de cargo: «tú hablas con él», en una pestaña bajo su caja
+      content((ancho / 2, -0.3), text(8pt, weight: "bold", fill: rust-orange, [▲ con este hablarás tú]))
+    }),
+  )
+}
+
+// el mapa de la instalación: cuatro paradas en fila, cada una con su número, su nombre y una pista
+#let mapa-instalacion = {
+  let mono = ("JetBrains Mono", "IBM Plex Mono")
+  figure(
+    kind: image,
+    caption: [Los cuatro pasos de la instalación. Cada uno se hace una sola vez.],
+    canvas(length: 1cm, {
+      import draw: *
+      let paradas = (
+        ([Abre la terminal], [donde le escribes órdenes \ a la computadora]),
+        ([Instala Rust], [con #text(font: mono, size: 7.5pt, "rustup") y, antes, \ el enlazador]),
+        ([Comprueba], [#text(font: mono, size: 7.5pt, ligatures: false, "rustc --version") \ responde sin error]),
+        ([Elige un editor], [VS Code con \ rust-analyzer]),
+      )
+      let paso-x = 3.9
+      line((0, 0), (3 * paso-x, 0), stroke: (paint: rust-orange.lighten(40%), thickness: 2pt, cap: "round"))
+      for (k, (nombre, pista)) in paradas.enumerate() {
+        let x = k * paso-x
+        circle((x, 0), radius: 0.3, fill: rust-orange, stroke: 2pt + white)
+        content((x, 0), text(10pt, weight: "bold", fill: white, str(k + 1)))
+        content((x, -0.5), anchor: "north", text(10pt, weight: "bold", fill: rust-dark, nombre))
+        content((x, -0.98), anchor: "north", box(align(center, {
+          set par(justify: false, leading: 0.35em)
+          text(8.5pt, fill: rust-mid, pista)
+        })))
+      }
+    }),
+  )
+}
+
+// qué es una terminal: una ventana dibujada, con lo que escribes, lo que responde y dónde espera
+#let terminal = {
+  let mono = ("JetBrains Mono", "IBM Plex Mono")
+  figure(
+    kind: image,
+    caption: [Una terminal. El símbolo `$` (en Windows, `PS C:\>`) marca dónde escribes; no lo copies.],
+    canvas(length: 1cm, {
+      import draw: *
+      let (ancho, alto) = (7.6, 3.2)
+      // ventana: barra arriba con tres botones y el cuerpo oscuro
+      rect((0, 0), (ancho, alto), radius: 0.15, fill: noche.lighten(8%), stroke: none)
+      rect((0, alto - 0.45), (ancho, alto), radius: (north: 0.15), fill: noche.lighten(22%), stroke: none)
+      for (k, c) in (rgb("#E0605A"), rgb("#E7B65A"), rgb("#6FBF6A")).enumerate() {
+        circle((0.3 + k * 0.28, alto - 0.225), radius: 0.08, fill: c, stroke: none)
+      }
+      content((ancho / 2, alto - 0.225), text(8pt, fill: luma(190), [Terminal]))
+      let fila(y, cuerpo) = content((0.35, y), anchor: "west", text(9.5pt, font: mono, ligatures: false, cuerpo))
+      let ys = (2.2, 1.45, 0.7)
+      fila(ys.at(0), [#text(fill: oro)[\$] #text(fill: white)[rustc --version]])
+      fila(ys.at(1), text(fill: luma(170))[rustc 1.xx.x (xxxxxxxxx aaaa-mm-dd)])
+      fila(ys.at(2), [#text(fill: oro)[\$] #box(width: 0.55em, height: 0.95em, baseline: 0.15em, fill: luma(235))])
+      // notas a la derecha, cada una a la altura de su línea, con una flecha hasta la ventana
+      let notas = ([Escribes una orden y pulsas *Intro*], [La computadora responde], [Espera tu siguiente orden])
+      for (y, nota) in ys.zip(notas) {
+        line((ancho + 0.95, y), (ancho + 0.12, y), stroke: 1pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.13))
+        content((ancho + 1.1, y), anchor: "west", box({
+          set par(justify: false, leading: 0.3em)
+          text(8.5pt, fill: rust-dark, nota)
+        }))
+      }
+    }),
+  )
+}
+
+// el enlazador (linker): las piezas compiladas se juntan en un solo programa, como al emplatar
+#let enlazador = {
+  figure(
+    kind: image,
+    caption: [Del código al programa: el _linker_ junta las piezas, como quien emplata.],
+    canvas(length: 1cm, {
+      import draw: *
+      let flecha(a, b) = line(a, b, stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.15))
+      let fila-tecnica = 2.55
+      let fila-cocina = -0.55
+      // 1. tres piezas: hojas de código pequeñas, una detrás de otra
+      for k in range(3) {
+        group({
+          translate((k * 0.35, 0.5 - k * 0.25))
+          hoja-codigo(1.05, 1.3)
+        })
+      }
+      content((0.88, fila-tecnica), text(9pt, weight: "bold", fill: rust-dark, [piezas traducidas]))
+      content((0.88, fila-cocina), text(8.5pt, style: "italic", fill: rust-mid, [los ingredientes listos]))
+      flecha((2.35, 1.05), (3.35, 1.05))
+      // 2. el linker
+      rect((3.5, 0.35), (5.9, 1.75), radius: 0.12, fill: pizarra, stroke: none)
+      content((4.7, 1.25), text(11pt, weight: "bold", fill: white, [linker]))
+      content((4.7, 0.8), text(8pt, fill: luma(215), [enlazador]))
+      content((4.7, fila-tecnica), text(9pt, weight: "bold", fill: rust-dark, [junta las piezas]))
+      content((4.7, fila-cocina), text(8.5pt, style: "italic", fill: rust-mid, [emplatar]))
+      flecha((6.05, 1.05), (7.05, 1.05))
+      // 3. un solo programa: un bloque azul con un botón de «ejecutar»
+      rect((7.2, 0.25), (9.4, 1.85), radius: 0.15, fill: azul, stroke: none)
+      line((8.05, 0.75), (8.05, 1.35), (8.6, 1.05), close: true, fill: white, stroke: none)
+      content((8.3, fila-tecnica), text(9pt, weight: "bold", fill: rust-dark, [un solo programa]))
+      content((8.3, fila-cocina), text(8.5pt, style: "italic", fill: rust-mid, [el plato servido]))
+    }),
+  )
+}
+

@@ -76,7 +76,7 @@ Ejemplo: Obtener datos de la API pública :
 `https://jsonplaceholder.typicode.com/posts/1`
 
 Archivo `cargo.toml`:
-```bash
+```toml
 [package]
 name = "learningrust"
 version = "0.1.0"
@@ -123,7 +123,7 @@ Aquí:
 - #raw(".json::<Post>().await?", lang: "rust") : deserializa con serde el JSON en la struct Post.
 
 Resultado:
-```bash
+```txt
 Post recibido:
 Post {
     userId: 1,

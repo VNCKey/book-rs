@@ -50,10 +50,27 @@
     if it.lang == "txt" {
       // texto de terminal o salida: sin números y con menos aire entre líneas
       codly.new(it, number-enabled: false, leading: .25em)
-    } else if it.lang in ("bash", "sh", "console", "shell") {
-      block(width: 100%, breakable: false, fill: noche.lighten(5%), radius: 4pt, inset: (x: 12pt, y: 5pt), {
-        show raw: set text(size: 10.5pt, fill: luma(225)) // mismo tamaño que el código
-        raw(it.text, block: true, lang: "txt") // "txt" = sin colores de sintaxis
+    } else if it.lang in ("bash", "sh", "console", "shell", "powershell") {
+      // comandos para la terminal: una ventana oscura con su barra (tres botones y TERMINAL),
+      // hermana de `salida` y del dibujo de la terminal; los comentarios (#) en gris
+      block(width: 100%, breakable: false, fill: noche.lighten(5%), radius: 5pt, clip: true, {
+        block(width: 100%, fill: noche.lighten(15%), inset: (x: 12pt, y: 5pt), below: 0pt,
+          stack(dir: ltr, spacing: 4pt,
+            ..(rgb("#E0605A"), rgb("#E7B65A"), rgb("#6FBF6A")).map(c => box(baseline: -1pt, circle(radius: 3pt, fill: c, stroke: none))),
+            h(6pt),
+            text(8pt, fill: luma(200), tracking: 1.5pt, weight: "bold")[TERMINAL]))
+        block(width: 100%, inset: (x: 14pt, y: 9pt), {
+          show raw: set text(size: 10.5pt, fill: luma(225)) // mismo tamaño que el código
+          // delante de cada orden, el símbolo de la terminal en dorado: `$` en los bloques solo de
+          // Linux y macOS (```sh), `PS>` en los de Windows (```powershell); lo pone la terminal, no se
+          // escribe. Los que valen en cualquier sistema (```bash) van sin símbolo.
+          // Los comentarios (#) van en gris y sin símbolo.
+          let marca = (sh: "$", powershell: "PS>").at(it.lang, default: none)
+          show raw.line: l => if l.text.starts-with("#") { text(fill: luma(140), l) } else if l.text.trim() == "" or marca == none { l } else {
+            text(fill: oro, marca) + h(0.6em) + l
+          }
+          raw(it.text, block: true, lang: "txt") // "txt" = sin colores de sintaxis
+        })
       })
     } else {
       // números solo en código de Rust y TOML

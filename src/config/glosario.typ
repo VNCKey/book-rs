@@ -12,7 +12,7 @@
   (key: "direccion", short: "dirección de memoria", description: [El número único de cada casillero de la memoria. Con él, el procesador encuentra un dato.]),
   (key: "disco", short: "disco", description: [Guarda tus archivos y programas aunque apagues la computadora. En la cocina del libro, la despensa.]),
   (key: "ejecutable", short: "ejecutable", description: [El archivo que resulta de compilar: tu programa listo para funcionar, sin necesitar Rust.]),
-  (key: "enlazador", short: "enlazador", description: [Programa que junta las piezas que produce el compilador en un solo ejecutable. En inglés, _linker_.]),
+  (key: "enlazador", short: "linker", description: [Enlazador: el programa que junta las piezas que produce el compilador en un solo ejecutable.]),
   (key: "funcion", short: "función", description: [Bloque de instrucciones con nombre. Todo programa de Rust empieza en la función `main`.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Se reconoce por el `!`, como en `println!`.]),
