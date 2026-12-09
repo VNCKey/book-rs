@@ -754,10 +754,10 @@
       content((x, y), text(7pt, weight: "bold", fill: white, sym.checkmark))
       content((x, y - 0.42), anchor: "north", text(8pt, fill: rust-mid, nombre))
     }
-    // Ferris, contento, a medio camino
+    // Ferris, contento, a medio camino: diseño del autor y su equipo, con la bandera de Perú
     let (xf, yf) = pts.at(3)
-    content((xf, yf + 0.42), emoji("🦀", 30pt))
-    content((xf + 0.75, yf + 1.05), emoji("✨", 11pt))
+    content((xf, yf + 0.42), image("/src/assets/ferris-peru.svg", width: 1.3cm))
+    content((xf + 0.95, yf + 1.1), emoji("✨", 11pt))
     // la siguiente parada
     let (xs, ys) = pts.at(4)
     circle((xs, ys), radius: 0.17, fill: white, stroke: 1.5pt + luma(150))
