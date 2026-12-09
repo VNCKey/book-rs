@@ -11,9 +11,9 @@ Programar no siempre fue escribir texto. Las primeras computadoras se programaba
 Cada paso hizo más fácil programar, pero dejó una pregunta abierta: ¿quién cuida los casilleros de la memoria? En C, esa tarea es tuya. Tienes que acordarte de pedir casilleros, de devolverlos cuando ya no los usas y de no tocar nunca los que no son tuyos. Y si un día te equivocas (todos nos equivocamos), aparecen fallos como el _buffer overflow_ que viste en el capítulo anterior.
 
 == Historia
-En 2006, Graydon Hoare llegó a su edificio y encontró el ascensor fuera de servicio por un fallo de software. Obligado a subir 21 pisos a pie, reflexionó sobre cómo muchos de los programas de los que dependemos cada día seguían fallando por errores que se podían evitar.
+En 2006, Graydon Hoare, un programador de Mozilla, llegó a su edificio y encontró el ascensor fuera de servicio: su software se había colgado. Vivía en el piso 21, y mientras subía las escaleras pensó en algo que sabía bien: muchos de esos fallos vienen de cómo los programas usan la memoria@thompson2023rust.
 
-Aquella experiencia le dio una idea: crear un lenguaje que fuera fiable sin dejar de ser rápido. Lo llamó *Rust*, inspirado en un hongo del mismo nombre, famoso por su resistencia en entornos hostiles.
+Aquella experiencia le dio una idea: crear un lenguaje que fuera fiable sin dejar de ser rápido. Lo llamó *Rust*, por un grupo de hongos (la roya) famosos por lo difícil que es acabar con ellos.
 
 *El problema que Hoare identificó no era nuevo, pero su enfoque sí lo sería.*
 

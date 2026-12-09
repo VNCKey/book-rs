@@ -28,5 +28,5 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 - Prefacio ya corregido; conservar la voz del autor.
 - "Sobre la portada" describe las figuras de la portada: actualizar si cambian.
 - Licencia CC BY-SA 4.0 (texto) y MIT (código): escrita en créditos, sin confirmar; faltan archivos LICENSE.
-- Caps. 1 y 2 reescritos para lectores desde cero (dic. 2026): sin jerga, con la analogía de la cocina (CPU cocinero, RAM mesa, disco despensa) y los casilleros de memoria; el cap. 2 la retoma con el inspector (compilador). Falta cita en `refs.bib` para la historia del ascensor de Hoare.
+- Caps. 1 y 2 reescritos para lectores desde cero (dic. 2026): sin jerga, con la analogía de la cocina (CPU cocinero, RAM mesa, disco despensa) y los casilleros de memoria; el cap. 2 la retoma con el inspector (compilador).
 - Orden de capítulos (dic. 2026): colecciones (cap. 10) va justo después de propiedad (cap. 9) y antes de structs y enums, porque `String`/`Vec` necesitan la propiedad y los structs los usan. `String` y `&str` se presentan en el cap. 9. Caps. 6 a 10 ya reescritos (copias del original en `archivo/capitulo-NN-original/`). En el cap. 10 se presenta `Option` en corto («caja que puede venir vacía»); a fondo en enums.
