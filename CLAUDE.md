@@ -19,7 +19,7 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 - **Gustos del autor y reglas de estilo: `docs/ESTILO.md`. Leerlo antes de escribir o revisar un capítulo.** Figuras con el kit `src/figuras/kit.typ`.
 
 ## Skills y agente
-`typst` (documentación en `docs/typst/`), `estilo-libro`, `diseno-libro`, agente `revisor-libro`.
+`revisar-capitulo` (`.claude/skills/`): el método para revisar o reescribir un capítulo y sus figuras. Documentación de Typst en `docs/typst/`.
 
 ## Pendiente
 - Capítulos 6 a 21 migrados *fielmente* desde `archivo/` (sin recortar; el autor decide qué reducir, capítulo por capítulo). La conclusión (cap. 22) es nueva: la antigua estaba vacía. Falta revisión del autor. Ejemplos: `python3 scripts/probar-ejemplos.py src/capitulos/*/sections/*.typ` (muchos fallan por ser fragmentos o errores a propósito).
