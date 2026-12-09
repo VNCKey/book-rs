@@ -21,4 +21,4 @@ El compilador revisa estas reglas antes de que el programa se ejecute: si alguna
 
 #idea-propiedad
 
-Es lo más característico de Rust, y lo que más cuesta al principio. Vamos despacio y con dibujos.
+Es lo más característico de Rust, y lo que más cuesta al principio.
