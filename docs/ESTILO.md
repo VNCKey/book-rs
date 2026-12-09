@@ -47,6 +47,8 @@ Valen para cualquier persona o IA que escriba o revise el libro.
 - Mismo aspecto en todo el libro: tablas, cajas, bloques de código y salidas. El estilo vive en reglas globales y componentes, nunca en ajustes sueltos (`align:`, `fill:` en una tabla).
 - Cajas solo si aportan: nada de «En simple» o «A fondo» que repitan el texto. Pocas cajas por capítulo.
 - Salida de un programa: siempre `#salida(...)` (ventanita `>_ SALIDA`), separada del comando.
+- Comandos de terminal: ventana oscura con barra TERMINAL. El tipo del bloque dice para qué sistema es: ```` ```sh ```` solo Linux y macOS (con `$` dorado delante), ```` ```powershell ```` solo Windows (con `PS>`), ```` ```bash ```` cualquier sistema (sin símbolo). Nunca marcar como `bash` algo que no es un comando (un `Cargo.toml`, la salida).
+- Pasos distintos por sistema: cabecera `#sistema([Linux y macOS], aviso: …, destino: <…>)` con el salto a la página del otro sistema.
 - Nombre de archivo en el bloque cuando es un archivo completo: `#en-archivo("src/main.rs")[...]`.
 
 ## Páginas
