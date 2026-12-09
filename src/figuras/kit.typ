@@ -50,6 +50,27 @@
 #let numero-paso(n) = box(baseline: 25%, circle(radius: 6.5pt, fill: kit-importante, stroke: none,
   align(center + horizon, text(8pt, weight: "bold", fill: white, str(n)))))
 
+// Iconos dibujados (no dependen de la fuente): círculo de color con ✓ o ✗ en blanco
+#let icono(bien, tam: 11pt) = box(baseline: 18%, width: tam, height: tam, {
+  let c = if bien { kit-bien } else { kit-error }
+  let t = 0.13 * tam
+  place(circle(radius: tam / 2, fill: c, stroke: none))
+  let trazo = (paint: white, thickness: t, cap: "round", join: "round")
+  if bien {
+    place(curve(stroke: trazo, curve.move((0.28 * tam, 0.53 * tam)), curve.line((0.44 * tam, 0.69 * tam)), curve.line((0.73 * tam, 0.35 * tam))))
+  } else {
+    place(curve(stroke: trazo, curve.move((0.33 * tam, 0.33 * tam)), curve.line((0.67 * tam, 0.67 * tam))))
+    place(curve(stroke: trazo, curve.move((0.67 * tam, 0.33 * tam)), curve.line((0.33 * tam, 0.67 * tam))))
+  }
+})
+
+// Etiqueta en forma de píldora con su icono: para marcar lo correcto y lo incorrecto
+#let pildora(bien, t) = {
+  let c = if bien { kit-bien } else { kit-error }
+  box(fill: c.lighten(88%), radius: 20pt, inset: (left: 4pt, right: 9pt, y: 4pt),
+    [#icono(bien) #h(3pt) #text(9.5pt, weight: "bold", fill: c.darken(5%), t)])
+}
+
 // Regla numérica: barra con su mínimo y máximo, y marcas opcionales (posición 0–1, texto)
 #let regla(minimo, maximo, color: kit-dato, ancho: 100%, marcas: ()) = box(width: ancho, {
   grid(columns: (1fr,), row-gutter: 3pt,
