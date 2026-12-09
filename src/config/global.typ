@@ -49,7 +49,7 @@
   show raw.where(block: true): it => {
     if it.lang == "txt" {
       // texto de terminal o salida: sin números y con menos aire entre líneas
-      codly.new(it, number-enabled: false, leading: .25em)
+      codly.new(it, number-enabled: false, leading: .25em, indent-guides: false)
     } else if it.lang in ("bash", "sh", "console", "shell", "powershell") {
       // comandos para la terminal: una ventana oscura con su barra (tres botones y TERMINAL),
       // hermana de `salida` y del dibujo de la terminal; los comentarios (#) en gris
