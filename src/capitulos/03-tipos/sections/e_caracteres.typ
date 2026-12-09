@@ -6,7 +6,7 @@
 
 Un `char` guarda *un solo* carácter: una letra, una cifra, un signo o incluso un emoji. Se escribe entre comillas simples: `'A'`. Las comillas dobles, `"Hola"`, son para textos de varias letras, que tienen su propio capítulo.
 
-Por dentro, cada símbolo es un número. Hay una lista mundial, #termino("unicode")[_Unicode_], que le da un número a cada símbolo de todos los idiomas: la `A` es el 65 que viste en el capítulo 1, y el 🦀 es el 129 408. Un byte solo llega hasta 255, así que Rust le da a cada `char` 4 bytes, sitio de sobra para cualquier número. ¿Y cómo se reparte un número grande entre varios casilleros? Dividiendo entre 256 y guardando lo que sobra, igual que separas las cifras de un número dividiendo entre 10:
+Por dentro, cada símbolo es un número. Hay una lista mundial, #termino("unicode")[_Unicode_], que le da un número a cada símbolo de todos los idiomas: la `A` es el 65, y el 🦀 es el 129 408. Un byte solo llega hasta 255, así que Rust le da a cada `char` 4 bytes, sitio de sobra para cualquier número. ¿Y cómo se reparte un número grande entre varios casilleros? Dividiendo entre 256 y guardando lo que sobra, igual que separas las cifras de un número dividiendo entre 10:
 
 #char-por-dentro
 

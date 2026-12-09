@@ -18,8 +18,18 @@ Valen para cualquier persona o IA que escriba o revise el libro.
 - Si un bloque de texto se puede dibujar, se dibuja. Figuras **compactas**: mucho significado en poco espacio (una franja mejor que dos cajas grandes).
 - Todas las figuras con el kit `src/figuras/kit.typ`. Colores con significado fijo: naranja Rust = lo importante; azul = datos/resultados; rojo = error; verde = bien; gris = contexto.
 - Código con colores y leyenda (`#resaltado` + `#leyenda`) cuando hay que distinguir partes (por ejemplo, declaración frente a expresión).
+- **Términos de sistemas en inglés**, sobre todo en las figuras: Stack, Heap, `ptr`, `len`, `cap`, owner, borrow… Son los que el lector verá en la documentación, en los errores y en foros. En el texto, el término en inglés y, la primera vez, su traducción entre paréntesis. Las notas explicativas de las figuras sí van en español.
 - Un ejemplo, una idea. Mejor dos bloques pequeños que uno grande.
 - Lo que aprendimos con la figura del 🦀 (cap. 6, caracteres): una figura que se lee **de arriba abajo, paso a paso** (qué es → cómo se calcula → cómo queda), con **flechas que unen cada dato con su sitio**, explica más que varios párrafos. Sin adornos: si marea, quitar etiquetas, números de paso y flechas de más. **Lo que es lo mismo lleva el mismo color y marco** (el 129 408 arriba y en la división). Datos reales, comprobados con `rustc`, pero sin cuentas de experto que no hagan falta.
+- Lo que aprendimos con el capítulo 9 (propiedad): **varias fotos seguidas** (antes → después, o ✗ «si fuera así» frente a ✓ «lo que hace Rust») se entienden mejor que un dibujo con muchas flechas. Las fotos, una debajo de otra si no caben anchas; nunca apretadas.
+- Piezas del kit para marcar: `pildora(true/false, [texto])` (título verde o rojo con icono dibujado; no usar ✓ ✗ como caracteres) y, en `capitulo_09.typ`, `pestana` (etiqueta apoyada encima de un cuadro: una dirección `0x7f20`, `owner`, `borrow`). Las etiquetas nunca tapan datos ni texto.
+- Memoria: el dueño en un cuadro de línea continua; un préstamo en un cuadro discontinuo (es temporal). Las flechas salen del borde de su casilla (un punto) y llegan a la cosa, no a su número: el número dice dónde está, con el mismo marco y color que el valor que lo guarda.
+
+## Redacción
+- **Nunca citar números de capítulo** en el texto («como viste en el capítulo 5», «los parámetros del capítulo 8»). Corta la lectura y suena a apuntes. Nombrar la idea, no el número: «los parámetros son variables nuevas». Para enlazar de verdad, `#ver-referencia(<...>)`.
+- **Primero el concepto, después la analogía, y la comparación al final.** Un capítulo empieza con la definición centrada en Rust: qué es, por qué existe y qué gana Rust. Luego la imagen de la vida diaria (si ayuda). Lo de otros lenguajes (C, Java, Python…) va al final del capítulo, no al principio.
+- Empezar desde algo que el lector ya conoce y una pregunta («Cada variable que creas ocupa un sitio en la memoria. ¿Qué pasa con ese sitio cuando ya no se usa?»). Nada de arranques en frío ni frases que no conectan con nada.
+- Sin afirmaciones de más: si Rust tiene un coste (cuesta aprenderlo), decirlo.
 
 ## Cajas y elementos repetidos
 - Mismo aspecto en todo el libro: tablas, cajas, bloques de código y salidas. El estilo vive en reglas globales y componentes, nunca en ajustes sueltos (`align:`, `fill:` en una tabla).

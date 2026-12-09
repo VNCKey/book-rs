@@ -56,7 +56,7 @@ Cada color del código es una pieza con su propio trabajo:
 
 #paso(4)[Compílalo]
 
-¿Recuerdas al inspector del capítulo 2? Es el momento de conocerlo: se llama `rustc`. Revisa tu código y, si todo cuadra, lo traduce al idioma del procesador.
+¿Recuerdas al inspector que revisa la receta antes de cocinar? Es el momento de conocerlo: se llama `rustc`. Revisa tu código y, si todo cuadra, lo traduce al idioma del procesador.
 
 #compilador
 
@@ -80,6 +80,6 @@ Y verás el saludo:
 
 #salida("¡Hola, mundo!")
 
-¿Qué pasó por dentro? Lo mismo que en la cocina del capítulo 1: el programa estaba guardado en la despensa y la computadora lo sirvió.
+¿Qué pasó por dentro? Lo mismo que en la cocina: el programa estaba guardado en la despensa y la computadora lo sirvió.
 
 #al-ejecutar

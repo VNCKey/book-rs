@@ -6,7 +6,7 @@
 
 En el capítulo anterior viste nombres como `i32` o `u8`. Ahora toca conocerlos de verdad.
 
-Recuerda los casilleros de la memoria del capítulo 1: cada uno guarda un byte. Un #termino("tipo")[_tipo_] le dice a Rust dos cosas sobre un dato: *cuántos casilleros ocupa* y *qué clase de dato es* (un número, una letra, un sí o un no…).
+Recuerda los casilleros de la memoria: cada uno guarda un byte. Un #termino("tipo")[_tipo_] le dice a Rust dos cosas sobre un dato: *cuántos casilleros ocupa* y *qué clase de dato es* (un número, una letra, un sí o un no…).
 
 #tamanos
 

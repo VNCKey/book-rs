@@ -46,7 +46,7 @@ Con `nota = 7`, la primera pregunta (`7 >= 9`) da `false`, la segunda (`7 >= 5`)
 
 === `if` también da un valor
 
-Recuerda del capítulo 5 que casi todo en Rust es una expresión, algo que produce un valor. `if` también: puedes guardar su resultado en una variable.
+Recuerda que casi todo en Rust es una expresión, algo que produce un valor. `if` también: puedes guardar su resultado en una variable.
 
 ```rust
 let edad = 20;

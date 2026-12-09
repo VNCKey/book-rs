@@ -58,7 +58,7 @@
 
 Rust ya no es solo una promesa: grandes empresas lo usan justo donde un fallo saldría más caro, y donde la velocidad importa. Así estaban las cosas a finales de 2026.
 
-No hace falta que memorices estas cifras; quédate con la idea: empresas enormes confían en Rust para sus partes más delicadas. Y fíjate en cuántas hablan de _fallos de memoria_: son los mismos casilleros pisados del capítulo 1.
+No hace falta que memorices estas cifras; quédate con la idea: empresas enormes confían en Rust para sus partes más delicadas. Y fíjate en cuántas hablan de _fallos de memoria_: son los mismos casilleros pisados.
 
 #v(0.3em)
 #block(breakable: false, grid(

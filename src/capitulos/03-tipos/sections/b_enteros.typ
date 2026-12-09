@@ -71,7 +71,7 @@ Con una variable `mut` hay un atajo: `x += 2` es lo mismo que `x = x + 2`. Funci
 
 === Cuando el número no cabe
 
-Un `u8` puede guardar hasta 255. Si una variable `u8` ya vale 255, el máximo, y le sumas 1, no queda sitio: el resultado no cabe en su casillero. Es un _desbordamiento_, primo del desbordamiento de búfer del capítulo 1.
+Un `u8` puede guardar hasta 255. Si una variable `u8` ya vale 255, el máximo, y le sumas 1, no queda sitio: el resultado no cabe en su casillero. Es un _desbordamiento_, primo del desbordamiento de búfer.
 
 #desborde
 

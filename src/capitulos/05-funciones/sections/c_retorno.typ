@@ -20,7 +20,7 @@ fn main() {
 
 #anatomia
 
-Es la misma idea del capítulo 5: una línea sin `;` es una expresión, que produce un valor. Con `;` se convierte en una declaración, que no produce nada.
+Es la misma idea de antes: una línea sin `;` es una expresión, que produce un valor. Con `;` se convierte en una declaración, que no produce nada.
 
 #error-comun[
   `` mismatched types: expected `i32`, found `()` ``: pusiste `;` al final de la última línea (`x * x;`), así que la función no devuelve nada. Rust incluso te lo dice: `remove this semicolon`.
@@ -43,7 +43,7 @@ fn limitar(nota: i32) -> i32 {
 
 === Devolver varios valores: una tupla
 
-Una función devuelve un solo valor, pero ese valor puede ser una tupla, como las del capítulo 6. Y se desestructura igual:
+Una función devuelve un solo valor, pero ese valor puede ser una tupla. Y se desestructura igual:
 
 ```rust
 fn calcular(a: i32, b: i32) -> (i32, i32) {

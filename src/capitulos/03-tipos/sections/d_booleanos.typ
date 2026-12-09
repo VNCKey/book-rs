@@ -4,7 +4,7 @@
 
 == Verdadero o falso: `bool`
 
-Un `bool` (de _booleano_) solo tiene dos valores posibles: `true` (verdadero) o `false` (falso). Es como el interruptor del capítulo 1: encendido o apagado. Sirve para que tu programa tome decisiones, como verás en el próximo capítulo.
+Un `bool` (de _booleano_) solo tiene dos valores posibles: `true` (verdadero) o `false` (falso). Es como un interruptor: encendido o apagado. Sirve para que tu programa tome decisiones, como verás en el próximo capítulo.
 
 ```rust
 let es_mayor_de_edad = true;

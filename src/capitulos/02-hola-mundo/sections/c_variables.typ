@@ -58,7 +58,7 @@ Esos nombres raros se leen fácil: una letra y un número.
   supplement: [Tabla],
 )
 
-El número dice cuántos bits ocupa: `u8` usa 8 bits, es decir, un byte, el mismo del capítulo 1. Por eso llega hasta 255. Los detalles, en el próximo capítulo.
+El número dice cuántos bits ocupa: `u8` usa 8 bits, es decir, un byte. Por eso llega hasta 255. Los detalles, en el próximo capítulo.
 
 == Constantes y estáticos
 

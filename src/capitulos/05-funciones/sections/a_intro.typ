@@ -4,7 +4,7 @@
 
 = Funciones
 
-Volvamos a la cocina del capítulo 1. Si cada vez que alguien pide una tortilla tuvieras que explicarle al cocinero todos los pasos, sería agotador. Es mejor escribir la *receta* una vez, ponerle un nombre, y después solo decir «una tortilla».
+Volvamos a la cocina. Si cada vez que alguien pide una tortilla tuvieras que explicarle al cocinero todos los pasos, sería agotador. Es mejor escribir la *receta* una vez, ponerle un nombre, y después solo decir «una tortilla».
 
 Una #termino("funcion")[función] es eso: un trozo de código con nombre que puedes usar todas las veces que quieras. Ya usas una desde el principio: `main`, la función por la que empieza todo programa.
 

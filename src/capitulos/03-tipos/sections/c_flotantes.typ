@@ -36,4 +36,4 @@ No es un error de Rust. La computadora guarda los decimales en binario, y alguno
 
 Para casi todo da igual, pero no para el dinero: ahí, cuenta en céntimos con enteros. Guarda `1999` en lugar de `19.99`.
 
-Para mostrar solo unos decimales, usa el formato de `println!` del capítulo 5: `{:.2}` muestra dos. Los métodos de los decimales (redondear, raíces, potencias…) están en la #ver-referencia(<ref-decimales>).
+Para mostrar solo unos decimales, usa el formato de `println!`: `{:.2}` muestra dos. Los métodos de los decimales (redondear, raíces, potencias…) están en la #ver-referencia(<ref-decimales>).
