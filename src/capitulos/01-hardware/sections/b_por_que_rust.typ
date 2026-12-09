@@ -75,6 +75,10 @@ Y cada año se habla más de él. Desde finales de 2015, su presencia en el índ
 
 #crecimiento-tiobe
 
+También crece lo que la comunidad comparte. Los *crates* (librerías) son código que otras personas escribieron y que puedes usar en tu proyecto; se publican en crates.io. A finales de 2015 había unos 3000; a finales de 2025, más de 210 000; y en 2026 el ritmo se disparó hasta pasar de 400 000@cratesio2026dump@cratesio2026julio:
+
+#crecimiento-crates
+
 No hace falta que memorices las cifras que vienen; quédate con la idea: empresas enormes confían en Rust para sus partes más delicadas. Y fíjate en cuántas hablan de _fallos de memoria_: son los mismos casilleros pisados.
 
 #v(0.3em)

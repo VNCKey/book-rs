@@ -736,6 +736,64 @@
   )
 }
 
+// Crates publicados en crates.io: total acumulado al final de cada mes (el último punto, a 9 de diciembre
+// de 2026). Contado por fecha de creación en el volcado público de la base de datos de crates.io
+// (static.crates.io/db-dump.tar.gz, 9 dic. 2026); solo incluye los crates que siguen existiendo.
+#let serie-crates = ((2015.083, 841), (2015.167, 1009), (2015.250, 1241), (2015.333, 1476), (2015.417, 1741), (2015.500, 1962), (2015.583, 2167), (2015.667, 2401), (2015.750, 2564), (2015.833, 2768), (2015.917, 2968), (2016.000, 3177), (2016.083, 3398), (2016.167, 3667), (2016.250, 3950), (2016.333, 4203), (2016.417, 4470), (2016.500, 4728), (2016.583, 4998), (2016.667, 5305), (2016.750, 5717), (2016.833, 6065), (2016.917, 6347), (2017.000, 6752), (2017.083, 7151), (2017.167, 7526), (2017.250, 7948), (2017.333, 8357), (2017.417, 8854), (2017.500, 9357), (2017.583, 9813), (2017.667, 10256), (2017.750, 10728), (2017.833, 11215), (2017.917, 11705), (2018.000, 12195), (2018.083, 12720), (2018.167, 13338), (2018.250, 14022), (2018.333, 14578), (2018.417, 15133), (2018.500, 15622), (2018.583, 16155), (2018.667, 16813), (2018.750, 17468), (2018.833, 18308), (2018.917, 19072), (2019.000, 19831), (2019.083, 20734), (2019.167, 21615), (2019.250, 22546), (2019.333, 23382), (2019.417, 24283), (2019.500, 25153), (2019.583, 26182), (2019.667, 27107), (2019.750, 28076), (2019.833, 29134), (2019.917, 30148), (2020.000, 31151), (2020.083, 32422), (2020.167, 33819), (2020.250, 35049), (2020.333, 36421), (2020.417, 38014), (2020.500, 39322), (2020.583, 40752), (2020.667, 42355), (2020.750, 43841), (2020.833, 45258), (2020.917, 46582), (2021.000, 48137), (2021.083, 49787), (2021.167, 51284), (2021.250, 53179), (2021.333, 55156), (2021.417, 56868), (2021.500, 58312), (2021.583, 59775), (2021.667, 61437), (2021.750, 62836), (2021.833, 64622), (2021.917, 66261), (2022.000, 67865), (2022.083, 69975), (2022.167, 71750), (2022.250, 73813), (2022.333, 75633), (2022.417, 78000), (2022.500, 79942), (2022.583, 81932), (2022.667, 84041), (2022.750, 86139), (2022.833, 88533), (2022.917, 90966), (2023.000, 93144), (2023.083, 95883), (2023.167, 98530), (2023.250, 101609), (2023.333, 104386), (2023.417, 107304), (2023.500, 109776), (2023.583, 112361), (2023.667, 115034), (2023.750, 117471), (2023.833, 120083), (2023.917, 122818), (2024.000, 125351), (2024.083, 128566), (2024.167, 131302), (2024.250, 134274), (2024.333, 137190), (2024.417, 139851), (2024.500, 142378), (2024.583, 145490), (2024.667, 148845), (2024.750, 151603), (2024.833, 154775), (2024.917, 157918), (2025.000, 161025), (2025.083, 164123), (2025.167, 167458), (2025.250, 171236), (2025.333, 175160), (2025.417, 178665), (2025.500, 182185), (2025.583, 186034), (2025.667, 190016), (2025.750, 193977), (2025.833, 198786), (2025.917, 204018), (2026.000, 210676), (2026.083, 219193), (2026.167, 228833), (2026.250, 243148), (2026.333, 256905), (2026.417, 272804), (2026.500, 288464), (2026.583, 306109), (2026.667, 323839), (2026.750, 341550), (2026.833, 365611), (2026.917, 391965), (2026.941, 402357))
+
+#let crecimiento-crates = {
+  let ancho = 12.0
+  let alto = 4.0
+  let maximo = 400000
+  let x(t) = (t - 2015) / 12 * ancho
+  let y(v) = calc.min(v, maximo * 1.06) / maximo * alto
+  // 402357 → "402 357", con espacio fino entre miles
+  let miles(v) = {
+    let d = str(v)
+    let n = d.len()
+    range(n).map(i => [#if i > 0 and calc.rem(n - i, 3) == 0 { h(0.15em) }#d.at(i)]).join()
+  }
+  figure(
+    kind: image,
+    caption: [Cuántos _crates_ (librerías) hay publicados en crates.io, mes a mes desde 2015. Cuenta los que siguen publicados hoy, según la fecha en que se crearon. En 2026 el ritmo se disparó: el equipo de crates.io lo confirma, pero aún no ha explicado la causa.],
+    canvas(length: 1cm, {
+      import draw: *
+      for v in (0, 100000, 200000, 300000, 400000) {
+        line((0, y(v)), (ancho, y(v)), stroke: if v == 0 { 0.6pt + luma(160) } else { 0.4pt + luma(220) })
+        content((-0.15, y(v)), anchor: "east", text(7.5pt, fill: rust-mid, if v == 0 { "0" } else { miles(int(v)) }))
+      }
+      for a in range(2015, 2027) {
+        line((x(a), 0), (x(a), -0.08), stroke: 0.5pt + luma(160))
+        content((x(a + 0.5), -0.3), text(7pt, fill: rust-mid, str(a)))
+      }
+      line((x(2027), 0), (x(2027), -0.08), stroke: 0.5pt + luma(160))
+      let (ta, _) = serie-crates.first()
+      let (tb, _) = serie-crates.last()
+      line((x(ta), 0), ..serie-crates.map(((t, v)) => (x(t), y(v))), (x(tb), 0), close: true, stroke: none,
+        fill: gradient.linear(rust-orange.lighten(45%), rust-orange.lighten(95%), angle: 90deg))
+      line(..serie-crates.map(((t, v)) => (x(t), y(v))),
+        stroke: (paint: rust-orange, thickness: 1.6pt, join: "round"))
+      // tres puntos con etiqueta: el principio, el final de 2025 y hoy
+      let (t0, v0) = serie-crates.first()
+      let (t1, v1) = serie-crates.last()
+      let (t25, v25) = serie-crates.filter(((t, v)) => t < 2026.01).last()
+      for (t, v, r) in ((t0, v0, 0.09), (t25, v25, 0.09), (t1, v1, 0.11)) {
+        circle((x(t), y(v)), radius: r, fill: rust-orange, stroke: 1.2pt + white)
+      }
+      // las tres etiquetas con el mismo formato: la fecha pequeña arriba y la cifra en negrita debajo
+      let etiqueta(fecha, v, lado) = box(fill: white, inset: 2pt, align(lado, {
+        set par(leading: 0.3em)
+        text(7pt, fill: rust-mid, fecha)
+        linebreak()
+        text(9pt, weight: "bold", fill: rust-dark, miles(v))
+      }))
+      content((x(t0) - 0.05, y(v0) + 0.22), anchor: "south-west", etiqueta([enero de 2015], v0, left))
+      content((x(t25) - 0.2, y(v25) + 0.1), anchor: "south-east", etiqueta([final de 2025], v25, right))
+      content((x(t1) - 0.25, y(v1) + 0.05), anchor: "east", etiqueta([9 de diciembre de 2026], v1, right))
+    }),
+  )
+}
+
 // El camino del libro, al pie del capítulo: Ferris (🦀, la mascota de Rust, de dominio público)
 // avanza contento por las paradas ya hechas hacia la siguiente. Decorativo: sin número de figura.
 #let camino-ferris(hechas, siguiente) = {
