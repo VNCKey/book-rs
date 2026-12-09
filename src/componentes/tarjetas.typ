@@ -5,29 +5,29 @@
 #let cifra(numero, texto) = block(
   width: 100%,
   inset: (left: 10pt, y: 2pt),
-  stroke: (left: 2.5pt + rust-orange),
+  stroke: (left: 2pt + rust-orange),
 )[
-  #set par(justify: false, spacing: 0.5em)
-  #par(text(26pt, weight: "bold", fill: rust-dark, numero))
-  #text(10pt, fill: rust-mid, texto)
+  #set par(justify: false, spacing: 0.45em, leading: 0.5em)
+  #par(text(19pt, weight: "bold", fill: rust-dark, numero))
+  #text(9pt, fill: rust-mid, texto)
 ]
 
-// tarjeta oscura y sobria; color solo si significa algo (naranja = Rust)
-#let tarjeta(nombre, logo, clave, texto, color: white) = grid.cell(
-  fill: noche.lighten(7%),
-  inset: 14pt,
+// tarjeta clara, como las cajas de las figuras: nombre y logo pequeños, la clave en grande y el texto contenido
+#let tarjeta(nombre, logo, clave, texto, color: rust-dark) = grid.cell(
+  fill: fondo-codigo,
+  stroke: 0.7pt + luma(215),
+  inset: (x: 12pt, y: 11pt),
   {
-    set par(justify: false, spacing: 0.8em)
-    set text(fill: luma(215))
+    set par(justify: false, spacing: 0.6em, leading: 0.5em)
     show "C++": box // que no se parta al final de la línea
     grid(columns: (1fr, auto), align: horizon,
-      text(10pt, weight: "bold", tracking: 2.5pt, upper(nombre)),
-      // el logo va sobre blanco para que se lea
-      if logo != none { box(fill: white, radius: 6pt, inset: 4pt, box(width: 26pt, height: 18pt, align(center + horizon, logo))) },
+      text(9pt, weight: "bold", fill: rust-mid, tracking: 1pt, upper(nombre)),
+      if logo != none { box(width: 20pt, height: 14pt, align(center + horizon, logo)) },
     )
-    par(text(23pt, weight: "bold", fill: color, clave))
-    text(10.5pt, texto)
+    v(2pt)
+    par(text(15pt, weight: "bold", fill: color, clave))
+    text(9.5pt, fill: rust-dark, texto)
   },
 )
 
-#let tarjetas(columnas: 2, ..celdas) = block(breakable: false, grid(columns: (1fr,) * columnas, gutter: 10pt, ..celdas))
+#let tarjetas(columnas: 2, ..celdas) = block(breakable: false, grid(columns: (1fr,) * columnas, gutter: 8pt, ..celdas))

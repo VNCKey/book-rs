@@ -2,6 +2,8 @@
 #import "@preview/fletcher:0.5.8": diagram, node, edge
 #import "/src/config/tema.typ": *
 #import "/src/componentes/tarjetas.typ": tarjeta, tarjetas
+#import "kit.typ": pildora
+#import "@preview/cetz:0.3.4": canvas, draw
 
 #let linea-del-tiempo = figure(
   caption: [De mover cables a cuidar la memoria.],
@@ -77,7 +79,7 @@
 // 1. ocho bits forman un byte: la letra A
 #let bits-a-letra = figure(
   kind: image,
-  caption: [Ocho interruptores forman un byte. Con este, la computadora guarda la letra A.],
+  caption: [Ocho interruptores forman un byte. Este es el número 65: la letra A.],
   {
     let bits = (0, 1, 0, 0, 0, 0, 0, 1)
     grid(
@@ -89,7 +91,7 @@
         fondo: if b == 1 { rust-orange } else { luma(238) },
         tinta: if b == 1 { white } else { rust-mid },
       )),
-      grid.cell(colspan: 8, _corchete[1 byte = 8 bits = la letra *A*]),
+      grid.cell(colspan: 8, _corchete[1 byte = 8 bits = 65 = la letra *A*]),
       grid.cell(colspan: 8, align(center, text(8.5pt, fill: rust-mid)[
         #box(width: 7pt, height: 7pt, radius: 1.5pt, fill: rust-orange) encendido (1)
         #h(10pt)
@@ -99,29 +101,43 @@
   },
 )
 
-// 2. procesador, memoria y disco
+// 2. procesador, memoria y disco, como una cocina: despensa → mesa → cocinero.
+// Cada pieza con su dibujo (la analogía), su nombre real y lo que la caracteriza.
 #let tres-piezas = {
-  let pieza(pos, nombre, papel, idea, fondo: luma(244), tinta: rust-dark) = node(
-    pos, width: 5.2cm, inset: 7pt, fill: fondo, {
-      set par(justify: false, leading: 0.4em, spacing: 0.5em)
-      set text(fill: tinta, hyphenate: false)
-      par[#text(12pt, weight: "bold", nombre) #h(4pt) #text(9pt, style: "italic", papel)]
-      text(9.5pt, idea)
-    })
+  let alto = 4.4cm
+  let emoji(e) = text(28pt, font: "Noto Color Emoji", e)
+  // filas fijas: dibujo, nombre, papel y descripción quedan a la misma altura en las tres
+  let pieza(e, nombre, papel, idea, color) = box(width: 4.1cm, height: alto, radius: 6pt,
+    fill: color.lighten(90%), stroke: 0.8pt + color.lighten(30%), inset: (x: 8pt, y: 10pt),
+    grid(columns: 1fr, rows: (1.25cm, auto, auto, auto), row-gutter: 5pt, align: center + horizon,
+      emoji(e),
+      text(12pt, weight: "bold", fill: color.darken(20%), nombre),
+      text(9.5pt, style: "italic", fill: rust-mid, papel),
+      align(center + top, { set par(justify: false, leading: 0.45em); text(9pt, fill: rust-dark, idea) }),
+    ))
+  // flecha centrada en la altura de las cajas, con su texto encima
+  let paso(t) = box(width: 1.9cm, height: alto, align(center + horizon, stack(spacing: 4pt,
+    text(8pt, fill: rust-mid, t),
+    canvas(length: 1cm, draw.line((0, 0), (1.3, 0), stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.2))),
+    hide(text(8pt, t)))))
   figure(
     kind: image,
-    caption: [Las tres piezas. Cuanto más cerca del procesador, más rápido; cuanto más lejos, más espacio.],
-    diagram(
-      spacing: (14pt, 16pt),
-      node-corner-radius: 6pt,
-      edge-stroke: 1pt + rust-mid,
-      pieza((0, 0), [Procesador], [el cocinero], [Hace los cálculos. Rapidísimo, pero con muy poco espacio.], fondo: rust-orange, tinta: white),
-      pieza((0, 1), [Memoria RAM], [la mesa], [Lo que se usa ahora. Rápida, pero se borra al apagar.], fondo: noche.lighten(12%), tinta: white),
-      pieza((0, 2), [Disco], [la despensa], [Todo lo demás. Enorme y no olvida, pero lento.]),
-      edge((0, 0), (0, 1), "<|-|>"),
-      edge((0, 1), (0, 2), "<|-|>"),
-      edge((-1, 2), (-1, 0), "-|>", label: text(8.5pt)[más rápido], label-side: left, label-angle: auto),
-      edge((1, 0), (1, 2), "-|>", label: text(8.5pt)[más espacio], label-side: left, label-angle: auto),
+    caption: [La cocina de tu computadora. Un programa espera en la despensa; al abrirlo, pasa a la mesa, y el cocinero lo sigue paso a paso. Cuanto más cerca del cocinero, más rápido; cuanto más lejos, más espacio.],
+    stack(spacing: 9pt,
+      grid(columns: 5, align: horizon,
+        pieza("🗄️", [Disco], [la despensa], [Lo guarda todo, aunque apagues. Enorme, pero lento.], luma(110)),
+        paso[al abrir\ el programa],
+        pieza("🍽️", [Memoria RAM], [la mesa], [Lo que se usa ahora. Rápida, pero se borra al apagar.], azul),
+        paso[el cocinero\ lo usa],
+        pieza("🧑‍🍳", [Procesador], [el cocinero], [Hace los cálculos. Rapidísimo, con muy poco espacio.], rust-orange),
+      ),
+      // una sola regla debajo: hacia la izquierda, más espacio; hacia la derecha, más rápido
+      box(width: 3 * 4.1cm + 2 * 1.9cm, grid(columns: (auto, 1fr, auto), column-gutter: 6pt, align: horizon,
+        text(8.5pt, fill: rust-mid)[más espacio],
+        layout(tam => canvas(length: 1pt, draw.line((0, 0), (tam.width / 1pt, 0), stroke: 1pt + rust-mid.lighten(20%),
+          mark: (start: ">", end: ">", fill: rust-mid.lighten(20%), size: 6)))),
+        text(8.5pt, fill: rust-mid)[más rápido],
+      )),
     ),
   )
 }
@@ -148,28 +164,604 @@
   },
 )
 
-// 4. desbordamiento de búfer: 10 letras en 8 casilleros pisan la nota «¿puede entrar?»
+// 4. desbordamiento de búfer: 10 letras en 8 casilleros pisan el permiso «¿puede entrar?».
+// Dos fotos (antes y después) con el límite del espacio reservado marcado entre las dos zonas.
 #let desbordamiento = figure(
   kind: image,
-  caption: [Las 8 primeras letras llenan la contraseña; las 2 que sobran caen encima de la nota y cambian NO por SÍ.],
+  caption: [Antes: 8 casilleros para la contraseña y, al lado, el permiso: «NO». Después: el atacante escribe 10 letras; las 8 primeras caben, pero las 2 que sobran cruzan el límite y cambian NO por SÍ.],
   {
     let rojo = rgb("#B3261E")
     let verde = rgb("#2E7D5B")
-    let c(l, fondo: luma(238), tinta: rust-dark) = _casilla(l, ancho: 0.62cm, fondo: fondo, tinta: tinta)
-    let paso(t) = grid.cell(colspan: 10, align(left, text(9pt, weight: "bold", fill: rust-mid, t)))
-    grid(
-      columns: (0.62cm,) * 10,
+    let ancho = 0.7cm
+    let c(l, fondo: luma(238), tinta: rust-dark, borde: none) = _casilla(l, ancho: ancho, fondo: fondo, tinta: tinta, borde: borde)
+    // el límite: una raya discontinua entre la contraseña y el permiso
+    let limite = align(center, line(angle: 90deg, length: ancho, stroke: (paint: rojo, thickness: 1pt, dash: "dashed")))
+    let titulo(t) = grid.cell(colspan: 11, align(left, text(9pt, weight: "bold", fill: rust-mid, t)))
+    let llave(n, t, color) = grid.cell(colspan: n, _corchete(color: color, t))
+    stack(spacing: 10pt, grid(
+      columns: (ancho,) * 8 + (10pt,) + (ancho,) * 2,
       column-gutter: 2pt,
       row-gutter: 5pt,
-      grid.cell(colspan: 8, _corchete(color: rust-orange)[contraseña (8 casilleros)]),
-      grid.cell(colspan: 2, _corchete(color: verde)[¿entra?]),
-      paso[1. Así empieza la memoria],
-      ..range(8).map(_ => c("", fondo: rust-orange.lighten(85%))),
+      // ── antes
+      titulo[1. Antes],
+      ..range(8).map(_ => c("", fondo: rust-orange.lighten(88%))), limite,
       c("N", fondo: verde, tinta: white), c("O", fondo: verde, tinta: white),
-      paso[2. El atacante escribe 10 letras: AAAAAAAASÍ],
-      ..range(8).map(_ => c("A", fondo: rust-orange.lighten(70%))),
+      llave(8, [contraseña: 8 casilleros], rust-orange), [], llave(2, [permiso], verde),
+      // ── después
+      grid.cell(colspan: 11, v(4pt)),
+      titulo[2. El atacante escribe 10 letras: `AAAAAAAASÍ`],
+      ..range(8).map(_ => c("A", fondo: rust-orange.lighten(65%))), limite,
       c("S", fondo: rojo, tinta: white), c("Í", fondo: rojo, tinta: white),
-      grid.cell(colspan: 10, align(center, text(9.5pt, weight: "bold", fill: rojo)[El programa ahora cree que puede entrar.])),
-    )
+      llave(8, [8 letras: caben], rust-orange), [], llave(2, [2 de más], rojo),
+    ), align(center, pildora(false, [El permiso dice SÍ: el programa cree que puede entrar])))
   },
 )
+
+// Logo oficial de Rust (rust-lang.org, sin modificar) sobre la bandera de Perú: rojo, blanco, rojo.
+#let rust-peru(tam: 6cm) = {
+  let rojo-peru = rgb("#D91023")
+  box(width: tam, height: tam, clip: true, radius: 4pt, {
+    grid(columns: (1fr, 1fr, 1fr), rows: tam, fill: (x, _) => if x == 1 { white } else { rojo-peru }, [], [], [])
+    // el centro del engranaje en blanco, como en la imagen original
+    place(center + horizon, circle(radius: tam * 0.34, fill: white))
+    place(center + horizon, image("/src/assets/rust-logo.svg", width: tam * 0.98))
+  })
+}
+
+// Una hoja de código vista de lejos: barras de colores con sangría, como un «si… / si no…».
+// Se reconoce como código sin tener que leer nada. Se dibuja dentro de un canvas de cetz.
+#let hoja-codigo(ancho, alto) = {
+  import draw: *
+  let d = 0.2 * ancho      // la esquina doblada
+  line((0, 0), (0, alto), (ancho - d, alto), (ancho, alto - d), (ancho, 0), close: true, fill: white, stroke: 0.8pt + rust-mid)
+  let clave = rust-orange          // palabras como «si» o «si no»
+  let dato = azul
+  let resto = luma(185)
+  // (sangría, [(largo, color), …]) por línea
+  let lineas = (
+    (0, ((0.16, clave), (0.4, resto))),
+    (1, ((0.22, dato), (0.24, resto))),
+    (1, ((0.42, resto),)),
+    (0, ((0.26, clave),)),
+    (1, ((0.18, dato), (0.3, resto))),
+  )
+  let paso = (alto - 0.3) / (lineas.len() + 0.2)
+  let grosor = calc.min(2.4pt, paso * 0.4cm)
+  for (n, (sangria, trozos)) in lineas.enumerate() {
+    let y = alto - 0.22 - (n + 0.5) * paso
+    let x = 0.13 * ancho + sangria * 0.14 * ancho
+    for (largo, color) in trozos {
+      let l = largo * ancho
+      line((x, y), (x + l, y), stroke: (paint: color, thickness: grosor, cap: "round"))
+      x += l + 0.06 * ancho
+    }
+  }
+}
+
+// Las tres virtudes de Rust: rápido, seguro y concurrente (el trío clásico del lenguaje).
+// Mismo diseño que la cocina (cajas paralelas con filas fijas); cada una con un dibujo pequeño hecho con cetz.
+#let tres-virtudes = {
+  import "kit.typ": codigo, icono
+  let verde = rgb("#2E7D5B")
+  let rojo = rgb("#B3261E")
+  let fino = 0.8pt + rust-mid
+  // rápido: tu programa pasa directo al procesador, sin nadie en medio
+  let dibujo-rapido = canvas(length: 1cm, {
+    import draw: *
+    hoja-codigo(0.85, 1.1)
+    line((1.05, 0.55), (1.85, 0.55), stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.18))
+    for k in (0.25, 0.55, 0.85) {
+      line((2.05, k), (2.05 + 1.1, k), stroke: 1pt + rust-mid)
+    }
+    for k in (2.3, 2.6, 2.9) { line((k, -0.05), (k, 1.15), stroke: 1pt + rust-mid) }
+    rect((2.15, 0.1), (3.05, 1.0), radius: 0.06, fill: rust-orange, stroke: none)
+    content((2.6, 0.55), text(7.5pt, weight: "bold", fill: white)[CPU])
+  })
+  // seguro: lo que no cabe no pisa al vecino
+  let dibujo-seguro = canvas(length: 1cm, {
+    import draw: *
+    for k in range(3) {
+      rect((k * 0.5, 0.3), (k * 0.5 + 0.44, 0.74), radius: 0.05, fill: rust-orange.lighten(65%), stroke: none)
+      content((k * 0.5 + 0.22, 0.52), codigo("A", tam: 8pt))
+    }
+    line((1.55, 0.1), (1.55, 0.95), stroke: (paint: rojo, thickness: 1pt, dash: "dashed"))
+    for k in range(2) {
+      rect((1.7 + k * 0.5, 0.3), (1.7 + k * 0.5 + 0.44, 0.74), radius: 0.05, fill: verde, stroke: none)
+      content((1.7 + k * 0.5 + 0.22, 0.52), text(8pt, weight: "bold", fill: white, ("N", "O").at(k)))
+    }
+    content((1.55, 1.15), icono(false, tam: 9pt))
+  })
+  // concurrente: dos cocineros y un plato. El 1 lo está usando; el 2 espera su turno.
+  let dibujo-concurrente = canvas(length: 1cm, {
+    import draw: *
+    let cocinero(x, n) = {
+      circle((x, 0.55), radius: 0.24, fill: azul, stroke: none)
+      content((x, 0.55), text(8pt, weight: "bold", fill: white, n))
+      content((x, 0.12), text(7pt, fill: rust-mid)[cocinero])
+    }
+    cocinero(0, "1")
+    cocinero(3.2, "2")
+    // el plato
+    circle((1.6, 0.55), radius: 0.28, fill: white, stroke: 1pt + luma(150))
+    circle((1.6, 0.55), radius: 0.17, fill: none, stroke: 0.6pt + luma(190))
+    content((1.6, 0.12), text(7pt, fill: rust-mid)[plato])
+    // el 1 lo usa
+    line((0.3, 0.55), (1.25, 0.55), stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.16))
+    content((0.78, 0.82), text(7pt, weight: "bold", fill: rust-dark)[lo usa])
+    // el 2 espera: se queda antes del plato
+    line((2.9, 0.55), (2.2, 0.55), stroke: (paint: luma(140), thickness: 0.8pt, dash: "dashed"), mark: (end: ">", fill: luma(140), size: 0.14))
+    line((2.05, 0.35), (2.05, 0.75), stroke: 1.2pt + rust-mid)
+    content((2.55, 0.82), text(7pt, fill: rust-mid)[espera])
+  })
+  let virtud(dibujo, nombre, ingles, idea, color) = box(width: 100%, height: 3.9cm, radius: 6pt,
+    fill: color.lighten(90%), stroke: 0.8pt + color.lighten(30%), inset: (x: 8pt, y: 10pt),
+    grid(columns: 1fr, rows: (1.35cm, auto, auto, auto), row-gutter: 5pt, align: center + horizon,
+      dibujo,
+      text(12pt, weight: "bold", fill: color.darken(20%), nombre),
+      text(9pt, style: "italic", fill: rust-mid, ingles),
+      align(center + top, { set par(justify: false, leading: 0.45em); text(9pt, fill: rust-dark, idea) }),
+    ))
+  figure(
+    kind: image,
+    caption: [Las tres virtudes de Rust.],
+    grid(columns: (1fr, 1fr, 1fr), column-gutter: 10pt,
+      virtud(dibujo-rapido, [Rápido], [performance], [Le habla al procesador en su propio idioma, sin pausas para limpiar la memoria.], rust-orange),
+      virtud(dibujo-seguro, [Seguro], [safety], [Revisa tu programa antes de que funcione, para que no pise casilleros ajenos.], verde),
+      virtud(dibujo-concurrente, [Concurrente], [concurrency], [Varios cocineros a la vez. Si uno está usando un plato, el otro espera su turno: nunca lo agarran los dos.], azul),
+    ),
+  )
+}
+
+// ¿Quién recoge la mesa? Tres formas en una línea de tiempo: antes de empezar | mientras funciona.
+#let quien-recoge = {
+  import "kit.typ": icono
+  let verde = rgb("#2E7D5B")
+  let rojo = rgb("#B3261E")
+  let x0 = 3.6      // empieza la línea de tiempo
+  let xs = 5.4      // el programa empieza a funcionar
+  let x1 = 14.6     // fin
+  let alto = 0.5
+  figure(
+    kind: image,
+    caption: [¿Quién recoge la mesa? Java y Python paran a limpiar mientras el programa funciona; en C y C++ lo haces tú y un olvido rompe algo; Rust lo revisa todo antes de empezar, y después no hay pausas.],
+    canvas(length: 1cm, {
+      import draw: *
+      // una fila: nombre, cómo recoge, y su barra de tiempo
+      let fila(y, nombre, como) = {
+        content((0, y), anchor: "west", box(width: 3.3cm, {
+          set par(leading: 0.35em, spacing: 0.3em)
+          text(10pt, weight: "bold", fill: rust-dark, nombre)
+          linebreak()
+          text(8pt, style: "italic", fill: rust-mid, como)
+        }))
+      }
+      let trabajo(y, a, b, color) = rect((a, y - alto / 2), (b, y + alto / 2), fill: color.lighten(75%), stroke: 0.6pt + color.lighten(20%))
+      let pausa(y, a, b) = {
+        rect((a, y - alto / 2), (b, y + alto / 2), fill: white, stroke: (paint: luma(120), thickness: 0.8pt, dash: "dashed"))
+        content(((a + b) / 2, y), text(7.5pt, fill: luma(80))[pausa])
+      }
+      // líneas guía: antes / mientras
+      line((xs, 3.55), (xs, -0.45), stroke: (paint: rust-mid, thickness: 0.8pt, dash: "dotted"))
+      content(((x0 + xs) / 2, 3.75), text(8pt, fill: rust-mid)[antes de empezar])
+      content(((xs + x1) / 2, 3.75), text(8pt, fill: rust-mid)[mientras el programa funciona])
+
+      // Java / Python: un ayudante limpia, y la cocina se para sin avisar
+      let y = 2.8
+      fila(y, [Java, Python], [un ayudante recoge])
+      trabajo(y, xs, 7.6, azul)
+      pausa(y, 7.6, 8.7)
+      trabajo(y, 8.7, 11.9, azul)
+      pausa(y, 11.9, 13.0)
+      trabajo(y, 13.0, x1, azul)
+
+      // C / C++: recoges tú; un olvido rompe algo
+      let y = 1.6
+      fila(y, [C, C++], [recoges tú])
+      trabajo(y, xs, x1, luma(110))
+      content((10.6, y), icono(false, tam: 12pt))
+      content((10.6, y - 0.5), text(7.5pt, fill: rojo)[un olvido])
+
+      // Rust: el inspector revisa antes; luego, sin pausas
+      let y = 0.4
+      fila(y, [Rust], [el inspector revisa antes])
+      rect((x0 + 0.2, y - alto / 2), (xs - 0.15, y + alto / 2), fill: rust-orange, stroke: none)
+      content(((x0 + 0.2 + xs - 0.15) / 2, y), text(7.5pt, weight: "bold", fill: white)[revisión])
+      trabajo(y, xs, x1, verde)
+      content((xs + 0.25, y), anchor: "west", icono(true, tam: 11pt))
+      content((xs + 0.7, y), anchor: "west", text(7.5pt, fill: verde.darken(30%))[sin pausas: cada plato se recoge justo a tiempo])
+
+      // eje del tiempo
+      line((x0, -0.45), (x1 + 0.2, -0.45), stroke: 0.8pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.16))
+      content((x1 + 0.2, -0.75), anchor: "east", text(8pt, fill: rust-mid)[tiempo])
+    }),
+  )
+}
+
+// Color del compilador: gris pizarra, como la ventana de un editor (el rojo se reserva a los errores)
+#let pizarra = rgb("#3D4350")
+
+// El compilador por dentro: 8 pasos, cada uno con un dibujo sin código de Rust.
+#let compilador-por-dentro = {
+  import "kit.typ": codigo, pildora, icono, kit-error
+  let ancho-paso = 2.8cm
+  let ficha(x0, x1, y0, y1, t, color: azul) = {
+    import draw: *
+    rect((x0, y0), (x1, y1), radius: 0.06, fill: color.lighten(80%), stroke: 0.6pt + color.lighten(20%))
+    content(((x0 + x1) / 2, (y0 + y1) / 2), codigo(t, tam: 7pt))
+  }
+  let flecha(a, b) = draw.line(a, b, stroke: 1pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.12))
+  let num(n) = box(width: 11pt, height: 11pt, circle(radius: 5.5pt, fill: pizarra, stroke: none,
+    align(center + horizon, text(7pt, weight: "bold", fill: white, n))))
+  // el número va en la esquina; el nombre, centrado y solo
+  let paso(n, nombre, ingles, dibujo) = box(width: ancho-paso, height: 3.25cm, radius: 5pt, fill: luma(248),
+    stroke: 0.6pt + luma(210), inset: (x: 4pt, top: 15pt, bottom: 6pt), {
+    // número del paso: solo texto gris (los círculos ① ② son de los dos grupos, como en la ventana)
+    place(top + left, dx: 1pt, dy: -11pt, text(8pt, weight: "bold", fill: luma(140), n))
+    grid(columns: 1fr, rows: (1.5cm, 0.75cm, auto), row-gutter: 3pt, align: center + horizon,
+      canvas(length: 1cm, dibujo),
+      { set par(justify: false, leading: 0.35em); text(8.5pt, weight: "bold", fill: rust-dark, nombre) },
+      text(7.5pt, style: "italic", fill: rust-mid, ingles),
+    )})
+  // 1. agrupa las letras en palabras
+  let lexer = {
+    import draw: *
+    for (k, l) in ("e", "l", "", "g", "a", "t", "o").enumerate() {
+      if l != "" {
+        rect((0.15 + k * 0.3, 0.95), (0.42 + k * 0.3, 1.25), radius: 0.04, fill: white, stroke: 0.5pt + luma(180))
+        content((0.285 + k * 0.3, 1.1), codigo(l, tam: 7pt))
+      }
+    }
+    flecha((1.2, 0.88), (1.2, 0.55))
+    ficha(0.35, 0.85, 0.08, 0.45, "el")
+    ficha(1.15, 2.0, 0.08, 0.45, "gato")
+  }
+  // 2. entiende cómo se relacionan: un árbol
+  let parser = {
+    import draw: *
+    line((1.2, 0.95), (0.6, 0.45), stroke: 0.8pt + rust-mid)
+    line((1.2, 0.95), (1.85, 0.45), stroke: 0.8pt + rust-mid)
+    ficha(0.75, 1.65, 0.92, 1.28, "frase", color: rust-orange)
+    ficha(0.05, 1.15, 0.08, 0.45, "el gato")
+    ficha(1.45, 2.25, 0.08, 0.45, "come")
+  }
+  // 3. despliega los atajos: algo corto se convierte en varias líneas
+  let macros = {
+    import draw: *
+    ficha(0.15, 0.6, 0.45, 0.85, "!", color: rust-orange)
+    flecha((0.75, 0.65), (1.3, 0.65))
+    group({ translate((1.45, 0.05)); hoja-codigo(0.8, 1.15) })
+  }
+  // 4. no mezcla cosas distintas: un número y un texto no se suman
+  let tipos = {
+    import draw: *
+    ficha(0.1, 0.5, 0.35, 0.75, "3")
+    content((0.72, 0.55), codigo("+", tam: 8pt))
+    ficha(0.95, 1.75, 0.35, 0.75, "hola", color: rust-orange)
+    content((2.1, 0.55), icono(false, tam: 11pt))
+  }
+  // 5. cuida la memoria: un dueño y un préstamo, sin choques
+  let prestamos = {
+    import draw: *
+    circle((1.2, 0.6), radius: 0.24, fill: white, stroke: 1pt + luma(150))
+    circle((1.2, 0.6), radius: 0.14, fill: none, stroke: 0.5pt + luma(190))
+    circle((0.25, 0.6), radius: 0.17, fill: azul, stroke: none)
+    circle((2.15, 0.6), radius: 0.17, fill: azul.lighten(40%), stroke: none)
+    flecha((0.45, 0.6), (0.92, 0.6))
+    line((1.95, 0.6), (1.5, 0.6), stroke: (paint: luma(130), thickness: 0.8pt, dash: "dashed"), mark: (end: ">", fill: luma(130), size: 0.1))
+    content((0.25, 0.18), text(6.5pt, fill: rust-mid)[dueño])
+    content((2.15, 0.18), text(6.5pt, fill: rust-mid)[préstamo])
+    content((1.2, 1.12), icono(true, tam: 10pt))
+  }
+  // 6. optimiza: el mismo resultado con menos pasos
+  let optimiza = {
+    import draw: *
+    for k in range(5) { line((0.15, 0.2 + k * 0.22), (0.75, 0.2 + k * 0.22), stroke: (paint: luma(170), thickness: 2pt, cap: "round")) }
+    flecha((0.95, 0.65), (1.45, 0.65))
+    for k in range(2) { line((1.65, 0.53 + k * 0.22), (2.25, 0.53 + k * 0.22), stroke: (paint: rgb("#2E7D5B"), thickness: 2pt, cap: "round")) }
+  }
+  // 7. traduce a ceros y unos
+  let traduce = {
+    import draw: *
+    group({ translate((0.1, 0.12)); hoja-codigo(0.75, 1.05) })
+    flecha((0.98, 0.65), (1.42, 0.65))
+    rect((1.52, 0.18), (2.32, 1.12), radius: 0.08, fill: azul, stroke: none)
+    content((1.92, 0.65), { set par(leading: 0.25em); codigo("0100\n1101", color: white, tam: 7pt) })
+  }
+  // 8. une las piezas: lo tuyo y lo ya hecho por otros, en un solo archivo
+  let enlaza = {
+    import draw: *
+    rect((0.1, 0.72), (0.7, 1.12), radius: 0.05, fill: rust-orange.lighten(60%), stroke: none)
+    rect((0.1, 0.18), (0.7, 0.58), radius: 0.05, fill: luma(200), stroke: none)
+    content((0.4, 0.92), text(6pt, fill: rust-dark)[tuyo])
+    content((0.4, 0.38), text(6pt, fill: rust-dark)[otros])
+    flecha((0.85, 0.65), (1.38, 0.65))
+    rect((1.5, 0.12), (2.3, 1.18), radius: 0.06, fill: white, stroke: 0.8pt + rust-mid)
+    rect((1.6, 0.68), (2.2, 1.06), radius: 0.04, fill: rust-orange.lighten(60%), stroke: none)
+    rect((1.6, 0.24), (2.2, 0.62), radius: 0.04, fill: luma(200), stroke: none)
+  }
+  let titulo(n, t) = align(left, grid(columns: (auto, auto), column-gutter: 5pt, align: horizon, num(n), text(10pt, weight: "bold", fill: rust-dark, t)))
+  box(width: 14.9cm, fill: luma(250), stroke: (paint: luma(150), thickness: 0.7pt, dash: "dashed"), radius: 6pt, inset: 8pt,
+    stack(spacing: 7pt,
+      titulo("1", [revisa]),
+      grid(columns: 5, column-gutter: 0.15cm,
+        paso("1", [agrupa en palabras], [lexer], lexer),
+        paso("2", [entiende la estructura], [parser], parser),
+        paso("3", [despliega los atajos], [macros], macros),
+        paso("4", [no mezcla tipos], [type checker], tipos),
+        paso("5", [cuida la memoria], [borrow checker], prestamos),
+      ),
+      titulo("2", [traduce]),
+      grid(columns: (auto, auto, auto, 1fr), column-gutter: 0.15cm,
+        paso("6", [lo hace más rápido], [optimizer], optimiza),
+        paso("7", [lo pasa a ceros y unos], [LLVM], traduce),
+        paso("8", [une las piezas], [linker], enlaza),
+        // en el hueco libre, separado de los pasos: qué pasa si algo falla al revisar
+        pad(left: 0.6cm, box(width: 100%, height: 3.25cm, radius: 5pt, fill: kit-error.lighten(92%),
+          stroke: (paint: kit-error.lighten(30%), thickness: 0.8pt, dash: "dashed"), inset: 10pt,
+          align(center + horizon, stack(spacing: 10pt,
+            icono(false, tam: 16pt),
+            text(10.5pt, weight: "bold", fill: kit-error.darken(10%))[¿Algo no cuadra al revisar?],
+            { set par(justify: false, leading: 0.6em)
+              text(9.5pt, fill: rust-dark)[No se traduce nada. \ Te dice qué falla y dónde.] },
+          )))),
+      ),
+    ))
+}
+
+// Qué hace un compilador: tu texto → revisa y traduce → ceros y unos que entiende el procesador.
+// Si algo no cuadra, se detiene y te explica qué y dónde.
+#let que-es-compilar = {
+  import "kit.typ": codigo, pildora, icono
+  let alto = 3.3cm
+  let caja(titulo, papel, cuerpo, color, oscuro: false) = box(width: 3.9cm, height: alto, radius: 6pt,
+    fill: if oscuro { color } else { color.lighten(90%) }, stroke: 0.8pt + color.lighten(30%), inset: (x: 8pt, y: 10pt),
+    grid(columns: 1fr, rows: (1.55cm, auto, auto), row-gutter: 5pt, align: center + horizon,
+      cuerpo,
+      text(12pt, weight: "bold", fill: if oscuro { white } else { color.darken(20%) }, titulo),
+      text(9pt, style: "italic", fill: if oscuro { white.darken(15%) } else { rust-mid }, papel),
+    ))
+  let flecha(t) = box(width: 1.6cm, height: alto, align(center + horizon, stack(spacing: 4pt,
+    text(8pt, fill: rust-mid, t),
+    canvas(length: 1cm, draw.line((0, 0), (1.1, 0), stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.2))),
+    hide(text(8pt, t)))))
+  // el programa ya traducido: ceros y unos dentro de un procesador (el chip, como en «Rápido»)
+  let procesador = box(width: 3.9cm, height: alto, align(center + horizon, stack(spacing: 9pt,
+    canvas(length: 1cm, {
+      import draw: *
+      let (a, b) = (0, 2.2)
+      for k in (0.45, 0.85, 1.25, 1.65) {
+        line((k + 0.05, a - 0.15), (k + 0.05, b + 0.15), stroke: 1pt + rust-mid)
+        line((a - 0.15, k + 0.05), (b + 0.15, k + 0.05), stroke: 1pt + rust-mid)
+      }
+      rect((a, a), (b, b), radius: 0.12, fill: azul, stroke: none)
+      rect((a + 0.18, a + 0.18), (b - 0.18, b - 0.18), radius: 0.06, fill: none, stroke: 0.6pt + white.transparentize(50%))
+      content((1.1, 1.1), {
+        set par(leading: 0.3em)
+        codigo("0100\n1000\n0110\n1111", color: white, tam: 8pt)
+      })
+    }),
+    text(12pt, weight: "bold", fill: azul.darken(20%))[Programa],
+    text(9pt, style: "italic", fill: rust-mid)[lo entiende el procesador],
+  )))
+  // el compilador dibujado como lo que es: un programa, con su ventana
+  let num(n) = box(width: 11pt, height: 11pt, circle(radius: 5.5pt, fill: pizarra, stroke: none, align(center + horizon, text(7.5pt, weight: "bold", fill: white, n))))
+  let flechita = canvas(length: 1cm, draw.line((0, 0), (0.45, 0), stroke: 1pt + rust-dark, mark: (end: ">", fill: rust-dark, size: 0.12)))
+  // fondo naranja (la barra) y el cuerpo blanco encima: así la barra queda pegada al borde
+  let ventana = box(width: 3.9cm, height: alto, radius: 6pt, stroke: 0.8pt + pizarra, fill: pizarra, clip: true,
+    stack(
+      // barra de título, como la de cualquier programa: pegada al borde, el nombre centrado en todo el ancho
+      box(width: 100%, height: 0.6cm, {
+        place(left + horizon, dx: 7pt, stack(dir: ltr, spacing: 3pt, ..range(3).map(_ => circle(radius: 2.5pt, fill: white.transparentize(40%), stroke: none))))
+        align(center + horizon, text(9pt, weight: "bold", fill: white)[compilador])
+      }),
+      // dentro: lo que hace, paso a paso
+      box(width: 100%, height: alto - 0.6cm, fill: white, inset: (x: 10pt, top: 9pt), {
+        set text(9pt, fill: rust-dark)
+        grid(columns: (auto, auto, 1fr), column-gutter: 5pt, row-gutter: 8pt, align: horizon,
+          num("1"), [*revisa*], align(right, text(8pt, fill: rust-mid)[las reglas]),
+          num("2"), [*traduce*], align(right, stack(dir: ltr, spacing: 3pt, codigo("ab", tam: 7.5pt), flechita, codigo("01", tam: 7.5pt))),
+        )
+        v(6pt)
+        align(center, text(9pt, style: "italic", fill: rust-mid)[el inspector])
+      }),
+    ))
+  figure(
+    kind: image,
+    caption: [Compilar: el compilador revisa tu texto y, si todo cuadra, lo traduce a ceros y unos. Por dentro son ocho pasos; no hace falta recordarlos, solo saber que la revisión ocurre antes de que el programa exista.],
+    stack(spacing: 10pt,
+      grid(columns: 5, align: horizon,
+        caja([Tu código], [texto que entiendes tú],
+          // la misma hoja con líneas que en «Rápido»: tu programa, sin código que aún no conoces
+          canvas(length: 1cm, hoja-codigo(1.2, 1.45)), luma(110)),
+        flecha[lo lee],
+        ventana,
+        flecha[si todo\ cuadra],
+        procesador,
+      ),
+      // una sola flecha: de la ventana del compilador a su interior, con un pequeño aire
+      // en los dos extremos, como las flechas «lo lee» y «si todo cuadra»
+      0.5pt,
+      canvas(length: 1cm, {
+        import draw: *
+        line((7.45, 0.75), (7.45, 0), stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.2))
+        content((7.65, 0.38), anchor: "west", text(8.5pt, style: "italic", fill: rust-mid)[por dentro])
+        // ancho completo, para que la flecha quede centrada bajo el compilador
+        line((0, 0), (14.9, 0), stroke: none)
+      }),
+      5pt,
+      compilador-por-dentro,
+    ),
+  )
+}
+
+// Un código, muchos destinos: el compilador traduce al idioma de cada procesador (cada «target»).
+// Iconos dibujados (sin logos de marcas): computadora, teléfono, navegador y chip.
+#let muchos-destinos = {
+  import "kit.typ": codigo
+  figure(
+    kind: image,
+    caption: [Un mismo código, muchos destinos. A cada destino se le llama _target_: el compilador traduce al idioma de su procesador. Intel y AMD hablan el mismo idioma, así que un programa sirve para los dos.],
+    canvas(length: 1cm, {
+      import draw: *
+      let gris = rust-mid
+      // iconos
+      let monitor(x, y) = {
+        rect((x - 0.32, y - 0.12), (x + 0.32, y + 0.3), radius: 0.04, fill: white, stroke: 0.9pt + gris)
+        line((x, y - 0.12), (x, y - 0.25), stroke: 0.9pt + gris)
+        line((x - 0.16, y - 0.27), (x + 0.16, y - 0.27), stroke: 0.9pt + gris)
+      }
+      let telefono(x, y) = {
+        rect((x - 0.17, y - 0.3), (x + 0.17, y + 0.3), radius: 0.06, fill: white, stroke: 0.9pt + gris)
+        line((x - 0.05, y - 0.22), (x + 0.05, y - 0.22), stroke: 0.9pt + gris)
+      }
+      let navegador(x, y) = {
+        rect((x - 0.32, y - 0.25), (x + 0.32, y + 0.25), radius: 0.04, fill: white, stroke: 0.9pt + gris)
+        line((x - 0.32, y + 0.12), (x + 0.32, y + 0.12), stroke: 0.9pt + gris)
+        for k in range(3) { circle((x - 0.24 + k * 0.08, y + 0.185), radius: 0.025, fill: gris, stroke: none) }
+      }
+      let chip(x, y) = {
+        for k in (-0.1, 0.1) {
+          line((x + k, y - 0.28), (x + k, y + 0.28), stroke: 0.9pt + gris)
+          line((x - 0.28, y + k), (x + 0.28, y + k), stroke: 0.9pt + gris)
+        }
+        rect((x - 0.2, y - 0.2), (x + 0.2, y + 0.2), radius: 0.03, fill: azul, stroke: none)
+      }
+      // un destino: nombre del sistema y, debajo, su procesador
+      let destino(x, y, sistema, cpu) = {
+        rect((x, y - 0.05), (x + 2.05, y + 0.45), radius: 0.08, fill: azul.lighten(88%), stroke: 0.6pt + azul.lighten(30%))
+        content((x + 1.025, y + 0.2), text(9pt, weight: "bold", fill: rust-dark, sistema))
+        content((x + 1.025, y - 0.25), text(7pt, fill: rust-mid, cpu))
+      }
+      // tu código y el compilador
+      group({ translate((0, 2.35)); hoja-codigo(1.0, 1.25) })
+      content((0.5, 2.05), text(8.5pt, weight: "bold", fill: rust-dark)[tu código])
+      line((1.2, 3.0), (1.9, 3.0), stroke: 1.2pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.16))
+      rect((2.0, 2.45), (4.9, 3.55), radius: 0.12, fill: white, stroke: 0.8pt + pizarra)
+      rect((2.0, 3.2), (4.9, 3.55), radius: (north: 0.12), fill: pizarra, stroke: none)
+      for k in range(3) { circle((2.18 + k * 0.14, 3.375), radius: 0.04, fill: white.transparentize(40%), stroke: none) }
+      content((3.55, 3.375), text(8pt, weight: "bold", fill: white)[compilador])
+      content((3.45, 2.82), text(8pt, fill: rust-dark)[traduce para cada _target_])
+      // abanico: una flecha a cada grupo
+      let filas = (5.4, 3.75, 2.1, 0.45)
+      for y in filas {
+        line((5.0, 3.0), (5.95, y + 0.1), stroke: 1pt + rust-mid, mark: (end: ">", fill: rust-mid, size: 0.14))
+      }
+      let titulo(y, t) = content((6.45, y - 0.42), anchor: "north", box(width: 1.3cm, align(center, { set par(leading: 0.25em); text(7pt, style: "italic", fill: rust-mid, t) })))
+      // computadoras
+      monitor(6.45, 5.5)
+      titulo(5.4, [computadoras])
+      destino(7.6, 5.2, [Linux], [Intel/AMD · ARM])
+      destino(9.8, 5.2, [Windows], [Intel/AMD · ARM])
+      destino(12.0, 5.2, [macOS], [ARM · Intel])
+      // teléfonos
+      telefono(6.45, 3.85)
+      titulo(3.75, [teléfonos])
+      destino(7.6, 3.55, [Android], [ARM])
+      destino(9.8, 3.55, [iOS], [ARM])
+      // la web
+      navegador(6.45, 2.2)
+      titulo(2.1, [la web])
+      destino(7.6, 1.9, [navegador], [WebAssembly])
+      // aparatos pequeños
+      chip(6.45, 0.55)
+      titulo(0.45, [aparatos \ pequeños])
+      destino(7.6, 0.25, [reloj, sensor…], [ARM · RISC-V])
+    }),
+  )
+}
+
+// Popularidad de Rust en el índice TIOBE, mes a mes desde 2015 (cuota en %).
+// Datos: la serie de la página de Rust en tiobe.com (tiobe.com/tiobe-index/rust/), descargada en diciembre de 2026.
+// Una sola serie: sin leyenda, etiquetas directas solo al principio y al final; todos los años en el eje.
+#let serie-tiobe-rust = ((2015.013, 0.04), (2015.094, 0.05), (2015.183, 0.05), (2015.282, 0.07), (2015.366, 0.09), (2015.430, 0.14), (2015.530, 0.12), (2015.597, 0.14), (2015.677, 0.2), (2015.758, 0.2), (2015.849, 0.19), (2015.925, 0.22), (2016.003, 0.19), (2016.086, 0.2), (2016.172, 0.21), (2016.266, 0.19), (2016.347, 0.23), (2016.427, 0.26), (2016.508, 0.24), (2016.597, 0.25), (2016.685, 0.26), (2016.766, 0.3), (2016.844, 0.29), (2016.925, 0.32), (2017.016, 0.31), (2017.102, 0.36), (2017.183, 0.38), (2017.272, 0.37), (2017.347, 0.41), (2017.422, 0.48), (2017.516, 0.46), (2017.586, 0.36), (2017.680, 0.42), (2017.761, 0.41), (2017.863, 0.7), (2017.938, 0.53), (2018.005, 0.23), (2018.102, 0.2), (2018.183, 0.12), (2018.250, 0.13), (2018.347, 0.21), (2018.441, 0.26), (2018.516, 0.27), (2018.583, 0.27), (2018.672, 0.4), (2018.761, 0.28), (2018.852, 0.25), (2018.919, 0.3), (2019.008, 0.36), (2019.097, 0.23), (2019.169, 0.31), (2019.266, 0.34), (2019.341, 0.34), (2019.438, 0.26), (2019.513, 0.34), (2019.594, 0.45), (2019.688, 0.36), (2019.761, 0.36), (2019.839, 0.51), (2019.930, 0.37), (2020.011, 0.39), (2020.091, 0.35), (2020.175, 0.37), (2020.253, 0.52), (2020.336, 0.7), (2020.417, 0.64), (2020.508, 0.7), (2020.586, 0.74), (2020.680, 0.92), (2020.758, 0.68), (2020.839, 0.58), (2020.922, 0.78), (2021.003, 0.61), (2021.097, 0.49), (2021.175, 0.55), (2021.258, 0.49), (2021.336, 0.66), (2021.427, 0.47), (2021.508, 0.49), (2021.589, 0.56), (2021.694, 0.57), (2021.763, 0.53), (2021.847, 0.54), (2021.927, 0.45), (2022.000, 0.5), (2022.086, 0.54), (2022.169, 0.51), (2022.261, 0.44), (2022.339, 0.39), (2022.425, 0.52), (2022.503, 0.42), (2022.586, 0.57), (2022.667, 0.51), (2022.750, 0.7), (2022.833, 0.75), (2022.919, 0.68), (2022.992, 0.61), (2023.083, 0.7), (2023.169, 0.73), (2023.250, 0.63), (2023.336, 0.82), (2023.419, 0.91), (2023.503, 0.89), (2023.591, 0.89), (2023.669, 0.97), (2023.758, 0.91), (2023.836, 0.91), (2023.925, 0.8), (2024.003, 0.79), (2024.086, 1.05), (2024.167, 1.03), (2024.255, 1.03), (2024.333, 0.93), (2024.417, 1.17), (2024.505, 1.18), (2024.583, 1.28), (2024.667, 1.32), (2024.753, 1.45), (2024.833, 1.17), (2024.917, 1.29), (2025.000, 1.16), (2025.083, 1.47), (2025.172, 1.23), (2025.250, 0.96), (2025.336, 0.94), (2025.417, 0.97), (2025.503, 1.01), (2025.586, 1.13), (2025.669, 1.01), (2025.753, 1.19), (2025.833, 1.39), (2025.919, 1.3), (2026.000, 1.51), (2026.083, 1.32), (2026.167, 1.31), (2026.255, 1.09), (2026.336, 1.14), (2026.425, 1.26), (2026.505, 1.34), (2026.589, 1.45), (2026.672, 1.34), (2026.750, 1.44), (2026.836, 1.63), (2026.919, 1.69))
+
+#let crecimiento-tiobe = {
+  let ancho = 12.0
+  let alto = 4.0
+  let maximo = 2.0                  // % arriba del todo
+  let x(t) = (t - 2015) / 12 * ancho
+  let y(v) = v / maximo * alto
+  let coma(v) = str(v).replace(".", ",")
+  figure(
+    kind: image,
+    caption: [Cuánto se habla de Rust en internet según el índice TIOBE, que cuenta los resultados de los buscadores para cada lenguaje, mes a mes desde 2015. No cuenta personas, pero sigue de cerca lo popular que es. Las rayas marcan momentos clave: Rust 1.0 (mayo de 2015); la Rust Foundation (febrero de 2021); el primer Linux con Rust y Android 13, con un 21 % de su código nuevo de bajo nivel en Rust (diciembre de 2022); la Casa Blanca pide lenguajes seguros con la memoria y pone Rust de ejemplo (febrero de 2024); y el fin del «experimento» en Linux (diciembre de 2025).],
+    canvas(length: 1cm, {
+      import draw: *
+      // cuadrícula discreta y eje
+      for v in (0, 0.5, 1.0, 1.5, 2.0) {
+        line((0, y(v)), (ancho, y(v)), stroke: if v == 0 { 0.6pt + luma(160) } else { 0.4pt + luma(220) })
+        content((-0.15, y(v)), anchor: "east", text(7.5pt, fill: rust-mid, coma(v) + " %"))
+      }
+      // un año por tramo: la marca al empezar el año y su nombre en el centro
+      for a in range(2015, 2027) {
+        line((x(a), 0), (x(a), -0.08), stroke: 0.5pt + luma(160))
+        content((x(a + 0.5), -0.3), text(7pt, fill: rust-mid, str(a)))
+      }
+      line((x(2027), 0), (x(2027), -0.08), stroke: 0.5pt + luma(160))
+      // momentos clave: una raya fina y su nombre arriba, para ver qué pasaba cuando la línea subía
+      // (fecha, nombre, nivel): los que caen cerca se escalonan en dos alturas para no pisarse
+      let hitos = (
+        (2015 + 4.5 / 12, [Rust 1.0], 0),
+        (2021 + 1.2 / 12, [Rust Foundation], 0),
+        (2022 + 11.4 / 12, [Rust en Linux \ y Android], 0),
+        (2024 + 1.85 / 12, [la Casa Blanca \ pide memoria segura], 1),
+        (2025 + 11.4 / 12, [en Linux, ya no \ es experimento], 0),
+      )
+      for (t, nombre, nivel) in hitos {
+        let tope = alto + 0.15 + nivel * 0.75
+        line((x(t), 0), (x(t), tope), stroke: (paint: luma(150), thickness: 0.6pt, dash: "dashed"))
+        content((x(t), tope + 0.07), anchor: "south", box(align(center, {
+          set par(leading: 0.25em)
+          text(6.5pt, weight: "bold", fill: rust-mid, nombre)
+        })))
+      }
+      // el área bajo la línea, con un degradado que se desvanece hacia abajo
+      let (ta, _) = serie-tiobe-rust.first()
+      let (tb, _) = serie-tiobe-rust.last()
+      line((x(ta), 0), ..serie-tiobe-rust.map(((t, v)) => (x(t), y(v))), (x(tb), 0), close: true, stroke: none,
+        fill: gradient.linear(rust-orange.lighten(45%), rust-orange.lighten(95%), angle: 90deg))
+      // la serie, mes a mes
+      line(..serie-tiobe-rust.map(((t, v)) => (x(t), y(v))),
+        stroke: (paint: rust-orange, thickness: 1.6pt, join: "round"))
+      // principio y final, con etiqueta
+      let (t0, v0) = serie-tiobe-rust.first()
+      let (t1, v1) = serie-tiobe-rust.last()
+      circle((x(t0), y(v0)), radius: 0.09, fill: rust-orange, stroke: 1.2pt + white)
+      circle((x(t1), y(v1)), radius: 0.11, fill: rust-orange, stroke: 1.5pt + white)
+      content((x(t0) + 0.05, y(v0) + 0.95), anchor: "south-west", box(fill: white, inset: 1.5pt, text(8pt, fill: rust-dark)[enero de 2015: #coma(v0) %]))
+      line((x(t0) + 0.12, y(v0) + 0.9), (x(t0) + 0.04, y(v0) + 0.16), stroke: 0.5pt + luma(150))
+      content((x(t1) - 0.2, y(v1) + 0.05), anchor: "east",
+        box(fill: white, inset: 1.5pt, text(8pt, fill: rust-dark)[diciembre de 2026: *#coma(v1) %*, puesto 9]))
+    }),
+  )
+}
+
+// El camino del libro, al pie del capítulo: Ferris (🦀, la mascota de Rust, de dominio público)
+// avanza contento por las paradas ya hechas hacia la siguiente. Decorativo: sin número de figura.
+#let camino-ferris(hechas, siguiente) = {
+  let emoji(e, tam) = text(tam, font: "Noto Color Emoji", e)
+  // puntos por los que pasa el camino: inicio, paradas hechas, Ferris, siguiente parada, final
+  let pts = ((0, 0.9), (3.0, 0.35), (6.4, 1.05), (9.3, 0.55), (12.6, 0.4), (15.2, 0.95))
+  align(center, canvas(length: 1cm, {
+    import draw: *
+    // el camino ya andado (firme) y el que falta (discontinuo)
+    catmull(..pts.slice(0, 4), stroke: (paint: rust-orange.lighten(30%), thickness: 2.2pt, cap: "round"))
+    catmull(..pts.slice(3), stroke: (paint: luma(185), thickness: 1.6pt, dash: "dashed", cap: "round"))
+    // paradas hechas
+    for (k, nombre) in hechas.enumerate() {
+      let (x, y) = pts.at(k + 1)
+      circle((x, y), radius: 0.17, fill: rust-orange, stroke: 1.5pt + white)
+      content((x, y), text(7pt, weight: "bold", fill: white, sym.checkmark))
+      content((x, y - 0.42), anchor: "north", text(8pt, fill: rust-mid, nombre))
+    }
+    // Ferris, contento, a medio camino
+    let (xf, yf) = pts.at(3)
+    content((xf, yf + 0.42), emoji("🦀", 30pt))
+    content((xf + 0.75, yf + 1.05), emoji("✨", 11pt))
+    // la siguiente parada
+    let (xs, ys) = pts.at(4)
+    circle((xs, ys), radius: 0.17, fill: white, stroke: 1.5pt + luma(150))
+    content((xs, ys + 0.5), emoji("🚩", 13pt))
+    content((xs, ys - 0.42), anchor: "north", text(8pt, weight: "bold", fill: rust-dark, siguiente))
+  }))
+}
