@@ -1,22 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
 
-== Cómo lo hacen otros lenguajes
-
-Todos los lenguajes tienen que liberar la memoria. Cambia *quién* lo hace:
-
-#figure(
-  table(
-    columns: (auto, 1fr, 1fr),
-    [Lenguaje], [Quién libera la memoria], [El riesgo],
-    [C, C++], [Tú, a mano], [Olvidarlo (la memoria se llena) o liberar dos veces (el programa se rompe)],
-    [Java, Python, Go], [Un #termino("recolector")[recolector de basura] que limpia de vez en cuando], [Gasta tiempo y memoria mientras el programa funciona],
-    [Rust], [El dueño, al terminar], [Al principio, el compilador te rechaza código hasta que aprendes las reglas],
-  ),
-  caption: [Quién libera la memoria en cada lenguaje.],
-  supplement: [Tabla],
-)
-
 == Resumen: cinco formas de pasar un valor
 
 #figure(
