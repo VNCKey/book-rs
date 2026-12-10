@@ -106,16 +106,14 @@
     }))
 }
 
-// f32 y f64: más casilleros, más cifras exactas
+// f32 y f64: la misma cuenta en los dos; con más casilleros caben más cifras
 #let tamanos-decimales = figure(kind: image,
-  caption: [Los dos tipos de decimales. `f64` ocupa el doble y guarda el doble de cifras exactas.],
-  grid(columns: (auto, auto, auto), column-gutter: 12pt, row-gutter: 7pt, align: (right + horizon, left + horizon, left + horizon),
-    ..(("f32", 4, [4 bytes: unas 7 cifras exactas]),
-       ("f64", 8, [8 bytes: unas 15 cifras exactas (el que Rust elige solo)])).map(((t, n, idea)) => (
-      _nombre-tipo(t),
-      _bytes(n),
-      etiqueta(idea, tam: 10pt, color: rust-dark),
-    )).flatten(),
+  caption: [Lo que da `1.0 / 3.0` en cada tipo. Con más bytes caben más cifras: el 4 final ya no es exacto.],
+  grid(columns: 4, column-gutter: 12pt, row-gutter: 7pt, align: left + horizon,
+    _nombre-tipo("f32"), _bytes(4), etiqueta([4 bytes]),
+    [#codigo("0.3333333", tam: 10.5pt, color: kit-dato.darken(25%))#text(weight: "bold", codigo("4", tam: 10.5pt, color: kit-error))],
+    _nombre-tipo("f64"), _bytes(8), etiqueta([8 bytes]),
+    codigo("0.3333333333333333", tam: 10.5pt, color: kit-dato.darken(25%)),
   ))
 
 // !, && y || con todos sus resultados: cada fila se lee como código, de izquierda a derecha
