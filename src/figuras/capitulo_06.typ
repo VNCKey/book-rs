@@ -1,6 +1,7 @@
 // Figuras del capítulo 6: Tipos de datos (hechas con el kit)
 #import "/src/config/tema.typ": *
 #import "kit.typ": *
+#import "@preview/cetz:0.3.4": canvas, draw
 
 // El estilo de los casilleros del capítulo de variables: azul muy claro con borde fino,
 // y el nombre en una etiqueta blanca con borde naranja
@@ -70,19 +71,40 @@
     ))
 }
 
-// Desbordamiento: un u8 que ya vale 255 no tiene sitio para 256
-#let desborde = figure(kind: image,
-  caption: [Como un cuentakilómetros: después de 255 no queda sitio. Rust no deja que pase en silencio.],
-  grid(columns: (auto, auto, auto, auto, auto), column-gutter: 8pt, align: horizon,
-    casillero("254", ancho: 1.1cm), flecha(t: [+1], largo: 1cm),
-    casillero("255", ancho: 1.1cm), flecha(t: [+1], largo: 1cm),
-    grid(row-gutter: 6pt,
-      box(stroke: 0.9pt + kit-error, radius: 4pt, inset: (x: 7pt, y: 5pt),
-        [#codigo("cargo run", color: kit-error) #etiqueta([: se detiene y avisa], color: kit-error, tam: 9.5pt)]),
-      box(stroke: 0.9pt + kit-contexto, radius: 4pt, inset: (x: 7pt, y: 5pt),
-        [#codigo("--release", color: kit-contexto) #etiqueta([: vuelve a 0], tam: 9.5pt)]),
-    ),
-  ))
+// Desbordamiento: la fila de todo lo que cabe en un u8 termina en 255; el 256 queda fuera.
+// Dos finales: en rojo, el programa se detiene; en gris discontinuo, el valor vuelve al 0.
+#let desborde = {
+  let (w, h) = (1.0, 0.75)
+  let xs = (0, 1.1, 2.2, 4.0, 5.1, 6.2)    // borde izquierdo de cada casillero
+  let x-fuera = 8.0                        // el casillero que no existe
+  let cx-fuera = x-fuera + w / 2
+  let y-vuelta = -1.05
+  let punta(color) = (end: ">", fill: color, size: 0.18)
+  figure(kind: image,
+    caption: [Todo lo que cabe en un `u8`. Si vale 255 y le sumas 1, el 256 no cabe.],
+    canvas(length: 1cm, {
+      for (x, v) in xs.zip(("0", "1", "2", "253", "254", "255")) {
+        draw.rect((x, -h / 2), (x + w, h / 2), radius: 0.06, fill: _fondo-dato, stroke: _borde-dato)
+        draw.content((x + w / 2, 0), text(10pt, font: kit-mono, weight: "bold", v))
+      }
+      draw.content((3.6, 0), text(12pt, fill: kit-contexto, [· · ·]))
+      // el paso que se sale
+      draw.line((7.28, 0), (x-fuera - 0.08, 0), stroke: 1.2pt + kit-error, mark: punta(kit-error))
+      draw.content((7.6, 0.26), etiqueta([+1], color: kit-error, peso: "bold"))
+      draw.rect((x-fuera, -h / 2), (x-fuera + w, h / 2), radius: 0.06, fill: white,
+        stroke: (paint: kit-error, thickness: 1pt, dash: "dashed"))
+      draw.content((cx-fuera, 0), text(10pt, font: kit-mono, weight: "bold", fill: kit-error, "256"))
+      draw.content((x-fuera + w + 0.25, 0), anchor: "west", stack(dir: ltr, spacing: 5pt,
+        align(horizon, icono(false)),
+        stack(spacing: 4pt, codigo("cargo run", tam: 9pt, color: kit-error),
+          etiqueta([se detiene y avisa], color: kit-error))))
+      // la vuelta al 0
+      draw.line((cx-fuera, -h / 2 - 0.08), (cx-fuera, y-vuelta), (w / 2, y-vuelta), (w / 2, -h / 2 - 0.08),
+        stroke: (paint: kit-contexto, thickness: 1.1pt, dash: "dashed"), mark: punta(kit-contexto))
+      draw.content(((cx-fuera + w / 2) / 2, y-vuelta), box(fill: white, inset: (x: 6pt, y: 2pt),
+        [#codigo("--release", tam: 9pt, color: kit-contexto) #etiqueta([: vuelve a 0])]))
+    }))
+}
 
 // f32 y f64: más casilleros, más cifras exactas
 #let tamanos-decimales = figure(kind: image,
@@ -130,7 +152,6 @@
 // Cómo se reparte 129 408 (el 🦀) en 4 casilleros: dividir entre 256 y guardar lo que sobra.
 // En escalera: lo que sobra en cada división queda justo encima de su casillero,
 // y una flecha lo baja a su sitio.
-#import "@preview/cetz:0.3.4": canvas, draw
 #let char-por-dentro = {
   let (w, h) = (0.95, 0.6)                 // tamaño de cada casillero
   let x(j) = 4.6 + 1.05 * j                // borde izquierdo de la columna j
