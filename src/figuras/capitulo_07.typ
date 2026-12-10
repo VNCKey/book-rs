@@ -5,26 +5,28 @@
 
 // if / else: una pregunta, dos caminos, y el programa sigue.
 // El camino que sigue el código (edad = 20, true) va marcado; el otro, en claro y discontinuo.
-#let bifurcacion = {
+#let bifurca(pregunta, si-sale, no-sale, final, pie) = {
   let ficha(cuerpo, trazo, fondo: white) = box(fill: fondo, radius: 4pt, inset: (x: 8pt, y: 5pt), stroke: trazo, cuerpo)
   let claro = luma(165)
   let si(a, b) = draw.line(a, b, stroke: 2pt + kit-dato, mark: (end: ">", fill: kit-dato, size: 0.2))
   let no(a, b) = draw.line(a, b, stroke: (paint: claro, thickness: 0.9pt, dash: "dashed"), mark: (end: ">", fill: claro, stroke: (dash: "solid"), size: 0.16))
   figure(kind: image,
-    caption: [Como `edad` es 20, la respuesta es `true`: el programa va por el camino marcado.],
+    caption: pie,
     canvas(length: 1cm, {
-      draw.content((0, 3.0), ficha([#codigo("if") #codigo("edad >= 18")], 0.9pt + kit-contexto, fondo: kit-gris))
+      draw.content((0, 3.0), ficha([#codigo("if") #codigo(pregunta)], 0.9pt + kit-contexto, fondo: kit-gris))
       si((-0.35, 2.65), (-1.8, 1.3))
       no((0.35, 2.65), (1.8, 1.3))
       draw.content((-1.35, 2.1), anchor: "east", text(weight: "bold", codigo("true", tam: 8.5pt, color: kit-dato)))
       draw.content((1.35, 2.1), anchor: "west", codigo("false", tam: 8.5pt, color: claro.darken(15%)))
-      draw.content((-1.95, 0.9), ficha(etiqueta([«Puedes votar»], color: rust-dark, peso: "bold", tam: 9.5pt), 1.6pt + kit-dato, fondo: kit-dato.lighten(85%)))
-      draw.content((1.95, 0.9), ficha(etiqueta([«Todavía no»], color: claro.darken(15%), tam: 9.5pt), (paint: claro, thickness: 0.9pt, dash: "dashed")))
+      draw.content((-1.95, 0.9), ficha(etiqueta(si-sale, color: rust-dark, peso: "bold", tam: 9.5pt), 1.6pt + kit-dato, fondo: kit-dato.lighten(85%)))
+      draw.content((1.95, 0.9), ficha(etiqueta(no-sale, color: claro.darken(15%), tam: 9.5pt), (paint: claro, thickness: 0.9pt, dash: "dashed")))
       si((-1.8, 0.5), (-0.4, -0.5))
       no((1.8, 0.5), (0.4, -0.5))
-      draw.content((0, -0.8), etiqueta([sigue el programa], tam: 9pt))
+      draw.content((0, -0.8), etiqueta(final, tam: 9pt))
     }))
 }
+#let bifurcacion = bifurca("edad >= 18", [«Puedes votar»], [«Todavía no»], [sigue el programa],
+  [Como `edad` es 20, la respuesta es `true`: el programa va por el camino marcado.])
 
 // match con rangos: la edad baja probando un brazo tras otro y entra en el primero que encaja.
 // Mismo lenguaje que `bifurcacion`: azul grueso = recorrido; gris discontinuo = no elegido.
