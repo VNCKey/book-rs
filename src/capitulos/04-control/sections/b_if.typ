@@ -4,8 +4,9 @@
 
 == Decidir con `if`
 
-`if` hace una pregunta con un `bool`, como las comparaciones del capítulo anterior. Si la respuesta es `true`, ejecuta un bloque; si es `false`, ejecuta el bloque del `else`:
+`if` hace una pregunta con un `bool`, como las comparaciones del capítulo anterior. Esa pregunta se llama _condición_. Si da `true`, se ejecuta el primer bloque; si da `false`, el del `else`:
 
+#grid(columns: (1fr, 6.7cm), column-gutter: 14pt, align: horizon)[
 ```rust
 let edad = 20;
 
@@ -15,18 +16,19 @@ if edad >= 18 {
     println!("Todavía no");
 }
 ```
-
+][
 #bifurcacion
+]
 
 El `else` es opcional: sin él, si la respuesta es `false`, simplemente no pasa nada y el programa sigue.
 
 #error-comun[
-  `expected bool, found integer`: la pregunta de un `if` tiene que dar `true` o `false`. `if edad { … }` no vale; `if edad > 0 { … }`, sí.
+  `expected bool, found integer`: la condición tiene que dar `true` o `false`. Un número solo no vale: en vez de `if edad { … }`, escribe `if edad > 0 { … }`.
 ]
 
 === Más de dos caminos: `else if`
 
-Para encadenar preguntas, usa `else if`. Rust las revisa de arriba abajo y se queda con *la primera* que dé `true`:
+Para encadenar preguntas, usa `else if`. Rust se queda con *la primera* que dé `true`:
 
 ```rust
 let nota = 7;
@@ -34,7 +36,7 @@ let nota = 7;
 if nota >= 9 {
     println!("Excelente");
 } else if nota >= 5 {
-    println!("Aprobado");      // esta es la primera que se cumple
+    println!("Aprobado");  // la primera que se cumple
 } else {
     println!("Suspenso");
 }
@@ -58,7 +60,7 @@ println!("Entrada: {} euros", precio);  // Entrada: 10 euros
 Las dos ramas tienen que dar un valor *del mismo tipo*: Rust necesita saber de qué tipo es `precio` sin esperar a ver qué camino se toma.
 
 #error-comun[
-  `` `if` and `else` have incompatible types ``: una rama da, por ejemplo, un número y la otra una letra (`if x > 0 { 1 } else { 'A' }`). Haz que las dos den el mismo tipo.
+  #raw("`if` and `else` have incompatible types"): una rama da, por ejemplo, un número y la otra una letra (`if x > 0 { 1 } else { 'A' }`). Haz que las dos den el mismo tipo.
 ]
 
 Para juntar varias condiciones en una sola pregunta se usan `&&`, `||` y `!`, que ya viste con los booleanos: `if edad >= 18 && tiene_licencia { … }`.

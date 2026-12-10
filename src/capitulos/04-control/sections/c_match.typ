@@ -19,11 +19,11 @@ match dado {
 
 #salida("Tres")
 
-Cada línea `caso => qué hacer` se llama _brazo_. El `_` significa «cualquier otro valor»: es como el `else` del `if`.
+Cada línea `caso => qué hacer` se llama _arm_ (brazo). El `_` significa «cualquier otro valor»: es como el `else` del `if`.
 
 === `match` te obliga a cubrir todo
 
-Aquí está la gran diferencia con `if`: `match` no compila si se te olvida algún caso. Si quitas el `_` del ejemplo, Rust se queja, porque `dado` es un `i32` y podría valer 7, o −2. Así nunca se te escapa un caso por despiste.
+`match` no compila si falta algún caso. Si quitas el `_` del ejemplo, Rust se queja, porque `dado` es un `i32` y podría valer 7, o −2. Así te enteras antes de ejecutar el programa.
 
 #error-comun[
   `non-exhaustive patterns`: hay valores que ningún brazo cubre. Añade los que faltan o termina con un `_ => …`.
@@ -41,9 +41,9 @@ match dado {
 }
 ```
 
+#grid(columns: (1fr, 6cm), column-gutter: 14pt, align: horizon)[
 ```rust
-let edad = 20;
-
+let edad: u8 = 20;  // u8: nunca es negativa
 match edad {
     0..=12 => println!("Niño"),
     13..=17 => println!("Adolescente"),
@@ -51,9 +51,11 @@ match edad {
     _ => println!("Mayor"),
 }
 ```
-
+][
 #tramos-edad
+]
 
+#block(breakable: false)[
 Y como `if`, `match` también da un valor:
 
 ```rust
@@ -63,5 +65,6 @@ let precio = match edad {
     _ => 10,
 };
 ```
+]
 
-`match` puede hacer mucho más: abrir tuplas, añadir condiciones a un brazo… Lo verás a fondo en el capítulo de enums, que es donde brilla. Un adelanto está en la #ver-referencia(<ref-control>).
+`match` puede hacer mucho más: abrir tuplas, añadir condiciones a un brazo… Lo verás a fondo en el capítulo de enums. Un adelanto está en la #ver-referencia(<ref-control>).

@@ -1,6 +1,7 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_07.typ": tres-bucles, rangos, saltar-y-parar
+#import "/src/figuras/capitulo_07.typ": tres-bucles, rangos, acumular, saltar-y-parar, dos-break
+#import "/src/figuras/capitulo_01.typ": camino-ferris
 
 == Repetir: los bucles
 
@@ -28,7 +29,7 @@ loop {
 
 Si olvidas el `break`, el programa no termina nunca. Para pararlo, pulsa #raw("Ctrl + C") en la terminal.
 
-`break` también puede devolver un valor, igual que `if`. Aquí el bucle duplica `n` hasta pasar de 100 y devuelve el resultado:
+`break` también puede devolver un valor, igual que `if`. Aquí `n` se duplica en cada vuelta (2, 4, 8, 16…). La primera vez que pasa de 100 vale 128, y ese número sale del bucle y se guarda en `resultado`:
 
 ```rust
 let mut n = 1;
@@ -43,25 +44,25 @@ println!("{}", resultado);  // 128
 
 === `while`: repetir mientras se cumpla algo
 
-`while` hace una pregunta *antes de cada vuelta*. Mientras dé `true`, repite; cuando dé `false`, para:
+`while` mira su condición *antes de cada vuelta*. Mientras dé `true`, repite; cuando dé `false`, para:
 
 ```rust
 let mut cuenta = 3;
 
 while cuenta > 0 {
     println!("{}...", cuenta);
-    cuenta -= 1;        // sin esto, cuenta nunca llega a 0
+    cuenta -= 1;   // sin esto no acabaría
 }
 println!("¡Despegue!");
 ```
 
 #salida("3...\n2...\n1...\n¡Despegue!")
 
-Algo dentro del bucle tiene que cambiar la respuesta; si no, la pregunta da `true` para siempre y el bucle no acaba.
+Algo dentro del bucle tiene que cambiar la condición; si no, da `true` para siempre y el bucle no acaba. Y si da `false` desde el principio, no hay ni una vuelta.
 
 === `for`: una vuelta por cada valor
 
-`for` es el bucle que más usarás. Recorre una lista de valores y da una vuelta por cada uno. La lista puede ser un _rango_ de números:
+`for` es el bucle que más usarás. Recorre una lista de valores y da una vuelta por cada uno. La lista puede ser un _range_ (rango) de números:
 
 ```rust
 for i in 0..5 {
@@ -71,6 +72,7 @@ for i in 0..5 {
 
 #rangos
 
+#block(breakable: false)[
 O un array, como los del capítulo anterior:
 
 ```rust
@@ -82,25 +84,26 @@ for nota in notas {
 ```
 
 #salida("Nota: 7\nNota: 9\nNota: 10\nNota: 8")
+]
 
 En cada vuelta, `nota` vale el siguiente valor del array. No hace falta llevar la cuenta de la posición, y por eso es imposible salirse del array: `for` sabe dónde termina.
 
-Si además quieres la posición, `.iter().enumerate()` te da en cada vuelta una tupla `(posición, valor)`:
+¿Quieres también la posición? `enumerate()` te da una tupla `(posición, valor)` en cada vuelta:
 
 ```rust
-for (i, nota) in notas.iter().enumerate() {
+for (i, nota) in notas.into_iter().enumerate() {
     println!("{}: {}", i, nota);    // 0: 7, 1: 9…
 }
 ```
 
 ==== Sumar y buscar el máximo
 
-Un uso muy común de `for`: recorrer valores y acumular algo.
+Un uso muy común de `for` es recorrer valores y acumular algo. Antes del bucle se crean las variables; en cada vuelta, se ponen al día:
 
 ```rust
 let notas = [7, 9, 10, 8];
 let mut suma = 0;
-let mut maxima = notas[0];
+let mut maxima = notas[0];  // la mayor, por ahora
 
 for nota in notas {
     suma += nota;
@@ -112,48 +115,54 @@ for nota in notas {
 println!("Suma: {}, máxima: {}", suma, maxima);
 ```
 
+#acumular
+
 #salida("Suma: 34, máxima: 10")
 
+#block(breakable: false)[
 === Saltar o parar: `continue` y `break`
 
 En cualquier bucle, `continue` salta el resto de la vuelta y pasa a la siguiente; `break` sale del bucle del todo:
 
+#grid(columns: (1fr, 1fr), column-gutter: 12pt)[
 ```rust
 for n in 1..=6 {
     if n % 2 == 0 {
-        continue;       // los pares se saltan
+        continue;  // la salta
     }
     print!("{} ", n);   // 1 3 5
 }
 ```
-
+][
 ```rust
 for n in 1..=6 {
     if n == 4 {
-        break;          // en el 4 se acaba
+        break;     // se acabó
     }
     print!("{} ", n);   // 1 2 3
 }
 ```
+]
 
 #saltar-y-parar
+]
 
 === Bucles dentro de bucles
 
-Un bucle puede ir dentro de otro. Por cada vuelta del de fuera, el de dentro da todas las suyas, como las filas y columnas de una tabla:
+Un bucle puede ir dentro de otro. Por cada vuelta del de fuera, el de dentro da todas las suyas, como las filas y columnas de una tabla. El `{:3}` reserva tres espacios para cada número, y así quedan alineados:
 
 ```rust
 for fila in 1..=3 {
     for columna in 1..=3 {
         print!("{:3}", fila * columna);
     }
-    println!();         // salto de línea al acabar cada fila
+    println!();  // acaba la fila
 }
 ```
 
 #salida("  1  2  3\n  2  4  6\n  3  6  9")
 
-Un `break` solo sale del bucle en el que está. Para salir de los dos a la vez, ponle un nombre al de fuera (empieza con `'`) y úsalo en el `break`:
+Un `break` solo sale del bucle en el que está. Para salir de los dos a la vez, ponle un _label_ (etiqueta) al de fuera: un nombre que empieza con `'`. Después, úsalo en el `break`:
 
 ```rust
 'fuera: for fila in 1..=3 {
@@ -167,6 +176,8 @@ Un `break` solo sale del bucle en el que está. Para salir de los dos a la vez, 
 ```
 
 #salida("Encontrado en (2, 2)")
+
+#dos-break
 
 === ¿Cuál uso?
 
@@ -185,3 +196,7 @@ Más formas de recorrer (al revés, de dos en dos…) están en la #ver-referenc
 #ya-sabes[
   `if` y `else` deciden entre caminos, y `match` entre muchos casos, sin dejarse ninguno. Para repetir: `loop` hasta un `break`, `while` mientras se cumpla una condición y `for` para recorrer rangos (`0..5`, `1..=5`) y arrays. `continue` salta una vuelta y `break` sale del bucle. `if`, `match` y `loop` también pueden dar un valor.
 ]
+
+#v(1fr)
+
+#camino-ferris([if], [match], [loop], [while], [for], [break])
