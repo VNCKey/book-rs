@@ -41,7 +41,7 @@ Verás también `usize`: un entero sin signo del tamaño que usa tu computadora 
 
 === Hacer cuentas
 
-Los enteros se suman, restan, multiplican y dividen como en la escuela:
+Sumar, restar y multiplicar funciona como en la escuela. La división cambia un poco: entre enteros, *el resultado no lleva decimales*.
 
 #figure(
   table(
@@ -50,16 +50,26 @@ Los enteros se suman, restan, multiplican y dividen como en la escuela:
     [`+`], [Suma], [```rs 15 + 5```], [`20`],
     [`-`], [Resta], [```rs 15 - 5```], [`10`],
     [`*`], [Multiplica], [```rs 15 * 5```], [`75`],
-    [`/`], [Divide], [```rs 7 / 2```], [`3` (sin decimales)],
+    [`/`], [Divide], [```rs 7 / 2```], [`3`],
     [`%`], [Lo que sobra al dividir], [```rs 7 % 2```], [`1`],
   ),
   caption: [Operaciones con enteros.],
   supplement: [Tabla],
 )
 
-Ojo con la división: entre enteros no hay decimales, así que `7 / 2` da `3`. Lo que sobra, el `1`, te lo da `%`.
+Imagina que repartes 7 galletas entre 2 personas: a cada una le tocan 3 (```rs 7 / 2```) y sobra 1 (```rs 7 % 2```).
 
-Con una variable `mut` hay un atajo: `x += 2` es lo mismo que `x = x + 2`. Funciona igual con `-=`, `*=`, `/=` y `%=`.
+#block(breakable: false)[
+Para cambiar el valor de una variable `mut` hay un atajo:
+
+```rust
+let mut puntos = 10;
+puntos = puntos + 5;  // ahora vale 15
+puntos += 5;          // lo mismo, más corto: ahora vale 20
+```
+]
+
+También existen `-=`, `*=`, `/=` y `%=`.
 
 === Cuando el número no cabe
 
