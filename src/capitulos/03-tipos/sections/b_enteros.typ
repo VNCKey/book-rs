@@ -1,12 +1,18 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_06.typ": reglas-enteros, desborde
+#import "/src/figuras/capitulo_06.typ": tamanos, reglas-enteros, desborde
 
 == Números enteros
 
 Un _entero_ es un número sin decimales: `7`, `0`, `-15`. Ya sabes leer su nombre: `i` si puede ser negativo, `u` si solo es positivo, y el número de bits que ocupa.
 
+La letra cambia qué números caben. Con `i`, la mitad de los valores se usa para los negativos:
+
 #reglas-enteros
+
+El número cambia cuánto ocupa. Recuerda los casilleros de la memoria: cada uno guarda un byte, es decir, 8~bits. Por eso `u8` ocupa un casillero y `u64`, ocho. Con más casilleros caben números más grandes:
+
+#tamanos
 
 ¿Cuál usar? Si no dices nada, Rust elige `i32`, que sirve para casi todo. Elige otro solo cuando tengas un motivo, como `u8` para una edad, que nunca es negativa ni pasa de 255.
 
@@ -30,20 +36,6 @@ let d = 5_689_i32;    // el _ también puede separar el sufijo
 ```
 
 Y si ves cosas como `0xFF` o `0b1010`, también son enteros, escritos en otra base (hexadecimal o binario). Los verás en la #ver-referencia(<ref-enteros>), junto con otros detalles de los enteros.
-
-#figure(
-  table(
-    columns: (auto, auto, 1fr, 1fr),
-    [Tipo], [Bytes], [Desde], [Hasta],
-    [`i8` · `u8`], [1], [−128 · 0], [127 · 255],
-    [`i16` · `u16`], [2], [−32 768 · 0], [32 767 · 65 535],
-    [`i32` · `u32`], [4], [unos −2 mil millones · 0], [unos 2 mil millones · 4 mil millones],
-    [`i64` · `u64`], [8], [un número de 19 cifras · 0], [19 cifras · 20 cifras],
-    [`i128` · `u128`], [16], [gigante · 0], [gigante],
-  ),
-  caption: [Los enteros de Rust. No hace falta memorizarla: vuelve aquí cuando dudes.],
-  supplement: [Tabla],
-)
 
 Verás también `usize`: un entero sin signo del tamaño que usa tu computadora (8 bytes en casi todas). Rust lo usa para contar cosas y numerar posiciones, como en los arrays que verás al final del capítulo.
 

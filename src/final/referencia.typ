@@ -19,6 +19,7 @@ Los métodos y detalles de cada tipo, para buscar cuando los necesites. No hace 
     [`0b`], [Escribe en binario], [```rs 0b1010```], [`10`],
     [`0x`], [Escribe en hexadecimal], [```rs 0xFF```], [`255`],
     [`0o`], [Escribe en octal], [```rs 0o17```], [`15`],
+    [`u128`, `i128`], [Enteros de 16 bytes, para números gigantes], [```rs u128::MAX```], [39 cifras],
     [`b'A'`], [El número de una letra (su código ASCII)], [```rs b'A'```], [`65` de tipo `u8`],
   ),
   caption: [Detalles de los enteros.],

@@ -9,3 +9,4 @@ Temas que salieron de la lectura principal y dónde deberían ir:
 - Caracteres: `is_alphanumeric`, `is_ascii_digit`, `is_control`, `\x7F` → referencia si hace falta. Métodos y escapes principales → Referencia rápida (hecho).
 - Tuplas: tupla vacía `()` y devolver varios valores → capítulo de funciones. Límite de 12 elementos para `Debug` → traits. `&str` en los ejemplos cambiado por `i32`, `char`, `bool`.
 - Arrays: `.get()` con `match` y `first()`/`last()` (devuelven `Option`) → capítulo de enums/errores. Copia y movimiento, `clone()` → capítulo de propiedad. Límite de tamaño, pila y `Vec` → capítulos de colecciones y punteros. Slices `&arr[1..4]` → capítulo de propiedad/textos. Anidadas, rest pattern, comparaciones, `contains`, `into` → Referencia rápida (hecho).
+- La tabla de los enteros (tipo, bytes, desde, hasta) se unió con la figura de los casilleros. `i128` y `u128` → Referencia rápida (hecho).

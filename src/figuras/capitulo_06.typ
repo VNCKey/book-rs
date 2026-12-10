@@ -2,17 +2,29 @@
 #import "/src/config/tema.typ": *
 #import "kit.typ": *
 
+// El estilo de los casilleros del capítulo de variables: azul muy claro con borde fino,
+// y el nombre en una etiqueta blanca con borde naranja
+#let _borde-dato = 1pt + kit-dato
+#let _fondo-dato = kit-dato.lighten(85%)
+#let _nombre-tipo(t) = box(fill: white, radius: 1.5pt, inset: (x: 4pt, y: 3pt), stroke: 0.9pt + kit-importante,
+  codigo(t, tam: 9pt, color: kit-importante.darken(10%)))
+#let _bytes(n) = stack(dir: ltr, spacing: 3pt, ..range(n).map(_ =>
+  box(width: 0.52cm, height: 0.52cm, radius: 2pt, fill: _fondo-dato, stroke: _borde-dato)))
+
 // Un tipo es el tamaño del casillero: u8 = 1 byte … u64 = 8 bytes
-#let tamanos = figure(kind: image,
-  caption: [Cada tipo ocupa un número fijo de casilleros (bytes). Más casilleros, números más grandes.],
-  grid(columns: (auto, auto, auto), column-gutter: 12pt, row-gutter: 7pt, align: (right + horizon, left + horizon, left + horizon),
-    ..(("u8", 1, [1 byte: hasta 255]),
-       ("u16", 2, [2 bytes: hasta 65 535]),
-       ("u32", 4, [4 bytes: hasta unos 4 mil millones]),
-       ("u64", 8, [8 bytes: un número de 20 cifras])).map(((t, n, idea)) => (
-      codigo(t, tam: 10.5pt, color: kit-importante),
-      stack(dir: ltr, spacing: 2.5pt, ..range(n).map(_ => casillero("", tono: kit-dato.lighten(35%), ancho: 0.5cm))),
-      etiqueta(idea, tam: 9.5pt),
+#let tamanos = figure(
+  supplement: [Tabla],
+  caption: [Los enteros de Rust. No hace falta memorizarla: vuelve aquí cuando dudes.],
+  table(
+    columns: (auto, auto, 1fr, 1fr),
+    align: left + horizon,
+    [Tipo], [Memoria (#box(baseline: 1pt, width: 0.28cm, height: 0.28cm, radius: 1.5pt, fill: _fondo-dato, stroke: _borde-dato) = 1 byte)],
+    [Solo positivos (u)], [Positivos y negativos (i)],
+    ..((8, [0 a 255], [−128 a 127]),
+       (16, [0 a 65 535], [−32 768 a 32 767]),
+       (32, [0 a unos 4 mil millones], [unos ±2 mil millones]),
+       (64, [hasta 20 cifras], [hasta 19 cifras])).map(((bits, u, i)) => (
+      [#_nombre-tipo("u" + str(bits))#h(4pt)#_nombre-tipo("i" + str(bits))], _bytes(calc.quo(bits, 8)), u, i,
     )).flatten(),
   ))
 
@@ -37,12 +49,26 @@
 }
 
 // u8 e i8: el mismo tamaño, repartido distinto
-#let reglas-enteros = figure(kind: image,
-  caption: [`u8` e `i8` ocupan un byte y guardan 256 valores. `i8` usa la mitad para los negativos.],
-  grid(columns: (auto, 9.5cm), column-gutter: 10pt, row-gutter: 6pt, align: (right + top, left),
-    codigo("u8", tam: 10.5pt, color: kit-importante), regla("0", "255", color: kit-dato),
-    codigo("i8", tam: 10.5pt, color: kit-importante), regla("−128", "127", color: kit-dato, marcas: ((0.5, "0"),)),
-  ))
+#let reglas-enteros = {
+  let num(t) = codigo(t, tam: 9.5pt, color: kit-dato.darken(25%))
+  // una regla: la barra con su borde y, debajo, los números en su sitio
+  let barra(inicio, fin, negativos: false) = box(width: 9cm, {
+    box(width: 100%, height: 11pt, radius: 5.5pt, clip: true, fill: _fondo-dato, stroke: _borde-dato,
+      if negativos { place(left, box(width: 50%, height: 100%, fill: oro.lighten(70%), stroke: (right: _borde-dato))) })
+    v(3pt, weak: true)
+    box(width: 100%, height: 9pt, {
+      place(left, num(inicio))
+      place(right, num(fin))
+      if negativos { place(center, num("0")) }
+    })
+  })
+  figure(kind: image,
+    caption: [`u8` e `i8` ocupan lo mismo y guardan 256 valores. `i8` usa la mitad para los negativos.],
+    grid(columns: 2, column-gutter: 12pt, row-gutter: 8pt, align: (right + top, left + top),
+      _nombre-tipo("u8"), barra("0", "255"),
+      _nombre-tipo("i8"), barra("−128", "127", negativos: true),
+    ))
+}
 
 // Desbordamiento: un u8 que ya vale 255 no tiene sitio para 256
 #let desborde = figure(kind: image,
@@ -64,9 +90,9 @@
   grid(columns: (auto, auto, auto), column-gutter: 12pt, row-gutter: 7pt, align: (right + horizon, left + horizon, left + horizon),
     ..(("f32", 4, [4 bytes: unas 7 cifras exactas]),
        ("f64", 8, [8 bytes: unas 15 cifras exactas (el que Rust elige solo)])).map(((t, n, idea)) => (
-      codigo(t, tam: 10.5pt, color: kit-importante),
-      stack(dir: ltr, spacing: 2.5pt, ..range(n).map(_ => casillero("", tono: kit-dato.lighten(35%), ancho: 0.5cm))),
-      etiqueta(idea, tam: 9.5pt),
+      _nombre-tipo(t),
+      _bytes(n),
+      etiqueta(idea, tam: 10pt, color: rust-dark),
     )).flatten(),
   ))
 
