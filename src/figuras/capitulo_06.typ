@@ -187,33 +187,29 @@
     }))
 }
 
-// Tupla frente a array: compartimentos de tipos distintos frente a una fila de iguales.
-// Encima de cada casillero, cómo se lee: .0 en la tupla, [0] en el array.
+// Tupla frente a array: casilleros de tipos distintos (cada uno con su tipo) frente a una fila
+// de iguales (un solo tipo para todos)
 #let tupla-y-array = {
-  let colores = (kit-dato, kit-importante, kit-bien)
-  let columna(arriba, valor, tono, abajo, ancho: 0.95cm) = stack(spacing: 4pt,
-    align(center, codigo(arriba, tam: 8.5pt, color: kit-contexto)),
-    casillero(valor, tono: tono, ancho: ancho, alto: 0.7cm),
-    align(center, etiqueta(abajo, tam: 8.5pt)))
-  let lado(titulo, ejemplo, cuerpo, nota) = align(center, stack(spacing: 7pt,
-    [#text(10.5pt, weight: "bold", fill: rust-dark, titulo) #h(4pt) #codigo(ejemplo, tam: 9pt, color: kit-contexto)],
-    cuerpo,
-    etiqueta(nota, tam: 9pt)))
+  let ancho = 1.3cm
+  let celda(v, fondo, borde) = box(width: ancho, height: 0.8cm, radius: 3pt, fill: fondo, stroke: 1pt + borde,
+    align(center + horizon, text(10.5pt, font: kit-mono, weight: "bold", v)))
+  let dato(v) = celda(v, _fondo-dato, kit-dato)
+  let lado(titulo, nombre, celdas, tipos) = grid(columns: 1, align: center, row-gutter: 8pt,
+    [#text(12pt, weight: "bold", titulo) #h(3pt) #codigo(nombre, color: kit-contexto)],
+    stack(dir: ltr, spacing: 4pt, ..celdas),
+    tipos)
+  let tipo(t) = codigo(t, color: kit-importante.darken(10%))
   figure(kind: image,
-    caption: [Una tupla junta valores de tipos distintos; un array, una fila de valores del mismo tipo. Encima, cómo se lee cada uno.],
-    grid(columns: 3, column-gutter: 0.9cm, align: bottom,
-      lado([Tupla], "(25, 'A', true)",
-        stack(dir: ltr, spacing: 3pt,
-          columna(".0", "25", kit-dato, [`i32`]),
-          columna(".1", "'A'", kit-importante, [`char`]),
-          columna(".2", "true", kit-bien, [`bool`])),
-        [tipos distintos]),
-      line(angle: 90deg, length: 2.2cm, stroke: 0.6pt + luma(200)),
-      lado([Array], "[7, 9, 10, 8]",
-        stack(dir: ltr, spacing: 3pt,
-          ..(("[0]", "7"), ("[1]", "9"), ("[2]", "10"), ("[3]", "8")).map(((i, v)) =>
-            columna(i, v, kit-dato, [`i32`], ancho: 0.8cm))),
-        [todos del mismo tipo]),
+    caption: [En una tupla, cada valor puede tener su propio tipo. En un array, todos tienen el mismo.],
+    grid(columns: 2, column-gutter: 1.6cm, align: top,
+      lado([Tupla], "jugador",
+        (dato("25"), celda("'A'", oro.lighten(70%), oro-oscuro), celda("true", kit-gris, kit-contexto)),
+        stack(dir: ltr, spacing: 4pt, ..("i32", "char", "bool").map(t => box(width: ancho, align(center, tipo(t)))))),
+      lado([Array], "notas",
+        ("7", "9", "10", "8").map(dato),
+        stack(spacing: 4pt,
+          box(width: 4 * ancho + 12pt, height: 5pt, stroke: (left: 1pt + kit-contexto, right: 1pt + kit-contexto, bottom: 1pt + kit-contexto)),
+          align(center, tipo("i32")))),
     ))
 }
 
