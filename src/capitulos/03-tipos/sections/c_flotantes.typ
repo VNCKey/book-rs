@@ -4,22 +4,20 @@
 
 == Números con decimales
 
-Para un precio, una temperatura o una distancia necesitas decimales. En Rust se llaman números de _punto flotante_ (en inglés, _float_), y por eso su nombre empieza por `f`. Ojo: Rust usa punto, no coma: se escribe `3.14`, no `3,14`.
+Entre enteros, ```rs 7 / 2``` da `3`. Para que dé `3.5`, usa números con decimales: ```rs 7.0 / 2.0```. En programación se llaman _floating point_ (punto flotante), y por eso su tipo empieza por `f`. Se escriben con punto, no con coma.
 
 #tamanos-decimales
 
 ```rust
-let precio = 19.99;         // f64: el que Rust elige solo
+let altura = 1.75;          // f64: el que Rust elige solo
 let gravedad: f32 = 9.8;    // f32, si quieres ahorrar espacio
-let altura = 1.75f32;       // también con sufijo, como los enteros
+let peso = 68.5f32;         // también con sufijo, como los enteros
 ```
 
 Usa `f64` salvo que tengas un motivo para ahorrar memoria.
 
-Los decimales y los enteros no se mezclan: `2.5 + 1` no compila. Si quieres sumar un uno, escríbelo como decimal: `2.5 + 1.0`.
-
 #error-comun[
-  `cannot add an integer to a float`: no se puede sumar un entero a un decimal. Escribe el entero con punto: `1.0` en lugar de `1`.
+  `cannot add an integer to a float`: Rust no mezcla enteros y decimales: `2.5 + 1` no compila. Escribe `2.5 + 1.0`.
 ]
 
 === Decimales que no son exactos
@@ -32,7 +30,7 @@ println!("{}", 0.1 + 0.2);
 
 #salida("0.30000000000000004")
 
-No es un error de Rust. La computadora guarda los decimales en binario, y algunos, como 0,1, no se pueden escribir exactos en binario, igual que un tercio en decimal es 0,3333… sin fin. Pasa en todos los lenguajes.
+No es un error de Rust. Un tercio nunca se termina de escribir: `0.3333…`. A la computadora le pasa lo mismo con `0.1`, porque solo usa ceros y unos: guarda un número muy cercano. Pasa en casi todos los lenguajes.
 
 Para casi todo da igual, pero no para el dinero: ahí, cuenta en céntimos con enteros. Guarda `1999` en lugar de `19.99`.
 
