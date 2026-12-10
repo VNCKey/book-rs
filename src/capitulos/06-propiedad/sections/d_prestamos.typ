@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_09.typ": prestamo, reglas-prestamo, desreferencia
+#import "/src/figuras/capitulo_09.typ": prestamo, prestar-a-funcion, reglas-prestamo, desreferencia
 
 == Prestar: las referencias
 
@@ -14,7 +14,7 @@ println!("{} y {}", nombre, texto);   // los dos sirven
 
 #salida("Ana y Ana")
 
-Compáralo con mover: después de `let otro = nombre;`, `nombre` ya no servía. Con `let texto = &nombre;` *los dos sirven*, porque `nombre` no ha dado nada: solo lo ha prestado.
+Al mover, `nombre` dejaba de servir. Al prestar, *los dos sirven*, porque `nombre` no ha dado nada: solo lo ha prestado.
 
 #prestamo
 
@@ -32,13 +32,15 @@ fn longitud(texto: &String) -> usize {
 fn main() {
     let nombre = String::from("Ana");
     let largo = longitud(&nombre);   // presta nombre; no lo mueve
-    println!("{} tiene {} letras", nombre, largo);   // nombre sigue siendo tuyo
+    println!("{} tiene {} letras", nombre, largo);  // sigue siendo tuyo
 }
 ```
 
 #salida("Ana tiene 3 letras")
 
-Es lo mismo de antes: dentro de `longitud`, el parámetro `texto` guarda la dirección de `nombre`, como en la figura. La función solo *mira* el texto. Cuando termina, el préstamo se acaba y `nombre` sigue intacto.
+#prestar-a-funcion
+
+La función solo *mira* el texto. Cuando termina, el préstamo se acaba y `nombre` sigue intacto. Un aviso: `len()` cuenta _bytes_, y las letras con tilde o la `ñ` ocupan dos, así que «José» daría 5.
 
 === `&str`: un texto prestado
 
@@ -104,20 +106,18 @@ Piensa en un documento compartido: muchas personas pueden *leerlo* a la vez sin 
 - O *uno solo* `&mut`.
 - Nunca las dos cosas al mismo tiempo.
 
-Un préstamo dura hasta la última línea en la que se usa. Por eso esto sí funciona: cuando llega `&mut`, los dos `&` ya no se usan más.
+Un préstamo dura hasta la última línea en la que se usa. Por eso esto sí funciona: cuando empieza el `&mut` (en morado), los dos `&` (en azul) ya no se usan más.
 
-```rust
-let mut doc = String::from("Hola");
-let lector1 = &doc;
-let lector2 = &doc;
-println!("{} {}", lector1, lector2);   // última vez que se usan
-
-let editor = &mut doc;         // ahora sí: no queda ningún & activo
-editor.push_str("?");
-```
+#resaltado("let mut doc = String::from(\"Hola\");\nlet lector1 = &doc;\nlet lector2 = &doc;\nprintln!(\"{} {}\", lector1, lector2);   // última vez que se usan\nlet editor = &mut doc;   // ahora sí: no queda ningún & activo\neditor.push_str(\"?\");", (
+  (line: 2, start: 5, end: 18, fill: rgb("#3d8ed9")),
+  (line: 3, start: 5, end: 18, fill: rgb("#3d8ed9")),
+  (line: 4, start: 19, end: 34, fill: rgb("#3d8ed9")),
+  (line: 5, start: 5, end: 21, fill: rgb("#d742f5")),
+  (line: 6, start: 1, end: 6, fill: rgb("#d742f5")),
+))
 
 #error-comun[
-  `cannot borrow as mutable because it is also borrowed as immutable` (o `more than once at a time`): hay un préstamo activo que choca con otro. Usa el primero hasta el final antes de crear el segundo, o crea el segundo en otro bloque.
+  #raw("cannot borrow `doc` as mutable"): hay otro préstamo que todavía se usa. Termina de usar el primero antes de crear el segundo.
 ]
 
-Y una última regla, la más lógica: un préstamo nunca puede durar más que su dueño. Si el dueño termina, la flecha apuntaría a la nada, y Rust no compila (`does not live long enough`). Esa regla tiene su propio capítulo, el de los _lifetimes_.
+Y una última regla: un préstamo no puede durar más que su dueño, porque apuntaría a la nada. El error es `does not live long enough`, y tiene su propio capítulo, el de los _lifetimes_.

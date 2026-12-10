@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_09.typ": copiar, mover, clonar
+#import "/src/figuras/capitulo_09.typ": copiar, mover, clonar, mover-a-funcion
 
 == El dueño: las reglas de la propiedad
 
@@ -36,7 +36,7 @@ println!("{}", nombre);     // error: nombre ya no tiene nada
 #mover
 
 #error-comun[
-  `` borrow of moved value: `nombre` ``: usaste una variable después de mover su valor. Rust te dice dónde se movió (`value moved here`) y te sugiere una salida: `.clone()`.
+  #raw("borrow of moved value: `nombre`"): usaste una variable después de mover su valor. Rust te dice dónde se movió (`value moved here`) y te sugiere una salida: `.clone()`.
 ]
 
 === Copiar: lo que viste hasta ahora
@@ -82,5 +82,7 @@ fn main() {
     println!("{}", nombre);     // error: borrow of moved value
 }
 ```
+
+#mover-a-funcion
 
 Clonar cada vez sería caro, y devolver el texto al final de cada función, incómodo. Para esto existen los préstamos.

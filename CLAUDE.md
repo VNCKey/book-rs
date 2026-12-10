@@ -24,7 +24,7 @@ Autor: VNCKey. Escribe de forma informal y con erratas: interpreta la intención
 ## Pendiente
 - Capítulos 6 a 21 migrados *fielmente* desde `archivo/` (sin recortar; el autor decide qué reducir, capítulo por capítulo). La conclusión (cap. 22) es nueva: la antigua estaba vacía. Falta revisión del autor. Ejemplos: `python3 scripts/probar-ejemplos.py src/capitulos/*/sections/*.typ` (muchos fallan por ser fragmentos o errores a propósito).
 - "Sobre el autor" con texto de relleno. Prólogo quitado por ahora; quizá se añada después (lo escribe otra persona).
-- **Revisión con el autor, página a página (dic. 2026)**: caps. 1 a 7 revisados y aprobados (hasta «Control de flujo», pág. 56). Sigue el cap. 8 «Funciones» (pág. 57). Cada capítulo revisado termina con el camino de Ferris.
+- **Revisión con el autor, página a página (dic. 2026)**: caps. 1 a 9 revisados y aprobados (hasta «Propiedad y préstamos», pág. 70). Sigue el cap. 10 «Colecciones» (pág. 71). Cada capítulo revisado termina con el camino de Ferris.
 - Capítulos 4 a 7 reescritos con los componentes; ejemplos de Rust probados con `rustc`, comandos de Windows sin probar. Falta revisión del autor.
 - Prefacio ya corregido; conservar la voz del autor.
 - "Sobre la portada" describe las figuras de la portada: actualizar si cambian.

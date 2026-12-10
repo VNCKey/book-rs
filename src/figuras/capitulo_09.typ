@@ -20,10 +20,10 @@
   draw.content((x + w / 2, y + h / 2), codigo(t, tam: tam, color: tinta))
 }
 
-// Un valor dentro de un casillero azul relleno (como los del kit)
+// Un valor dentro de un casillero azul claro con borde
 #let valor(x, y, t, w: 0.55) = {
-  draw.rect((x, y), (x + w, y + 0.44), fill: kit-dato, stroke: none, radius: 0.05)
-  draw.content((x + w / 2, y + 0.22), text(9.5pt, font: kit-mono, weight: "bold", fill: white, t))
+  draw.rect((x, y), (x + w, y + 0.44), fill: kit-dato.lighten(75%), stroke: 0.9pt + kit-dato, radius: 0.05)
+  draw.content((x + w / 2, y + 0.22), text(9.5pt, font: kit-mono, weight: "bold", fill: rust-dark, t))
 }
 
 // Zona de memoria: su título centrado arriba, con una línea fina debajo
@@ -87,45 +87,46 @@
 // (la misma analogía que las reglas del préstamo, al final del capítulo)
 #let emoji(e, tam: 24pt) = text(tam, font: "Noto Color Emoji", e)
 #let idea-propiedad = figure(kind: image,
-  caption: [Como un documento compartido. Propiedad: el documento tiene una sola dueña, Ana; si Ana se va, el documento se borra con ella. Préstamo: Ana le comparte el documento a Luis; Luis lo lee, pero sigue siendo de Ana.],
+  caption: [A la izquierda, Ana es la dueña: si se va, el documento se borra. A la derecha, se lo presta a Luis: él lo lee, pero sigue siendo de Ana.],
   canvas(length: 1cm, {
     // Ownership
-    zona(0, 0, 6.2, 4.2, [Ownership], kit-importante.lighten(90%))
+    zona(0, -0.3, 6.2, 4.2, [Ownership], fondo-pila)
     draw.content((1.0, 2.75), emoji("👩"))
-    draw.content((1.0, 2.05), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
+    draw.content((1.0, 1.95), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
     flecha-c((1.6, 2.75), (4.25, 2.75), kit-importante)
     draw.content((2.92, 3.02), etiqueta([owner], color: kit-importante, tam: 8pt))
     draw.content((5.0, 2.75), emoji("📄"))
-    draw.content((5.0, 2.05), codigo("doc", tam: 8.5pt))
+    draw.content((5.0, 1.95), codigo("doc", tam: 8.5pt))
     draw.line((0.4, 1.65), (5.8, 1.65), stroke: (paint: luma(205), thickness: 0.6pt, dash: "dashed"))
     draw.content((1.0, 0.85), emoji("👋", tam: 20pt))
-    draw.content((1.0, 0.2), etiqueta([Ana se va], tam: 8pt))
+    draw.content((1.0, 0), etiqueta([Ana se va], tam: 8pt))
     flecha-c((1.6, 0.85), (4.25, 0.85), kit-contexto)
     // el mismo documento, borroso: ya no está
     draw.content((5.0, 0.85), emoji("📄", tam: 20pt))
-    draw.circle((5.0, 0.85), radius: 0.48, fill: kit-importante.lighten(90%).transparentize(25%),
+    draw.circle((5.0, 0.85), radius: 0.48, fill: fondo-pila.transparentize(25%),
       stroke: (paint: luma(160), thickness: 0.7pt, dash: "dashed"))
-    draw.content((5.0, 0.2), etiqueta([el doc se borra], tam: 8pt))
+    draw.content((5.0, 0), etiqueta([el doc se borra], tam: 8pt))
     // Borrowing
     let bx = 6.8
-    zona(bx, 0, bx + 6.2, 4.2, [Borrowing], kit-dato.lighten(90%))
+    zona(bx, -0.3, bx + 6.2, 4.2, [Borrowing], kit-dato.lighten(90%))
     draw.content((bx + 1.0, 2.75), emoji("👩"))
-    draw.content((bx + 1.0, 2.05), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
+    draw.content((bx + 1.0, 1.95), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
     flecha-c((bx + 1.6, 2.75), (bx + 4.25, 2.75), kit-importante)
     draw.content((bx + 2.92, 3.02), etiqueta([owner], color: kit-importante, tam: 8pt))
     draw.content((bx + 5.0, 2.75), emoji("📄"))
-    draw.content((bx + 5.0, 2.05), codigo("doc", tam: 8.5pt))
+    draw.content((bx + 5.0, 1.95), codigo("doc", tam: 8.5pt))
     draw.content((bx + 1.0, 0.85), emoji("👨"))
-    draw.content((bx + 1.0, 0.2), etiqueta([Luis lo lee], color: rust-dark, tam: 8.5pt))
-    flecha-c((bx + 1.6, 0.95), (bx + 4.45, 1.85), kit-dato)
+    draw.content((bx + 1.0, 0), etiqueta([Luis lo lee], color: rust-dark, tam: 8.5pt))
+    flecha-c((bx + 1.6, 0.95), (bx + 4.4, 2.1), kit-dato)
     draw.content((bx + 3.25, 0.95), codigo("&doc", tam: 8.5pt, color: kit-dato))
     draw.content((bx + 3.25, 0.6), etiqueta([borrow], color: kit-dato, tam: 8pt))
     draw.content((bx + 5.2, 0.85), align(center, etiqueta([sigue siendo\ de Ana], tam: 8pt)))
   }))
 
 // Las dos zonas: el stack en tres fotos (antes, push, pop); el heap guarda donde haya hueco
+#let nuevo = oro-oscuro.darken(15%)
 #let dos-zonas = figure(kind: image,
-  caption: [El stack es una pila de platos: lo nuevo entra arriba (_push_) y lo que sale es siempre lo de arriba (_pop_). El heap guarda datos de cualquier tamaño donde haya sitio: para algo nuevo hay que buscar un hueco libre.],
+  caption: [En el stack todo entra (_push_) y sale (_pop_) por arriba. En el heap, cada dato nuevo busca un hueco libre.],
   canvas(length: 1.1cm, {
     zona(0, 0, 6.5, 4.0, [Stack], fondo-pila)
     // tres fotos de la misma pila
@@ -141,10 +142,10 @@
     let base = ("i32", "f64", "bool")
     let xs = (0.4, 2.6, 4.8)
     for x in xs { for (k, t) in base.enumerate() { plato(x, k, t) } }
-    plato(xs.at(1), 3, "char", color: kit-importante)
+    plato(xs.at(1), 3, "char", color: nuevo)
     hueco(xs.at(2), 3)
     // flechas entre fotos, con lo que pasa
-    for (n, (a, b, t, c)) in ((xs.at(0) + 1.4, xs.at(1) - 0.1, [push], kit-importante), (xs.at(1) + 1.4, xs.at(2) - 0.1, [pop], kit-contexto)).enumerate() {
+    for (n, (a, b, t, c)) in ((xs.at(0) + 1.4, xs.at(1) - 0.1, [push], nuevo), (xs.at(1) + 1.4, xs.at(2) - 0.1, [pop], kit-contexto)).enumerate() {
       flecha-c((a, 1.4), (b, 1.4), c)
       draw.content(((a + b) / 2, 1.68), etiqueta(t, color: c, tam: 8pt))
     }
@@ -164,7 +165,7 @@
       for (c, lleno) in fila.enumerate() {
         let x = hx + c * 0.65
         if lleno {
-          draw.rect((x, y), (x + 0.55, y + 0.55), fill: kit-dato, stroke: none, radius: 0.05)
+          draw.rect((x, y), (x + 0.55, y + 0.55), fill: kit-dato.lighten(65%), stroke: 0.9pt + kit-dato, radius: 0.05)
         } else {
           draw.rect((x, y), (x + 0.55, y + 0.55), fill: white, stroke: (paint: luma(185), thickness: 0.6pt, dash: "dashed"), radius: 0.05)
         }
@@ -173,17 +174,17 @@
     // un dato nuevo busca un hueco de su tamaño
     for c in range(2, 5) {
       let x = hx + c * 0.65
-      draw.rect((x, 2.8), (x + 0.55, 3.3), fill: kit-importante, stroke: none, radius: 0.05)
+      draw.rect((x, 2.8), (x + 0.55, 3.3), fill: oro.lighten(60%), stroke: 0.9pt + nuevo, radius: 0.05)
     }
-    draw.rect((hx + 2 * 0.65 - 0.07, 1.63), (hx + 4 * 0.65 + 0.62, 2.32), stroke: (paint: kit-importante, thickness: 0.9pt, dash: "dashed"), radius: 0.08)
+    draw.rect((hx + 2 * 0.65 - 0.07, 1.63), (hx + 4 * 0.65 + 0.62, 2.32), stroke: (paint: nuevo, thickness: 0.9pt, dash: "dashed"), radius: 0.08)
     let cx = hx + 2 * 0.65 + (2 * 0.65 + 0.55) / 2
-    flecha-c((cx, 2.75), (cx, 2.4), kit-importante)
-    draw.content((cx + 0.15, 2.58), anchor: "west", etiqueta([busca un hueco], color: kit-importante, tam: 8pt))
+    flecha-c((cx, 2.75), (cx, 2.4), nuevo)
+    draw.content((cx + 0.15, 2.58), anchor: "west", etiqueta([busca un hueco], color: rust-dark, tam: 8pt))
   }))
 
 // Stack y heap: un i32 cabe entero en el stack; un String deja allí su ficha y las letras van al heap.
 #let pila-y-heap = figure(kind: image,
-  caption: [`edad` cabe entera en el stack. `nombre` guarda en el stack una ficha: `ptr` es la dirección de la primera letra (`0x5a10`), `len` cuántas letras siguen desde ahí (la llave) y `cap` cuánto cabe. Las letras van al heap.],
+  caption: [`edad` cabe entera en el stack. De `nombre`, el stack guarda la ficha y el heap, las letras.],
   canvas(length: 1.35cm, {
     zona(0, 0, 4.1, 3.6, [Stack], fondo-pila)
     zona(5.1, 0, 8.4, 3.6, [Heap], fondo-heap)
@@ -209,7 +210,7 @@
     draw.content((x + 0.325, 0.55), text(6.5pt, font: kit-mono, fill: kit-contexto, dir))
   }
   figure(kind: image,
-    caption: [`let copia = edad;` copia el número: cada variable tiene su propio `25`, en su propio sitio del stack. Las dos sirven.],
+    caption: [Cada variable tiene su propio `25`, en su propio sitio del stack. Las dos sirven.],
     grid(columns: 1, row-gutter: 7pt, align: center,
       pildora(true, [Con un `i32`: copiar]),
       canvas(length: 1.2cm, {
@@ -244,7 +245,7 @@
   }
 })
 #let mover = figure(kind: image,
-  caption: [`let otro = nombre;` con un `String`. Si Rust copiara la ficha, las dos apuntarían a las mismas letras y, al terminar, las borraría dos veces. Por eso la *mueve*: `otro` es el nuevo dueño y `nombre` ya no se puede usar.],
+  caption: [Con dos dueños, las letras se borrarían dos veces. Por eso Rust *mueve*: ahora el dueño es `otro`.],
   grid(columns: 1, row-gutter: 7pt, align: center,
     pildora(false, [Si Rust copiara la ficha]),
     foto-mover(false),
@@ -255,7 +256,7 @@
 
 // Clonar: cada ficha apunta a su propia copia de las letras
 #let clonar = figure(kind: image,
-  caption: [`let otro = nombre.clone();` copia también las letras: hay dos `Ana` en el heap, cada una con su dueño. Las dos variables sirven.],
+  caption: [`.clone()` copia también las letras: hay dos `Ana` en el heap, cada una con su dueño.],
   grid(columns: 1, row-gutter: 7pt, align: center,
     pildora(true, [Con `.clone()`: dos copias]),
     canvas(length: 1.15cm, {
@@ -283,7 +284,7 @@
 // El mismo marco azul en la etiqueta 0x7f20 de la ficha y en el valor de texto: es el mismo número.
 #let prestamo = {
   figure(kind: image,
-    caption: [`let texto = &nombre;`: `texto` es un préstamo (_borrow_): guarda `0x7f20`, la dirección de la ficha de `nombre`, y apunta a ella. No se lleva las letras: el dueño (_owner_) sigue siendo `nombre`.],
+    caption: [`texto` solo guarda la dirección de `nombre` (`0x7f20`). El dueño de las letras sigue siendo `nombre`.],
     canvas(length: 1.15cm, {
       zona(0, 0, 4.4, 4.6, [Stack], fondo-pila)
       zona(5.0, 0, 8.8, 4.6, [Heap], fondo-heap)
@@ -337,6 +338,53 @@
       foto("10", false), foto("11", true),
     ))
 }
+
+// main y una función, cada una en su cuadro de puntos (mismo dibujo que `ida-y-vuelta`, cap. 8)
+#let _casilla(t, estado: "dato") = {
+  let gris = estado == "fin"
+  box(width: 3.3cm, height: 0.8cm, radius: 3pt,
+    fill: if estado == "dato" { kit-dato.lighten(85%) } else { white },
+    stroke: (paint: if gris { luma(165) } else { kit-dato }, thickness: 1pt, dash: if estado == "dato" { none } else { "dashed" }),
+    align(center + horizon, if gris { etiqueta(t, color: luma(120), tam: 9.5pt) } else { t }))
+}
+#let _camino(a, b, prestado: false) = draw.line(a, b,
+  stroke: (paint: kit-dato, thickness: 2pt, dash: if prestado { "dashed" } else { none }), mark: (end: ">", fill: kit-dato, size: 0.2, stroke: (dash: none)))
+#let _dos-funciones(otra, pie, dibujo) = figure(kind: image, caption: pie, canvas(length: 1cm, {
+  for (x, t) in ((-2, "main"), (5, otra)) {
+    draw.rect((x, -0.75), (x + 4, 3.15), radius: 0.12, stroke: (paint: luma(130), thickness: 0.9pt, dash: "dotted"))
+    draw.content((x + 2, 2.8), text(weight: "bold", codigo(t, tam: 10.5pt)))
+  }
+  dibujo
+}))
+#let _dice(t) = etiqueta(t, color: rust-dark, tam: 9.5pt)
+
+// Pasar un String a una función: el texto se va y no vuelve.
+#let mover-a-funcion = _dos-funciones("mostrar",
+  [El texto se va a `mostrar` y no vuelve: se borra allí. Por eso `nombre` ya no sirve.], {
+  draw.content((0, 1.9), _casilla(codigo("nombre = \"Ana\"")))
+  _camino((1.7, 1.9), (5.3, 1.9))
+  draw.content((3.5, 2.02), anchor: "south", _dice[se mueve])
+  draw.content((7, 1.9), _casilla(codigo("texto = \"Ana\"")))
+  _camino((6, 1.45), (6, 0.45))
+  draw.content((6.2, 0.97), anchor: "west", _dice[termina])
+  draw.content((7, 0), _casilla([se borra], estado: "fin"))
+  draw.content((0, 0), _casilla([#codigo("nombre", color: luma(120)) ya no sirve], estado: "fin"))
+})
+
+// Prestar un String a una función: va la dirección, no el texto; vuelve el resultado.
+#let prestar-a-funcion = _dos-funciones("longitud",
+  [A `longitud` solo va un préstamo (línea discontinua). El texto no sale de `main`.], {
+  draw.content((0, 1.9), _casilla(codigo("nombre = \"Ana\"")))
+  _camino((1.7, 1.9), (5.3, 1.9), prestado: true)
+  draw.content((3.5, 2.02), anchor: "south", _dice[lo presta])
+  draw.content((7, 1.9), _casilla(codigo("texto = &nombre"), estado: "prestado"))
+  _camino((6, 1.45), (6, 0.45))
+  draw.content((6.2, 0.97), anchor: "west", codigo("texto.len()"))
+  draw.content((7, 0), _casilla(codigo("3")))
+  _camino((5.3, 0), (1.7, 0))
+  draw.content((3.5, 0.12), anchor: "south", _dice[vuelve el *3*])
+  draw.content((0, 0), _casilla(codigo("largo = 3")))
+})
 
 // Las reglas del préstamo: muchos para leer, o uno para cambiar, pero no las dos cosas.
 // Mismo estilo que la figura del préstamo: el dueño con marco continuo y su pestaña owner;
