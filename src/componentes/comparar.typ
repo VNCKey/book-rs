@@ -1,13 +1,16 @@
-// Dos fragmentos de código lado a lado: el que funciona y el que no compila
+// Dos fragmentos de código lado a lado: el que compila y el que no.
+// La marca va en la barra de cada bloque: ✓ en verde si compila, ✗ en rojo si no.
 #import "/src/config/tema.typ": *
+#import "marco.typ": estado-actual
 
 #let comparar(bien, mal) = {
-  let col(etiqueta, color, codigo) = block(breakable: false, {
-    block(below: 0.5em, text(8.5pt, weight: "bold", fill: color, tracking: 1.5pt, upper(etiqueta)))
+  let col(estado, codigo) = block(breakable: false, {
+    estado-actual.update(estado)
     raw(codigo, lang: "rust", block: true)
+    estado-actual.update(none)
   })
   grid(columns: (1fr, 1fr), column-gutter: 12pt,
-    col("Funciona", rgb("#2E7D5B"), bien),
-    col("No compila", rust-orange, mal),
+    col(true, bien),
+    col(false, mal),
   )
 }

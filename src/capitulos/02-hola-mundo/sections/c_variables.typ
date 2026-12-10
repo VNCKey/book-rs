@@ -203,13 +203,13 @@ fn main() {
 }
 ```]
 
-Al ejecutarlo verás:
-
-#salida("Principal: numero = 5\nDentro del bloque: numero = 20\nFuera del bloque: numero = 5")
-
 Dentro del bloque hay otro `numero` que vale 20. Al cerrar la llave, ese desaparece y vuelve a verse el original. Así puedes reutilizar nombres sin conflictos y Rust libera la memoria en el momento justo.
 
 #alcance
+
+Al ejecutarlo verás esos mismos tres números:
+
+#salida("Principal: numero = 5\nDentro del bloque: numero = 20\nFuera del bloque: numero = 5")
 
 == Declaraciones y expresiones
 

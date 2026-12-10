@@ -87,36 +87,47 @@
   }),
 )
 
-// ── 3. alcance: tres fotos del programa de los bloques ───────────────────────
+// ── 3. alcance: un casillero largo y otro corto que lo tapa ─────────────────
+// De izquierda a derecha pasa el programa. El `numero` de main es UN solo casillero, que dura
+// de llave a llave; el del bloque es corto: solo existe entre las llaves de dentro y lo tapa
+// (la parte tapada, gris y discontinua, como en el shadowing).
 #let alcance = figure(
   kind: image,
-  caption: [El alcance (_scope_) en tres fotos. El `numero` de dentro tapa al de fuera solo entre las llaves; al cerrarlas, desaparece y vuelve a verse el original.],
-  canvas(length: 1cm, {
+  caption: [El primer `numero` dura de llave a llave. El del bloque solo existe entre las suyas, y mientras tanto tapa al otro (_shadowing_).],
+  scale(78%, reflow: true, canvas(length: 1cm, {
     import draw: *
-    let w = 4.5   // ancho de cada foto
-    let foto(x, titulo, pie, cuerpo) = {
-      rect((x, -0.95), (x + w, 2.95), radius: 0.12, fill: luma(250), stroke: 0.6pt + luma(220))
-      content((x + w / 2, 2.6), text(9pt, weight: "bold", fill: rust-dark, titulo))
-      content((x + w / 2, -0.55), text(8.5pt, fill: rust-mid, pie))
-      cuerpo
+    let ym = 0.6
+    // unas llaves como paredes, con su fondo
+    let llaves(x0, x1, mitad, fondo, color) = {
+      let (y0, y1) = (ym - mitad, ym + mitad)
+      rect((x0 + 0.28, y0), (x1 - 0.28, y1), radius: 0.25, fill: fondo, stroke: none)
+      for (x, s) in ((x0, 1), (x1, -1)) {
+        let xp = x + s * 0.28
+        merge-path(stroke: (paint: color, thickness: 1.3pt, cap: "round"), {
+          bezier((x + s * 0.6, y1), (xp, y1 - 0.4), (xp, y1))
+          line((xp, y1 - 0.4), (xp, ym + 0.35))
+          bezier((xp, ym + 0.35), (x, ym), (xp, ym))
+          bezier((x, ym), (xp, ym - 0.35), (xp, ym))
+          line((xp, ym - 0.35), (xp, y0 + 0.4))
+          bezier((xp, y0 + 0.4), (x + s * 0.6, y0), (xp, y0))
+        })
+      }
     }
-    // 1. antes del bloque
-    foto(0, [antes de `{`], [se ve el 5], {
-      _casillero(w / 2 - 0.85, 0.2, "numero", "5")
-    })
-    // 2. dentro del bloque: el 20 delante y el 5 detrás, tapado
-    let x2 = w + 0.5
-    foto(x2, [dentro de `{ }`], [se ve el 20; el 5, tapado], {
-      _casillero(x2 + 0.25, 0.2, "numero", "5", apagado: true, ancho: 1.5)
-      // el bloque: un marco naranja discontinuo alrededor del casillero nuevo
-      rect((x2 + 2.0, -0.1), (x2 + 4.25, 1.85), radius: 0.1, stroke: (paint: kit-importante, thickness: 0.8pt, dash: "dashed"))
-      content((x2 + 3.12, 2.12), codigo("{ }", tam: 8pt, color: kit-importante))
-      _casillero(x2 + 2.25, 0.2, "numero", "20", ancho: 1.75)
-    })
-    // 3. después del bloque: el 20 ya no existe
-    let x3 = 2 * (w + 0.5)
-    foto(x3, [después de `}`], [el 20 desapareció], {
-      _casillero(x3 + w / 2 - 0.85, 0.2, "numero", "5")
-    })
-  }),
+    // main
+    llaves(0, 13, 1.35, luma(248), rust-mid)
+    _casillero(0.9, 0.1, "numero", "", ancho: 11.2)
+    for x in (2.5, 10.5) {
+      content((x, ym), text(15pt, font: kit-mono, weight: "bold", fill: kit-dato.darken(15%), "5"))
+    }
+    // el bloque de dentro
+    llaves(4.1, 8.9, 1.02, oro.lighten(82%), kit-importante)
+    rect((4.5, 0.1), (8.5, 1.1), fill: luma(238), stroke: none)
+    for y in (0.1, 1.1) {
+      line((4.5, y), (8.5, y), stroke: (paint: luma(185), thickness: 1pt, dash: "dashed"))
+    }
+    // el 5 tapado, en gris, y el 20 delante con su sombra
+    content((5.1, ym), text(15pt, font: kit-mono, weight: "bold", fill: luma(165), "5"))
+    rect((5.66, -0.12), (8.0, 1.0), radius: 0.08, fill: luma(205), stroke: none)
+    _casillero(5.8, 0, "numero", "20", ancho: 2.3)
+  })),
 )
