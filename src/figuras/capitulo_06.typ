@@ -118,34 +118,30 @@
     )).flatten(),
   ))
 
-// Tablas de verdad de !, && y ||: verde = true, rojo = false
+// !, && y || con todos sus resultados: cada fila se lee como código, de izquierda a derecha
 #let tablas-verdad = {
-  let celda(v) = box(width: 1.15cm, height: 0.6cm, radius: 3pt,
+  let celda(v) = box(width: 1.25cm, height: 0.55cm, radius: 3pt,
     fill: if v { kit-bien.lighten(80%) } else { kit-error.lighten(85%) },
-    align(center + horizon, codigo(if v { "true" } else { "false" }, tam: 8.5pt,
+    align(center + horizon, codigo(if v { "true" } else { "false" }, tam: 9pt,
       color: if v { kit-bien.darken(10%) } else { kit-error })))
-  let cabeza(t) = align(center + horizon, codigo(t, tam: 8.5pt, color: kit-contexto))
-  // tabla 2×2: filas = lado izquierdo, columnas = lado derecho
-  let tabla(op, nombre, f) = stack(spacing: 5pt,
-    align(center, [#codigo(op, tam: 11pt, color: kit-importante) #etiqueta(nombre, tam: 9pt)]),
-    grid(columns: (auto, 1.15cm, 1.15cm), gutter: 3pt, align: horizon,
-      [], cabeza("true"), cabeza("false"),
-      cabeza("true"), celda(f(true, true)), celda(f(true, false)),
-      cabeza("false"), celda(f(false, true)), celda(f(false, false)),
-    ))
-  let no = stack(spacing: 5pt,
-    align(center, [#codigo("!", tam: 11pt, color: kit-importante) #etiqueta([«no»], tam: 9pt)]),
-    grid(columns: (auto, 1.15cm), gutter: 3pt, align: horizon,
-      [], hide(cabeza("true")), // cabecera invisible: mismo alto que las otras tablas
-      cabeza("!true"), celda(false),
-      cabeza("!false"), celda(true),
-    ))
+  let op(t) = text(weight: "bold", codigo(t, color: kit-importante))
+  // título centrado sobre su columna, raya y filas (cuenta, resultado)
+  let columna(simbolo, nombre, regla, ..filas) = grid(columns: 1, align: center, row-gutter: 6pt,
+    [#text(weight: "bold", codigo(simbolo, tam: 15pt, color: kit-importante)) #h(2pt) #text(11.5pt, weight: "bold", nombre)],
+    etiqueta(regla, tam: 9.5pt),
+    line(length: 100%, stroke: 0.6pt + luma(200)),
+    grid(columns: 3, column-gutter: 5pt, row-gutter: 5pt, align: (right + horizon, center + horizon, left + horizon),
+      ..filas.pos().map(((cuenta, v)) => (cuenta, flecha(largo: 0.5cm), celda(v))).flatten()),
+  )
+  let no(a) = ([#op("!")#codigo(repr(a))], not a)
+  let dos(simbolo, a, b, v) = ([#codigo(repr(a)) #op(simbolo) #codigo(repr(b))], v)
+  let casos = ((true, true), (true, false), (false, true), (false, false))
   figure(kind: image,
-    caption: [Verde es `true` y rojo es `false`. `&&` solo da verde si los dos lados lo son; `||`, si al menos uno lo es.],
-    grid(columns: 3, column-gutter: 1cm, align: top,
-      no,
-      tabla("&&", [«y»], (a, b) => a and b),
-      tabla("||", [«o»], (a, b) => a or b),
+    caption: [Los tres operadores y todos sus resultados.],
+    grid(columns: 3, column-gutter: 0.9cm, align: top,
+      columna("!", [«no»], [le da la vuelta], no(true), no(false)),
+      columna("&&", [«y»], [hacen falta los dos], ..casos.map(((a, b)) => dos("&&", a, b, a and b))),
+      columna("||", [«o»], [basta con uno], ..casos.map(((a, b)) => dos("||", a, b, a or b))),
     ))
 }
 

@@ -4,7 +4,7 @@
 
 == Verdadero o falso: `bool`
 
-Un `bool` (de _booleano_) solo tiene dos valores posibles: `true` (verdadero) o `false` (falso). Es como un interruptor: encendido o apagado. Sirve para que tu programa tome decisiones, como verás en el próximo capítulo.
+Un `bool` (de _boolean_, booleano) solo tiene dos valores posibles: `true` (verdadero) o `false` (falso). Es como un interruptor: encendido o apagado. Sirve para que tu programa tome decisiones, como verás en el próximo capítulo.
 
 ```rust
 let es_mayor_de_edad = true;
@@ -40,6 +40,9 @@ Con tres operadores puedes darle la vuelta a un `bool` o juntar dos:
 #tablas-verdad
 
 ```rust
+let lloviendo = false;
+let puedo_salir = !lloviendo;                         // true (al revés)
+
 let edad = 25;
 let tiene_licencia = true;
 let puede_conducir = edad >= 18 && tiene_licencia;    // true (las dos)
@@ -49,6 +52,10 @@ let es_feriado = true;
 let puede_descansar = es_fin_de_semana || es_feriado; // true (basta una)
 ```
 
-Rust deja de mirar en cuanto conoce la respuesta: en `false && …` ya sabe que el resultado es `false`, así que no revisa lo de la derecha.
+#error-comun[
+  `comparison operators cannot be chained`: `10 < edad < 20` no vale. Une dos comparaciones: `edad > 10 && edad < 20`.
+]
+
+Rust deja de mirar en cuanto conoce la respuesta: en `false && …` ya sabe que el resultado es `false`, así que no revisa lo de la derecha. A eso se le llama _short-circuit_ (cortocircuito).
 
 Cuando mezcles varios, usa paréntesis aunque no hagan falta: `(a && b) || c` se lee mucho mejor que `a && b || c`. El orden exacto de los operadores está en la #ver-referencia(<ref-booleanos>).
