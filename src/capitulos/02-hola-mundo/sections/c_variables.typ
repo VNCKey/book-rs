@@ -211,12 +211,14 @@ Al ejecutarlo verás esos mismos tres números:
 
 #salida("Principal: numero = 5\nDentro del bloque: numero = 20\nFuera del bloque: numero = 5")
 
+#block(breakable: false)[
 == Declaraciones y expresiones
 
 Todo lo que escribes en Rust es una de estas dos cosas:
 
 - Una *expresión* da un resultado, como una cuenta en la calculadora: `5 + 2` da `7`.
 - Una *declaración* hace algo, pero no da ningún resultado: `let edad = 5;` crea una variable, y ya.
+]
 
 #block(breakable: false)[
 En este código, cada color marca una de las dos:
@@ -224,9 +226,11 @@ En este código, cada color marca una de las dos:
 #resaltado("let total = 5 + 2;\nlet suma = {\n    let manzanas = 2;\n    let peras = 3;\n    manzanas + peras\n};", (
   (line: 1, start: 1, end: 18, fill: rust-orange),
   (line: 1, start: 13, end: 17, fill: azul),
+  (line: 2, start: 1, end: 12, fill: rust-orange),
   (line: 3, start: 5, end: 21, fill: rust-orange),
   (line: 4, start: 5, end: 18, fill: rust-orange),
   (line: 5, start: 5, end: 20, fill: azul),
+  (line: 6, start: 1, end: 2, fill: rust-orange),
 ))
 
 #leyenda(
@@ -239,18 +243,8 @@ Fíjate en la primera línea: es una declaración, pero lleva dentro una expresi
 
 Lo curioso es que un bloque `{ }` también da un resultado: el de su última línea, si no lleva `;`. Aquí esa línea es `manzanas + peras`, así que el bloque da `5` y `suma` vale `5`. El `;` es como decir «haz esto y no me devuelvas nada».
 
-En cambio, `let` es una declaración: no da resultado, así que no se puede guardar:
-
-```rust
-let total = (let edad = 5); // ERROR
-```
-
-#error-comun[
-  `expected expression, found let statement`: el compilador esperaba un valor y encontró una declaración.
-]
-
 #pruebalo[
-  Crea con `cargo new` un proyecto nuevo. Declara `let mut contador = 0;`, súmale 1 con `contador = contador + 1;` e imprímelo con `println!("{}", contador);`. Después quita el `mut` y mira el error.
+  Escribe ese código dentro de `main` y añade al final `println!("{}", suma);`. Verás un `5`. Después pon un `;` al final de `manzanas + peras` y mira el error: el bloque ya no da ningún resultado.
 ]
 
 #ya-sabes[

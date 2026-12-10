@@ -87,6 +87,24 @@
   }),
 )
 
+// unas llaves { } como paredes, con su fondo: de x0 a x1, centradas en ym
+#let _llaves(x0, x1, ym, mitad, fondo, color) = {
+  import draw: *
+  let (y0, y1) = (ym - mitad, ym + mitad)
+  rect((x0 + 0.28, y0), (x1 - 0.28, y1), radius: 0.25, fill: fondo, stroke: none)
+  for (x, s) in ((x0, 1), (x1, -1)) {
+    let xp = x + s * 0.28
+    merge-path(stroke: (paint: color, thickness: 1.3pt, cap: "round"), {
+      bezier((x + s * 0.6, y1), (xp, y1 - 0.4), (xp, y1))
+      line((xp, y1 - 0.4), (xp, ym + 0.35))
+      bezier((xp, ym + 0.35), (x, ym), (xp, ym))
+      bezier((x, ym), (xp, ym - 0.35), (xp, ym))
+      line((xp, ym - 0.35), (xp, y0 + 0.4))
+      bezier((xp, y0 + 0.4), (x + s * 0.6, y0), (xp, y0))
+    })
+  }
+}
+
 // ── 3. alcance: un casillero largo y otro corto que lo tapa ─────────────────
 // De izquierda a derecha pasa el programa. El `numero` de main es UN solo casillero, que dura
 // de llave a llave; el del bloque es corto: solo existe entre las llaves de dentro y lo tapa
@@ -97,30 +115,14 @@
   scale(78%, reflow: true, canvas(length: 1cm, {
     import draw: *
     let ym = 0.6
-    // unas llaves como paredes, con su fondo
-    let llaves(x0, x1, mitad, fondo, color) = {
-      let (y0, y1) = (ym - mitad, ym + mitad)
-      rect((x0 + 0.28, y0), (x1 - 0.28, y1), radius: 0.25, fill: fondo, stroke: none)
-      for (x, s) in ((x0, 1), (x1, -1)) {
-        let xp = x + s * 0.28
-        merge-path(stroke: (paint: color, thickness: 1.3pt, cap: "round"), {
-          bezier((x + s * 0.6, y1), (xp, y1 - 0.4), (xp, y1))
-          line((xp, y1 - 0.4), (xp, ym + 0.35))
-          bezier((xp, ym + 0.35), (x, ym), (xp, ym))
-          bezier((x, ym), (xp, ym - 0.35), (xp, ym))
-          line((xp, ym - 0.35), (xp, y0 + 0.4))
-          bezier((xp, y0 + 0.4), (x + s * 0.6, y0), (xp, y0))
-        })
-      }
-    }
-    // main
-    llaves(0, 13, 1.35, luma(248), rust-mid)
+    // el programa (main)
+    _llaves(0, 13, ym, 1.35, luma(248), rust-mid)
     _casillero(0.9, 0.1, "numero", "", ancho: 11.2)
     for x in (2.5, 10.5) {
       content((x, ym), text(15pt, font: kit-mono, weight: "bold", fill: kit-dato.darken(15%), "5"))
     }
     // el bloque de dentro
-    llaves(4.1, 8.9, 1.02, oro.lighten(82%), kit-importante)
+    _llaves(4.1, 8.9, ym, 1.02, oro.lighten(82%), kit-importante)
     rect((4.5, 0.1), (8.5, 1.1), fill: luma(238), stroke: none)
     for y in (0.1, 1.1) {
       line((4.5, y), (8.5, y), stroke: (paint: luma(185), thickness: 1pt, dash: "dashed"))

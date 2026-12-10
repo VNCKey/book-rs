@@ -12,3 +12,6 @@ Adónde fue cada cosa:
 - «Variables con `let`» quedó con un solo bloque de código; el ejemplo que no compila y el
   «Error común» pasaron a «Variables que cambian: `mut`», bajo la figura del candado.
 - La caja «En simple» sobre `mut` pasó a una frase del texto.
+- En «Declaraciones y expresiones» se quitó el ejemplo `let total = (let edad = 5);` y su
+  «Error común» (`expected expression, found let statement`): casi nadie lo escribe. El
+  «Pruébalo» del contador con `mut` se cambió por uno sobre el `;` al final de un bloque.
