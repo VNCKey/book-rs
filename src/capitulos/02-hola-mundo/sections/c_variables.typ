@@ -1,5 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
+#import "/src/figuras/capitulo_01.typ": camino-ferris
 #import "/src/figuras/capitulo_05.typ": inmutable-mutable, sombreado, alcance
 
 = Variables y alcances
@@ -250,3 +251,7 @@ Lo curioso es que un bloque `{ }` también da un resultado: el de su última lí
 #ya-sabes[
   Las variables se crean con `let` y son inmutables salvo que uses `mut`. Con `let` otra vez puedes _taparlas_. `const` y `static` guardan valores fijos. Los bloques `{ }` limitan hasta dónde vive cada variable, y casi todo lo que escribes es una expresión que produce un valor.
 ]
+
+#v(1fr)
+
+#camino-ferris([let y mut], [_Shadowing_], [println!], [Alcances], [Expresiones])

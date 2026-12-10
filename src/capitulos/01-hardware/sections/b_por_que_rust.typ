@@ -117,4 +117,4 @@ Existe además un movimiento conocido como _"Rewrite it in Rust"_ (Reescríbelo 
 
 // el camino del libro, abajo del todo de la página
 #v(1fr)
-#camino-ferris(([Tu computadora], [¿Por qué Rust?]), [Instalar Rust])
+#camino-ferris([La historia de Rust], [Qué lo hace diferente], [Para qué sirve], [Quién lo usa])

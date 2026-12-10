@@ -77,3 +77,7 @@ En Rust esto no pasa: si un programa intenta escribir más allá del espacio res
 #ya-sabes[
   Tu computadora son miles de millones de interruptores que hablan en ceros y unos: 8 bits forman un byte. Trabaja como una cocina: el procesador cocina, la memoria es la mesa y el disco, la despensa. La memoria es una fila de casilleros, cada uno con su dirección. Si un programa escribe donde no debe, pisa casilleros ajenos; Rust nació para que eso no ocurra, y en el próximo capítulo verás cómo.
 ]
+
+#v(1fr)
+
+#camino-ferris([Ceros y unos], [Procesador, RAM y disco], [La memoria], [_Buffer overflow_])

@@ -102,4 +102,4 @@ Al compilar, Cargo crea dos cosas que tú no escribiste:
 ]
 
 #v(1fr)
-#camino-ferris(([Tu computadora], [¿Por qué Rust?], [Instalar Rust], [Tu primer programa]), [Variables])
+#camino-ferris([¡Hola, mundo!], [Compilar y ejecutar], [Crear un proyecto], [Comandos de Cargo])

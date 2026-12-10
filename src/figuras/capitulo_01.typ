@@ -768,43 +768,34 @@
   )
 }
 
-// El camino del libro, al pie del capítulo: Ferris (🦀, la mascota de Rust, de dominio público)
-// avanza contento por las paradas ya hechas hacia la siguiente. Decorativo: sin número de figura.
-#let camino-ferris(hechas, siguiente) = {
+// Cierre de cada capítulo: el camino pasa por lo aprendido EN ESE capítulo (cuatro o cinco
+// paradas, dos o tres palabras cada una) y Ferris, la mascota de Rust (de dominio público),
+// llega a la meta. Decorativo: sin número de figura.
+#let camino-ferris(..aprendido) = {
   let emoji(e, tam) = text(tam, font: "Noto Color Emoji", e)
-  // puntos por los que pasa el camino: inicio, paradas hechas, Ferris, siguiente parada, final
-  let pts = if hechas.len() == 2 {
-    ((0, 0.9), (3.0, 0.35), (6.4, 1.05), (9.3, 0.55), (12.6, 0.4), (15.2, 0.95))
-  } else if hechas.len() == 3 {
-    ((0, 0.9), (2.5, 0.35), (5.1, 1.0), (7.6, 0.45), (10.4, 0.85), (13.0, 0.4), (15.2, 0.95))
-  } else {
-    // cuatro o más: puntos repartidos a lo ancho, subiendo y bajando
-    let n = hechas.len() + 4
-    let alturas = (0.9, 0.35, 1.0, 0.45, 0.95, 0.4, 0.9, 0.45)
-    range(n).map(i => (i * 15.2 / (n - 1), alturas.at(calc.rem(i, alturas.len()))))
-  }
-  let f = hechas.len() + 1   // dónde va Ferris
+  let temas = aprendido.pos()
+  // las paradas, repartidas a lo ancho: una abajo, otra arriba
+  let paradas = temas.enumerate().map(((k, _)) => (
+    1.7 + k * 9.0 / (temas.len() - 1),
+    if calc.even(k) { 0.35 } else { 1.0 },
+  ))
   align(center, canvas(length: 1cm, {
     import draw: *
-    // el camino ya andado (firme) y el que falta (discontinuo)
-    catmull(..pts.slice(0, f + 1), stroke: (paint: rust-orange.lighten(30%), thickness: 2.2pt, cap: "round"))
-    catmull(..pts.slice(f), stroke: (paint: luma(185), thickness: 1.6pt, dash: "dashed", cap: "round"))
-    // paradas hechas
-    for (k, nombre) in hechas.enumerate() {
-      let (x, y) = pts.at(k + 1)
+    catmull((0, 0.9), ..paradas, (12.6, 0.5), (13.9, 0.5), (15.2, 0.5),
+      stroke: (paint: rust-orange.lighten(30%), thickness: 2.2pt, cap: "round"))
+    for (k, tema) in temas.enumerate() {
+      let (x, y) = paradas.at(k)
       circle((x, y), radius: 0.17, fill: rust-orange, stroke: 1.5pt + white)
       content((x, y), text(7pt, weight: "bold", fill: white, sym.checkmark))
-      content((x, y - 0.42), anchor: "north", text(8pt, fill: rust-mid, nombre))
+      // en las subidas, el nombre va encima: debajo chocaría con el camino
+      let arriba = calc.odd(k)
+      content((x, if arriba { y + 0.36 } else { y - 0.42 }), anchor: if arriba { "south" } else { "north" },
+        text(8pt, fill: rust-mid, tema))
     }
-    // Ferris, contento, a medio camino: diseño del autor y su equipo, con la bandera de Perú
-    let (xf, yf) = pts.at(f)
-    content((xf, yf + 0.42), image("/src/assets/ferris-peru.svg", width: 1.3cm))
-    content((xf + 0.95, yf + 1.1), emoji("✨", 11pt))
-    // la siguiente parada
-    let (xs, ys) = pts.at(f + 1)
-    circle((xs, ys), radius: 0.17, fill: white, stroke: 1.5pt + luma(150))
-    content((xs, ys + 0.5), emoji("🚩", 13pt))
-    content((xs, ys - 0.42), anchor: "north", text(8pt, weight: "bold", fill: rust-dark, siguiente))
+    // Ferris, contento: diseño del autor y su equipo, con la bandera de Perú
+    content((13.0, 0.92), image("/src/assets/ferris-peru.svg", width: 1.3cm))
+    // la meta
+    content((14.9, 0.88), emoji("🏁", 18pt))
   }))
 }
 

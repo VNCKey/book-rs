@@ -134,4 +134,4 @@ rustup doc --book
 ]
 
 #v(1fr)
-#camino-ferris(([Tu computadora], [¿Por qué Rust?], [Instalar Rust]), [Tu primer programa])
+#camino-ferris([La terminal], [Instalar Rust], [Elegir un editor], [Actualizarlo])
