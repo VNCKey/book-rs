@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_10.typ": mapa-edades
+#import "/src/figuras/capitulo_10.typ": mapa-edades, contar-palabras
 
 == `HashMap`: buscar por una clave
 
@@ -68,8 +68,10 @@ fn main() {
 }
 ```
 
+#contar-palabras
+
 #salida("Some(2)")
 
 `entry(palabra).or_insert(0)` dice: «busca esta palabra; si no está, guárdala con un 0». Devuelve un préstamo `&mut` al número, y con `*veces += 1` lo subes.
 
-Si guardas un `String` en un `HashMap`, el mapa pasa a ser su dueño: el valor se *mueve* dentro, igual que al pasarlo a una función. Más métodos (cambiar un valor, recorrer solo las claves…) en la referencia rápida. #ver-referencia(<ref-hashmap>)
+Si guardas un `String` en un `HashMap`, el mapa pasa a ser su dueño: el valor se *mueve* dentro, igual que al pasarlo a una función. Más métodos (cambiar un valor, recorrer solo las claves…) están en la #ver-referencia(<ref-hashmap>).

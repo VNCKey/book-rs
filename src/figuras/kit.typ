@@ -21,11 +21,12 @@
 #let etiqueta(t, color: kit-contexto, peso: "regular", tam: 9pt) = text(tam, fill: color, weight: peso, t)
 #let codigo(t, color: rust-dark, tam: 9.5pt) = text(tam, font: kit-mono, fill: color, ligatures: false, features: (calt: 0), t)
 
-// Un casillero de memoria (cuadrado). `tono`: none = gris; un color = relleno de ese color
+// Un casillero de memoria (cuadrado). `tono`: none = gris; un color = relleno claro y borde de ese color
 #let casillero(contenido, tono: none, ancho: 0.8cm, alto: auto, mono: true) = {
-  let fondo = if tono == none { kit-gris } else { tono }
-  let tinta = if tono == none { rust-dark } else { white }
+  let fondo = if tono == none { kit-gris } else { tono.lighten(75%) }
+  let tinta = rust-dark
   box(width: ancho, height: if alto == auto { ancho } else { alto }, radius: 3pt, fill: fondo,
+    stroke: if tono == none { none } else { 0.9pt + tono },
     align(center + horizon,
       if mono { text(10pt, font: kit-mono, weight: "bold", fill: tinta, contenido) }
       else { text(10.5pt, weight: "bold", fill: tinta, contenido) }))

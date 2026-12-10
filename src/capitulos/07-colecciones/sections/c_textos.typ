@@ -45,12 +45,12 @@ for letra in "Año".chars() {
 #salida("A\nñ\no")
 
 #error-comun[
-  `` the type `str` cannot be indexed by `{integer}` ``: escribiste `texto[0]`. Rust no deja pedir «la letra 0» con corchetes, porque una posición en bytes puede caer en mitad de una letra (en la `ñ`, por ejemplo). Usa `chars()`.
+  #raw("the type `str` cannot be indexed by `{integer}`"): escribiste `texto[0]`. Rust no deja pedir «la letra 0» con corchetes, porque una posición en bytes puede caer en mitad de una letra (en la `ñ`, por ejemplo). Usa `chars()`.
 ]
 
 === Trozos de texto: `&str`
 
-Con un rango puedes tomar prestado un trozo de un texto. El resultado es un `&str`, como los textos entre comillas:
+Con un rango puedes tomar prestado un trozo de un texto, que se llama _slice_ (rebanada). El resultado es un `&str`, como los textos entre comillas:
 
 ```rust
 let saludo = String::from("Hola Ana");
@@ -76,4 +76,4 @@ Los números del rango son posiciones en *bytes*. Si un corte cae en mitad de un
   supplement: [Tabla],
 )
 
-Hay muchos más (buscar, dividir por otro texto, quitar el final…) en la referencia rápida. #ver-referencia(<ref-textos>)
+Hay muchos más (buscar, dividir por otro texto, quitar el final…) en la #ver-referencia(<ref-textos>).

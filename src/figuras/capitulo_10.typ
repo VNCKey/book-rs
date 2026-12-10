@@ -34,7 +34,7 @@
 
 // Un Vec por dentro: la misma ficha que un String; los números van al heap, de 4 en 4 bytes.
 #let vec-por-dentro = figure(kind: image,
-  caption: [`notas` guarda en el stack la misma ficha que un `String`: `ptr`, `len` y `cap`. Los números van al heap, uno detrás de otro. Cada `i32` ocupa 4 bytes, por eso las direcciones saltan de 4 en 4.],
+  caption: [Cada `i32` ocupa 4 bytes: por eso las direcciones van de 4 en 4.],
   canvas(length: 1.35cm, {
     zona(0, 0, 4.1, 2.8, [Stack], fondo-pila)
     zona(5.1, 0, 8.6, 2.8, [Heap], fondo-heap)
@@ -69,7 +69,7 @@
     }
   })
   figure(kind: image,
-    caption: [Al hacer `push(8)` ya no queda sitio (`len` = `cap`). Rust reserva un sitio más grande en el heap (aquí, para 6), copia los números, añade el 8 y libera el sitio viejo. `ptr` cambia; `cap` crece.],
+    caption: [El 8 no cabe. Rust reserva un sitio más grande, copia los números, añade el 8 y libera el viejo.],
     grid(columns: 1, row-gutter: 7pt, align: center,
       etiqueta([antes: `let mut notas = vec![7, 9, 5];`], peso: "bold", tam: 9.5pt),
       foto(false),
@@ -84,12 +84,12 @@
   let fila-simbolo(s, bytes) = (
     align(center + horizon, box(width: 0.8cm, height: 0.8cm, radius: 3pt, stroke: 0.8pt + dueno,
       align(center + horizon, text(13pt, s)))),
-    align(center + horizon, text(10pt, fill: kit-contexto, sym.arrow.r)),
+    align(center + horizon, flecha(largo: 0.5cm)),
     align(left + horizon, stack(dir: ltr, spacing: 3pt, ..bytes.map(b => casillero(str(b), tono: kit-dato, ancho: 0.85cm)))),
     align(left + horizon, etiqueta([#bytes.len() #if bytes.len() == 1 [byte] else [bytes]], tam: 8.5pt)),
   )
   figure(kind: image,
-    caption: [`"Añ字🦀"` en memoria. Cada símbolo ocupa lo justo: de 1 a 4 bytes. Por eso `len()` da 10 (bytes) y `chars().count()` da 4 (símbolos).],
+    caption: [El texto `"Añ字🦀"` en memoria: cuatro símbolos, diez bytes.],
     grid(columns: 4, column-gutter: 8pt, row-gutter: 6pt,
       ..fila-simbolo("A", (65,)),
       ..fila-simbolo("ñ", (195, 177)),
@@ -103,11 +103,11 @@
   let par(clave, v) = (
     align(right + horizon, box(fill: dueno.lighten(88%), stroke: 0.7pt + dueno, radius: 3pt,
       inset: (x: 6pt, y: 4pt), codigo(clave, tam: 9pt, color: dueno.darken(10%)))),
-    align(center + horizon, text(10pt, fill: kit-contexto, sym.arrow.r)),
+    align(center + horizon, flecha(largo: 0.5cm)),
     align(left + horizon, casillero(v, tono: kit-dato, ancho: 0.75cm)),
   )
   figure(kind: image,
-    caption: [Un `HashMap` guarda pares *clave → valor*. Buscas por la clave (`"Ana"`) y obtienes su valor (`30`). Cada clave aparece una sola vez.],
+    caption: [Buscas por la clave (`"Ana"`) y obtienes su valor (`30`).],
     stack(spacing: 8pt,
       align(center, grid(columns: 3, column-gutter: 6pt, align: center,
         etiqueta([clave], tam: 8pt), [], etiqueta([valor], tam: 8pt))),
@@ -126,7 +126,7 @@
   let par(clave, v) = stack(dir: ltr, spacing: 4pt,
     box(fill: dueno.lighten(88%), stroke: 0.6pt + dueno, radius: 3pt, inset: (x: 4pt, y: 3pt),
       codigo(clave, tam: 8pt, color: dueno.darken(10%))),
-    box(height: 0.55cm, align(horizon, text(9pt, fill: kit-contexto, sym.arrow.r))),
+    box(height: 0.55cm, align(horizon, flecha(largo: 0.45cm))),
     casillero(v, tono: kit-dato, ancho: 0.55cm))
   let panel(nombre, dibujo, nota, color: kit-dato) = box(width: 3.7cm, height: 3.4cm, radius: 5pt,
     fill: color.lighten(93%), stroke: 0.6pt + color.lighten(55%), inset: 8pt,
@@ -135,7 +135,7 @@
       box(height: 1.25cm, align(horizon, dibujo)),
       etiqueta(nota, tam: 8pt))))
   figure(kind: image,
-    caption: [Un array tiene un tamaño fijo. Las colecciones pueden crecer (el `+` dorado): un `Vec` guarda una lista en orden, un `String` un texto, y un `HashMap` pares clave → valor.],
+    caption: [El array no crece. Las colecciones sí (el `+` dorado).],
     grid(columns: 4, column-gutter: 6pt,
       panel("[i32; 3]", celdas(("7", "9", "5"), none, false), [tamaño fijo:\ siempre 3 valores], color: luma(150)),
       panel("Vec<i32>", celdas(("7", "9", "5"), kit-dato, true), [lista en orden:\ las notas de un examen]),
@@ -144,26 +144,45 @@
     ))
 }
 
-// Posiciones de un Vec: leer notas[0], cambiar notas[1], y len() cuenta cuántos hay
-#let posiciones = {
-  let paso(titulo, valores, tonos, nota) = (
-    align(right + horizon, codigo(titulo, tam: 9pt)),
-    align(left + horizon, fila(valores, tonos: tonos, ancho: 0.75cm)),
-    align(left + horizon, nota),
-  )
+// push añade al final y pop quita el último. En dorado, el que entra; discontinuo, el que sale.
+#let push-y-pop = {
+  let celda(v, estado: "si") = box(width: 0.75cm, height: 0.65cm, radius: 3pt,
+    fill: if estado == "entra" { oro.lighten(70%) } else if estado == "si" { kit-dato.lighten(85%) } else { white },
+    stroke: if estado == "entra" { 1.6pt + oro-oscuro } else if estado == "si" { 1pt + kit-dato } else { (paint: luma(165), thickness: 0.9pt, dash: "dashed") },
+    align(center + horizon, text(10.5pt, font: kit-mono, weight: "bold", fill: if estado == "sale" { luma(140) } else { rust-dark }, v)))
+  let foto(..extra) = stack(dir: ltr, spacing: 3pt, celda("7"), celda("9"), celda("5"), ..extra)
+  let pasa(t) = stack(spacing: 5pt, align(center, codigo(t, tam: 9.5pt)), flecha(largo: 1.8cm, color: kit-dato))
   figure(kind: image,
-    caption: [Cada valor tiene su posición, desde 0. `notas[0]` lee el primero; `notas[1] = 10` cambia el segundo. `len()` cuenta cuántos hay: 3.],
-    grid(columns: 3, column-gutter: 12pt, row-gutter: 12pt,
-      ..paso("notas[0]", ("7", "9", "5"), ("0": dueno), etiqueta([lee el 7], color: dueno)),
-      ..paso("notas[1] = 10", ("7", "10", "5"), ("1": dueno), etiqueta([el 9 pasa a ser 10], color: dueno)),
-      [], align(left, box(width: 3 * 0.75cm + 6pt, corchete([`len()` = 3]))), [],
-    ))
+    caption: [`push` mete el 8 al final y `pop` lo saca.],
+    grid(columns: 5, column-gutter: 8pt, align: horizon,
+      foto(), pasa("push(8)"), foto(celda("8", estado: "entra")), pasa("pop()"), foto(celda("8", estado: "sale"))))
+}
+
+// Contar palabras: una columna por vuelta, con la palabra que toca y cómo queda el mapa.
+// En dorado, lo que cambia en esa vuelta.
+#let contar-palabras = {
+  let mapas = ((("el", 1),), (("el", 1), ("gato", 1)), (("el", 1), ("gato", 1), ("y", 1)),
+    (("el", 2), ("gato", 1), ("y", 1)), (("el", 2), ("gato", 1), ("y", 1), ("perro", 1)))
+  let palabras = ("el", "gato", "y", "el", "perro")
+  let par(clave, v, cambia) = box(width: 2.35cm, height: 0.6cm, radius: 3pt, inset: (x: 6pt),
+    fill: if cambia { oro.lighten(70%) } else { kit-dato.lighten(85%) },
+    stroke: if cambia { 1.6pt + oro-oscuro } else { 1pt + kit-dato },
+    align(horizon, [#codigo(clave, tam: 9.5pt) #h(1fr) #text(weight: "bold", codigo(str(v), tam: 10.5pt))]))
+  figure(kind: image,
+    caption: [Así crece el mapa. La segunda vez que llega «el», ya estaba: su número pasa de 1 a 2.],
+    grid(columns: 5, column-gutter: 6pt,
+      ..palabras.enumerate().map(((k, p)) => box(width: 2.85cm, height: 4.55cm, radius: 4pt, inset: 6pt,
+        stroke: (paint: luma(130), thickness: 0.9pt, dash: "dotted"),
+        align(center + top, stack(spacing: 5pt,
+          etiqueta([vuelta #(k + 1)], color: rust-dark),
+          box(height: 0.55cm, align(horizon, text(weight: "bold", codigo("\"" + p + "\"", tam: 10pt)))),
+          ..mapas.at(k).map(((c, v)) => par(c, v, c == p))))))))
 }
 
 // match con un Option: cada caja va por su camino.
 // El camino que sigue el código (get(10)) va marcado; el otro (get(1)), en claro.
 #let match-option = figure(kind: image,
-  caption: [El código pide `notas.get(10)`: su camino va marcado, con flechas gruesas. No hay posición 10, llega una caja vacía (`None`) y `match` entra por `None`. Con flechas discontinuas, el camino de `notas.get(1)`: llegaría el 9 dentro de `Some`, y `match` entraría por `Some(nota)`.],
+  caption: [El código pide la posición 10, que no existe: sale por `None`. Con `get(1)` saldría por `Some` (discontinuo).],
   canvas(length: 1cm, {
     // colores según el camino: marcado (activo) o en claro
     let flecha-col(activo) = if activo { rust-dark } else { luma(140) }
@@ -187,8 +206,8 @@
       if lleno {
         draw.rect((x - 0.9, 2.95), (x + 0.9, 4.05), fill: kit-bien.lighten(95%), stroke: 0.9pt + tenue(kit-bien, activo), radius: 0.12)
         draw.content((x, 3.78), codigo("Some", tam: 8.5pt, color: tenue(kit-bien, activo)))
-        draw.rect((x - 0.28, 3.12), (x + 0.27, 3.56), fill: tenue(kit-dato, activo), stroke: none, radius: 0.05)
-        draw.content((x, 3.34), text(9.5pt, font: kit-mono, weight: "bold", fill: white, "9"))
+        draw.rect((x - 0.28, 3.12), (x + 0.27, 3.56), fill: kit-dato.lighten(80%), stroke: none, radius: 0.05)
+        draw.content((x, 3.34), text(9.5pt, font: kit-mono, weight: "bold", fill: rust-dark, "9"))
         draw.rect((x - 0.35, 3.05), (x + 0.34, 3.63), stroke: 1pt + tenue(dueno, activo), radius: 0.06)
       } else {
         draw.rect((x - 0.9, 2.95), (x + 0.9, 4.05), stroke: (paint: luma(120), thickness: 1pt, dash: "dashed"), radius: 0.12)

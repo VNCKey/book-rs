@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_10.typ": vec-por-dentro, vec-crece, posiciones, match-option
+#import "/src/figuras/capitulo_10.typ": vec-por-dentro, vec-crece, push-y-pop, match-option
 
 == `Vec`: una lista que crece
 
@@ -19,11 +19,13 @@ Un `Vec` (de _vector_) es una lista de valores del mismo tipo, en orden. Empieza
 
 #salida("[\"estudiar\", \"cocinar\"]")
 
+#block(breakable: false)[
 Si ya sabes qué valores va a tener, escríbelos con `vec!`, que se parece a un array:
 
 #resaltado("let notas = vec![7, 9, 5];", (
   (line: 1, start: 13, end: 16, fill: rgb("#3d8ed9")),
 ))
+]
 
 Su tipo se escribe `Vec<i32>` y se lee «vector de `i32`»: entre `< >` va el tipo de lo que guarda. `tareas` es un `Vec<&str>`, un vector de textos.
 
@@ -38,14 +40,14 @@ Un `Vec` es como un `String`, pero de cualquier tipo: en el stack, la misma fich
 Cada valor tiene su posición, empezando en 0, como en los arrays. `len()` dice cuántos hay:
 
 #resaltado("let mut notas = vec![7, 9, 5];\nprintln!(\"{} de {}\", notas[0], notas.len());   // 7 de 3\nnotas[1] = 10;                                 // cambia el 9 por un 10", (
-  (line: 2, start: 27, end: 29, fill: rgb("#d93d3d")),
+  (line: 2, start: 27, end: 29, fill: rgb("#d742f5")),
   (line: 2, start: 37, end: 42, fill: rgb("#64d93d")),
-  (line: 3, start: 6, end: 8, fill: rgb("#d93d3d")),
+  (line: 3, start: 6, end: 8, fill: rgb("#d742f5")),
 ))
 
-#posiciones
+Para añadir al final se usa `push`, y para quitar el último, `pop`. Las dos cambian el vector, así que necesita `mut`:
 
-Para añadir al final se usa `push`, y para quitar el último, `pop`. Las dos cambian el vector, así que necesita `mut`.
+#push-y-pop
 
 #error-comun[
   `index out of bounds: the len is 3 but the index is 10`: pediste `notas[10]` y solo hay 3 valores. Con un `Vec`, Rust no lo puede saber al compilar, porque el tamaño cambia: el programa se detiene con un #termino("panico")[pánico] al llegar a esa línea.
@@ -55,7 +57,7 @@ Para añadir al final se usa `push`, y para quitar el último, `pop`. Las dos ca
 
 Si no sabes si una posición existe, usa `get`. En lugar de detener el programa, te devuelve un #termino("option")[`Option`]: una caja que puede venir *llena* (`Some`, con el valor dentro) o *vacía* (`None`).
 
-Para usar el valor, abres la caja con `match`, el mismo de los capítulos anteriores:
+Para usar el valor, abres la caja con `match`:
 
 ```rust
 let notas = vec![7, 9, 5];
@@ -95,7 +97,7 @@ println!("{:?}", notas);        // [8, 10, 6]
 ```
 
 #error-comun[
-  `` borrow of moved value: `notas` ``: escribiste `for nota in notas`, sin `&`. El `for` se queda con el vector (lo *mueve*), y después ya no puedes usarlo. Con `&notas`, solo lo toma prestado.
+  #raw("borrow of moved value: `notas`"): escribiste `for nota in notas`, sin `&`. El `for` se queda con el vector (lo *mueve*), y después ya no puedes usarlo. Con `&notas`, solo lo toma prestado.
 ]
 
 === Pasar un vector a una función
@@ -111,8 +113,14 @@ fn sumar(notas: &Vec<i32>) -> i32 {
     total
 }
 
-fn agregar(lista: &mut Vec<String>, tarea: &str) {
-    lista.push(String::from(tarea));
+fn agregar(notas: &mut Vec<i32>, nota: i32) {
+    notas.push(nota);
+}
+
+fn main() {
+    let mut notas = vec![7, 9, 5];
+    agregar(&mut notas, 8);          // la presta para cambiarla
+    println!("{}", sumar(&notas));   // la presta para leerla: 29
 }
 ```
 
@@ -124,4 +132,4 @@ fn agregar(lista: &mut Vec<String>, tarea: &str) {
 
 Por eso `ptr` puede cambiar al crecer, y por eso Rust no te deja hacer `push` mientras alguien tiene prestado el vector: su préstamo apuntaría al sitio viejo, que ya no existe.
 
-Más cosas que puedes hacer con un `Vec` (insertar en medio, ordenar, buscar, quitar repetidos…) están en la referencia rápida. #ver-referencia(<ref-vec>)
+Más cosas que puedes hacer con un `Vec` (insertar en medio, ordenar, buscar, quitar repetidos…) están en la #ver-referencia(<ref-vec>).

@@ -1,5 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
+#import "/src/figuras/capitulo_01.typ": camino-ferris
 
 == Resumen: qué colección usar
 
@@ -23,3 +24,7 @@
 #ya-sabes[
   Un `Vec` es una lista que crece: `vec![]`, `push`, `pop`, `v[i]` y `len()`. Por dentro es la misma ficha que un `String` (`ptr`, `len`, `cap`), y cuando se llena busca un sitio más grande. `get` devuelve un `Option`: `Some(valor)` o `None`, que se abre con `match`. Un `String` guarda bytes en UTF-8: `len()` cuenta bytes y `chars()` recorre símbolos. Un `HashMap` guarda pares clave → valor: `insert`, `get`, `entry` y `for (clave, valor) in &mapa`.
 ]
+
+#v(1fr)
+
+#camino-ferris([Vec], [get y Option], [String], [Bytes], [HashMap])
