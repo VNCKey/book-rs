@@ -1,11 +1,12 @@
 // Figuras del capítulo 9: Propiedad y préstamos (hechas con el kit)
 // Términos de sistemas en inglés en las figuras (Stack, Heap, ptr, len, cap, owner, borrow).
-// Convención: el stack en gris claro, el heap en azul claro. Naranja = el dueño; azul = un préstamo.
+// Convención: el stack en gris claro, el heap en azul claro. Dorado = el dueño (el rojo, solo para errores); azul = un préstamo.
 // Direcciones en hexadecimal y cortas (las reales son más largas, como 0x6479d81bcd50).
 #import "/src/config/tema.typ": *
 #import "kit.typ": *
 #import "@preview/cetz:0.3.4": canvas, draw
 
+#let dueno = oro-oscuro.darken(25%)
 #let fondo-pila = luma(244)
 #let fondo-heap = kit-dato.lighten(90%)
 #let flecha-c(a, b, c, ..extra) = draw.line(a, b, ..extra, stroke: 1.1pt + c, mark: (end: ">", fill: c, size: 0.15))
@@ -35,7 +36,7 @@
 }
 
 // Las letras de un texto en el heap, cada una con su dirección debajo.
-// La primera dirección lleva el mismo marco naranja que el ptr: es el mismo número.
+// La primera dirección lleva el mismo marco dorado que el ptr: es el mismo número.
 #let paso-letra = 0.8
 #let letras(x, y, texto, paso: paso-letra, base: "0x5a1") = {
   for (i, l) in texto.clusters().enumerate() {
@@ -43,8 +44,8 @@
     valor(x0, y, l, w: 0.5)
     let d = base + str(i)
     if i == 0 {
-      draw.rect((x0 + 0.25 - 0.4, y - 0.47), (x0 + 0.25 + 0.4, y - 0.13), fill: white, stroke: 0.8pt + kit-importante, radius: 0.04)
-      draw.content((x0 + 0.25, y - 0.3), text(6.5pt, font: kit-mono, fill: kit-importante, d))
+      draw.rect((x0 + 0.25 - 0.4, y - 0.47), (x0 + 0.25 + 0.4, y - 0.13), fill: white, stroke: 0.8pt + dueno, radius: 0.04)
+      draw.content((x0 + 0.25, y - 0.3), text(6.5pt, font: kit-mono, fill: dueno, d))
     } else {
       draw.content((x0 + 0.25, y - 0.3), text(6.5pt, font: kit-mono, fill: kit-contexto, d))
     }
@@ -52,13 +53,13 @@
 }
 
 // Nombre de una variable con su tipo debajo
-#let nombre-y-tipo(x, y, nombre, tipo, color: kit-importante) = {
+#let nombre-y-tipo(x, y, nombre, tipo, color: dueno) = {
   draw.content((x, y + 0.12), anchor: "east", codigo(nombre, tam: 10pt, color: color))
   draw.content((x, y - 0.2), anchor: "east", text(7pt, font: kit-mono, fill: kit-contexto, tipo))
 }
 
 // Una llave bajo un tramo (de x0 a x1) con su etiqueta debajo
-#let llave(x0, x1, y, etq, color: kit-importante) = {
+#let llave(x0, x1, y, etq, color: dueno) = {
   let m = (x0 + x1) / 2
   draw.line((x0, y + 0.12), (x0, y), (m - 0.12, y), (m, y - 0.1), (m + 0.12, y), (x1, y), (x1, y + 0.12),
     stroke: 0.9pt + color)
@@ -67,7 +68,7 @@
 
 // Un String en el stack: una ficha enmarcada con ptr (dirección de sus letras), len y cap.
 // Ocupa de x - 0.08 a x + 2.15 y de y + 0.06 a y + 1.66; la fila ptr tiene su centro en y + 1.36.
-#let string-en-pila(x, y, nombre, len, color: kit-importante, apagado: false, ptr: dir-heap, tipo: "String", cap: none) = {
+#let string-en-pila(x, y, nombre, len, color: dueno, apagado: false, ptr: dir-heap, tipo: "String", cap: none) = {
   let marco = if apagado { luma(200) } else { color }
   let tinta-et = if apagado { luma(185) } else { kit-contexto }
   let tinta-v = if apagado { luma(180) } else { rust-dark }
@@ -93,8 +94,8 @@
     zona(0, -0.3, 6.2, 4.2, [Ownership], fondo-pila)
     draw.content((1.0, 2.75), emoji("👩"))
     draw.content((1.0, 1.95), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
-    flecha-c((1.6, 2.75), (4.25, 2.75), kit-importante)
-    draw.content((2.92, 3.02), etiqueta([owner], color: kit-importante, tam: 8pt))
+    flecha-c((1.6, 2.75), (4.25, 2.75), dueno)
+    draw.content((2.92, 3.02), etiqueta([owner], color: dueno, tam: 8pt))
     draw.content((5.0, 2.75), emoji("📄"))
     draw.content((5.0, 1.95), codigo("doc", tam: 8.5pt))
     draw.line((0.4, 1.65), (5.8, 1.65), stroke: (paint: luma(205), thickness: 0.6pt, dash: "dashed"))
@@ -111,8 +112,8 @@
     zona(bx, -0.3, bx + 6.2, 4.2, [Borrowing], kit-dato.lighten(90%))
     draw.content((bx + 1.0, 2.75), emoji("👩"))
     draw.content((bx + 1.0, 1.95), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
-    flecha-c((bx + 1.6, 2.75), (bx + 4.25, 2.75), kit-importante)
-    draw.content((bx + 2.92, 3.02), etiqueta([owner], color: kit-importante, tam: 8pt))
+    flecha-c((bx + 1.6, 2.75), (bx + 4.25, 2.75), dueno)
+    draw.content((bx + 2.92, 3.02), etiqueta([owner], color: dueno, tam: 8pt))
     draw.content((bx + 5.0, 2.75), emoji("📄"))
     draw.content((bx + 5.0, 1.95), codigo("doc", tam: 8.5pt))
     draw.content((bx + 1.0, 0.85), emoji("👨"))
@@ -195,8 +196,8 @@
     draw.line((0.3, 2.07), (3.8, 2.07), stroke: (paint: luma(205), thickness: 0.6pt, dash: "dashed"))
     // let nombre = String::from("Ana");
     string-en-pila(1.6, 0.2, "nombre", 3)
-    draw.circle((3.65, 1.56), radius: 0.06, fill: kit-importante, stroke: none)
-    flecha-c((3.65, 1.56), (5.65, 1.56), kit-importante)
+    draw.circle((3.65, 1.56), radius: 0.06, fill: dueno, stroke: none)
+    flecha-c((3.65, 1.56), (5.65, 1.56), dueno)
     letras(5.7, 1.34, "Ana")
     // len = 3: cuántas letras siguen desde ptr
     llave(5.7, 7.8, 0.68, [`len = 3`])
@@ -232,11 +233,11 @@
   if mueve {
     draw.content((1.5, 2.48), anchor: "east", etiqueta([ya no sirve], color: kit-error, tam: 7.5pt))
   } else {
-    draw.circle((3.7, 3.61), radius: 0.06, fill: kit-importante, stroke: none)
-    flecha-c((3.7, 3.61), (5.2, 2.42), kit-importante)
+    draw.circle((3.7, 3.61), radius: 0.06, fill: dueno, stroke: none)
+    flecha-c((3.7, 3.61), (5.2, 2.42), dueno)
   }
-  draw.circle((3.7, 1.56), radius: 0.06, fill: kit-importante, stroke: none)
-  flecha-c((3.7, 1.56), (5.2, 2.18), kit-importante)
+  draw.circle((3.7, 1.56), radius: 0.06, fill: dueno, stroke: none)
+  flecha-c((3.7, 1.56), (5.2, 2.18), dueno)
   letras(5.25, 2.08, "Ana", paso: 1.0)
   if not mueve {
     draw.content((6.5, 0.95), align(center, etiqueta([dos dueños:\ se borraría\ dos veces], color: kit-error, tam: 8pt)))
@@ -265,8 +266,8 @@
       string-en-pila(1.65, 2.25, "nombre", 3)
       string-en-pila(1.65, 0.2, "otro", 3, ptr: "0x6b20")
       for (y, base) in ((3.61, "0x5a1"), (1.56, "0x6b2")) {
-        draw.circle((3.7, y), radius: 0.06, fill: kit-importante, stroke: none)
-        flecha-c((3.7, y), (5.2, y), kit-importante)
+        draw.circle((3.7, y), radius: 0.06, fill: dueno, stroke: none)
+        flecha-c((3.7, y), (5.2, y), dueno)
         letras(5.25, y - 0.22, "Ana", paso: 1.0, base: base)
       }
       draw.content((6.5, 2.45), etiqueta([cada uno, su copia], color: kit-bien, tam: 8pt))
@@ -292,9 +293,9 @@
       string-en-pila(1.65, 1.9, "nombre", 3)
       // la dirección de la ficha: una pestaña apoyada encima del cuadro (no es un puntero: es su sitio)
       pestana(1.72, 3.56, dir-ficha, kit-dato, ancho: 0.9)
-      pestana(2.75, 3.56, [owner], kit-importante)
-      draw.circle((3.7, 3.26), radius: 0.06, fill: kit-importante, stroke: none)
-      flecha-c((3.7, 3.26), (5.6, 3.26), kit-importante)
+      pestana(2.75, 3.56, [owner], dueno)
+      draw.circle((3.7, 3.26), radius: 0.06, fill: dueno, stroke: none)
+      flecha-c((3.7, 3.26), (5.6, 3.26), dueno)
       letras(5.65, 3.04, "Ana", paso: 1.0)
       // texto: el préstamo; guarda esa misma dirección
       nombre-y-tipo(1.5, 0.75, "texto", "&String", color: kit-dato)
@@ -313,14 +314,14 @@
     zona(0, 0, 5.0, 3.8, [Stack], fondo-pila)
     // puntos: el dueño, en un cuadro con su dirección y su pestaña owner
     nombre-y-tipo(1.45, 2.32, "puntos", "i32")
-    draw.rect((1.55, 1.95), (3.55, 2.7), fill: white, stroke: 0.9pt + kit-importante, radius: 0.08)
+    draw.rect((1.55, 1.95), (3.55, 2.7), fill: white, stroke: 0.9pt + dueno, radius: 0.08)
     valor(2.25, 2.1, v, w: 0.6)
     if despues {
-      draw.rect((2.18, 2.03), (2.92, 2.61), stroke: 1pt + kit-importante, radius: 0.07)
-      draw.content((3.68, 2.32), anchor: "west", etiqueta([cambió], color: kit-importante, tam: 8pt))
+      draw.rect((2.18, 2.03), (2.92, 2.61), stroke: 1pt + dueno, radius: 0.07)
+      draw.content((3.68, 2.32), anchor: "west", etiqueta([cambió], color: dueno, tam: 8pt))
     }
     pestana(1.55, 2.7, "0x7f30", kit-dato, ancho: 0.9)
-    pestana(2.55, 2.7, [owner], kit-importante)
+    pestana(2.55, 2.7, [owner], dueno)
     // n: el préstamo &mut, en un cuadro discontinuo; guarda la dirección de puntos
     draw.rect((0.2, 0.25), (3.55, 1.15), stroke: (paint: kit-dato, thickness: 0.8pt, dash: "dashed"), radius: 0.08)
     pestana(0.3, 1.15, [borrow], kit-dato)
@@ -388,7 +389,7 @@
 
 // Las reglas del préstamo: muchos para leer, o uno para cambiar, pero no las dos cosas.
 // Mismo estilo que la figura del préstamo: el dueño con marco continuo y su pestaña owner;
-// cada préstamo en un cuadro discontinuo (es temporal), azul si lee y naranja si cambia.
+// cada préstamo en un cuadro discontinuo (es temporal), azul si lee y dorado si cambia.
 #let reglas-prestamo = {
   let prestado(x, w, t, c) = {
     draw.rect((x, 0), (x + w, 0.5), fill: white, stroke: (paint: c, thickness: 0.8pt, dash: "dashed"), radius: 0.06)
@@ -398,9 +399,9 @@
     // prestamos: ((x, ancho, texto, color), ...); el dueño queda centrado encima
     let fin = prestamos.last()
     let cx = (prestamos.first().at(0) + fin.at(0) + fin.at(1)) / 2
-    draw.rect((cx - 0.6, 1.5), (cx + 0.6, 2.0), fill: white, stroke: 0.9pt + kit-importante, radius: 0.06)
-    draw.content((cx, 1.75), codigo("doc", tam: 9pt, color: kit-importante))
-    pestana(cx - 0.6, 2.0, [owner], kit-importante)
+    draw.rect((cx - 0.6, 1.5), (cx + 0.6, 2.0), fill: white, stroke: 0.9pt + dueno, radius: 0.06)
+    draw.content((cx, 1.75), codigo("doc", tam: 9pt, color: dueno))
+    pestana(cx - 0.6, 2.0, [owner], dueno)
     for (x, w, t, c) in prestamos {
       prestado(x, w, t, c)
       flecha-c((x + w / 2, 0.55), (cx + (x + w / 2 - cx) * 0.35, 1.45), c)
@@ -411,7 +412,7 @@
     grid(columns: 3, column-gutter: 0.9cm, row-gutter: 8pt, align: center + bottom,
       pildora(true, [Muchos leen]), pildora(true, [Uno cambia]), pildora(false, [Las dos cosas]),
       panel(((0, 1.0, "&doc", kit-dato), (1.25, 1.0, "&doc", kit-dato), (2.5, 1.0, "&doc", kit-dato))),
-      panel(((0, 1.7, "&mut doc", kit-importante),)),
-      panel(((0, 1.0, "&doc", kit-dato), (1.3, 1.7, "&mut doc", kit-importante))),
+      panel(((0, 1.7, "&mut doc", dueno),)),
+      panel(((0, 1.0, "&doc", kit-dato), (1.3, 1.7, "&mut doc", dueno))),
     ))
 }
