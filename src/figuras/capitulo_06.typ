@@ -215,34 +215,61 @@
 
 // Desestructurar: cada valor de la tupla baja con una flecha a su variable.
 #let desestructurar = {
-  let valores = (("25", kit-dato, "edad"), ("'A'", kit-importante, "letra"), ("true", kit-bien, "activo"))
-  let (w, h) = (1.1, 0.65)
-  let x(j) = 0.4 + 1.5 * j
+  let valores = (("25", _fondo-dato, kit-dato, "edad"), ("'A'", oro.lighten(70%), oro-oscuro, "letra"), ("true", kit-gris, kit-contexto, "activo"))
+  let (w, h) = (1.4, 0.65)
+  let x(j) = 0.4 + 1.8 * j
   figure(kind: image,
     caption: [`let (edad, letra, activo) = jugador;` saca cada valor a su propia variable, en orden.],
     canvas(length: 1cm, {
       draw.content((x(0) - 0.3, 2.0), anchor: "east", codigo("jugador", tam: 10pt, color: kit-contexto))
-      for (j, (v, c, nombre)) in valores.enumerate() {
-        draw.rect((x(j), 2.0 - h / 2), (x(j) + w, 2.0 + h / 2), radius: 0.06, fill: c, stroke: none)
-        draw.content((x(j) + w / 2, 2.0), text(10pt, font: kit-mono, weight: "bold", fill: white, v))
+      for (j, (v, fondo, c, nombre)) in valores.enumerate() {
+        draw.rect((x(j), 2.0 - h / 2), (x(j) + w, 2.0 + h / 2), radius: 0.06, fill: fondo, stroke: 1pt + c)
+        draw.content((x(j) + w / 2, 2.0), text(10pt, font: kit-mono, weight: "bold", v))
         draw.line((x(j) + w / 2, 2.0 - h / 2 - 0.05), (x(j) + w / 2, 0.75),
           stroke: 1pt + c, mark: (end: ">", fill: c, size: 0.18))
         draw.rect((x(j) - 0.05, 0.55 - h / 2), (x(j) + w + 0.05, 0.55 + h / 2), radius: 0.06, fill: white, stroke: 0.9pt + c)
-        draw.content((x(j) + w / 2, 0.55), codigo(nombre, tam: 9pt, color: c.darken(15%)))
+        draw.content((x(j) + w / 2, 0.55), codigo(nombre, tam: 9pt))
       }
     }))
 }
 
+// Cambiar un valor: el array antes y después; solo cambia la casilla [2].
+#let cambiar-valor = {
+  let nuevo = 2
+  let celda(v, fondo, borde) = box(width: 1.3cm, height: 0.8cm, radius: 3pt, fill: fondo, stroke: borde,
+    align(center + horizon, text(10.5pt, font: kit-mono, weight: "bold", v)))
+  let fila(nombre, valores, resaltar) = (
+    align(right, etiqueta(nombre, color: kit-contexto)),
+    ..valores.enumerate().map(((i, v)) => if resaltar and i == nuevo {
+      celda(v, oro.lighten(70%), 1.6pt + oro-oscuro)
+    } else { celda(v, _fondo-dato, 1pt + kit-dato) }),
+    [],
+  )
+  figure(kind: image,
+    caption: [`puntos[2]` es el tercer valor, porque se cuenta desde 0. Los demás no cambian.],
+    grid(columns: 6, column-gutter: (10pt, 4pt, 4pt, 4pt, 10pt), row-gutter: 5pt, align: center + horizon,
+      [], ..range(4).map(i => codigo("[" + str(i) + "]", tam: 8.5pt,
+        color: if i == nuevo { oro-oscuro.darken(35%) } else { kit-contexto })), [],
+      ..fila([antes], ("1", "2", "3", "4"), false),
+      [], [], [], text(13pt, fill: oro-oscuro.darken(35%), weight: "bold", sym.arrow.b),
+      grid.cell(colspan: 2, align: left + horizon, codigo("puntos[2] = 99", tam: 9pt, color: oro-oscuro.darken(35%))),
+      ..fila([después], ("1", "2", "99", "4"), true),
+    ))
+}
+
 // Salirse del array: notas tiene las casillas 0 a 3; la [5] no existe.
-#let fuera-de-rango = figure(kind: image,
-  caption: [`notas` tiene las casillas 0 a 3. Pedir `notas[5]` es pedir algo que no existe.],
-  stack(dir: ltr, spacing: 3pt,
-    fila((7, 9, 10, 8), tonos: ("0": kit-dato, "1": kit-dato, "2": kit-dato, "3": kit-dato)),
-    h(12pt),
-    stack(spacing: 4pt,
-      align(center, etiqueta([5], color: kit-error, tam: 8pt)),
-      box(width: 0.8cm, height: 0.8cm, radius: 3pt, stroke: (paint: kit-error, thickness: 1pt, dash: "dashed"),
-        align(center + horizon, text(11pt, weight: "bold", fill: kit-error, [?])))),
-    h(6pt),
-    align(horizon, pad(top: 12pt, etiqueta([no existe], color: kit-error, tam: 9pt))),
-  ))
+#let fuera-de-rango = {
+  let ancho = 1.3cm
+  let columna(i, v, color, trazo, fondo) = stack(spacing: 4pt,
+    align(center, codigo("[" + i + "]", tam: 8.5pt, color: color)),
+    box(width: ancho, height: 0.8cm, radius: 3pt, fill: fondo, stroke: trazo,
+      align(center + horizon, text(10.5pt, font: kit-mono, weight: "bold", fill: if fondo == white { color } else { rust-dark }, v))))
+  figure(kind: image,
+    caption: [Pedir `notas[5]` es pedir algo que no existe.],
+    grid(columns: 3, column-gutter: 16pt, align: bottom,
+      stack(dir: ltr, spacing: 4pt, ..("7", "9", "10", "8").enumerate().map(((i, v)) =>
+        columna(str(i), v, kit-contexto, 1pt + kit-dato, _fondo-dato))),
+      columna("5", "?", kit-error, (paint: kit-error, thickness: 1pt, dash: "dashed"), white),
+      box(height: 0.8cm, align(horizon, [#icono(false) #etiqueta([no existe], color: kit-error)])),
+    ))
+}

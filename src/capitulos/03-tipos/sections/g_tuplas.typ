@@ -2,20 +2,13 @@
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_06.typ": desestructurar
 
-== Tuplas: valores distintos juntos
+== Tuplas: tipos distintos
 
 Una tupla se escribe entre paréntesis, con los valores separados por comas. Cada uno puede ser de un tipo distinto:
 
 ```rust
 let jugador = (25, 'A', true);
 let jugador: (i32, char, bool) = (25, 'A', true);  // con el tipo
-```
-
-Ojo con la tupla de un solo valor: necesita una coma. Sin ella, los paréntesis son solo paréntesis, como en una cuenta:
-
-```rust
-let x = (5);   // esto es el número 5, no una tupla
-let y = (5,);  // esto sí es una tupla
 ```
 
 === Leer un valor
@@ -28,16 +21,18 @@ println!("{}", jugador.1);  // A
 println!("{}", jugador.2);  // true
 ```
 
+#block(breakable: false)[
 Para ver la tupla entera, usa `{:?}` en lugar de `{}`:
 
 ```rust
 println!("{:?}", jugador);  // (25, 'A', true)
 ```
+]
 
-¿Por qué? Hay dos formas de imprimir. `{}` es la forma *para personas*: muestra un número o una letra tal cual. Pero una tupla no tiene una única forma bonita de mostrarse (¿con paréntesis?, ¿con comas?, ¿en líneas?), así que Rust no la adivina. `{:?}` es la forma *para programadores* (_debug_): enseña el valor tal como está, con paréntesis, comillas y todo. Con los arrays pasa lo mismo.
+`{:?}` muestra el valor tal cual, con paréntesis y comillas. Con los arrays también se usa.
 
 #error-comun[
-  `` `(i32, char, bool)` doesn't implement `std::fmt::Display` ``: usaste `{}` con una tupla o un array. Cambia `{}` por `{:?}`.
+  `(i32, char, bool) doesn't implement std::fmt::Display`: usaste `{}` con una tupla o un array. Cambia `{}` por `{:?}`.
 ]
 
 === Sacar los valores a variables
