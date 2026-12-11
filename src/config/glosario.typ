@@ -32,6 +32,7 @@
   (key: "recolector", short: "garbage collector", description: [_Recolector de basura_. Ayudante de lenguajes como Java o Python que libera la memoria que ya no se usa mientras el programa funciona. Rust no lo necesita.]),
   (key: "result", short: "Result", description: [_Resultado_. Lo que devuelve una función que puede fallar: `Ok(valor)` si salió bien, `Err(error)` si salió mal.]),
   (key: "struct", short: "struct", description: [_Estructura_. Un tipo que inventas tú y que junta varios datos, cada uno con su nombre.]),
+  (key: "trait", short: "trait", description: [_Rasgo_. Una lista de métodos que un tipo promete tener, como `Debug` o `Display`. Un tipo la cumple con `impl Trait for Tipo`.]),
   (key: "target", short: "target", description: [_Objetivo_. El destino para el que el compilador traduce tu programa: un procesador y un sistema, como Linux en Intel/AMD, Android en ARM o la web con WebAssembly.]),
   (key: "utf8", short: "UTF-8", description: [La forma de guardar el texto en bytes que usa Rust: cada símbolo ocupa de 1 a 4 bytes, según lo necesite.]),
   (key: "unicode", short: "Unicode", description: [La lista mundial que le da un número a cada símbolo de todos los idiomas, emojis incluidos. La `A` es el 65; el 🦀, el 129 408.]),

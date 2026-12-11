@@ -1,1 +1,4 @@
-#include "sections/a.typ"
+#include "sections/a_intro.typ"
+#include "sections/b_funciones.typ"
+#include "sections/c_mas.typ"
+#include "sections/d_resumen.typ"

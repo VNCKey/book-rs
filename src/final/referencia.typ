@@ -489,6 +489,26 @@ $env:RUST_BACKTRACE=1; cargo run
   supplement: [Tabla],
 )
 
+== Traits <ref-traits>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs fn f<T: Area + Debug>(t: &T)```], [Pide dos _traits_ a la vez],
+    [```rs fn f<T, U>(t: T, u: U) where T: Debug, U: Clone```], [Las condiciones van aparte, con `where`: se lee mejor cuando son muchas],
+    [```rs fn crear() -> impl Area```], [Devuelve algún tipo que cumple `Area`, sin decir cuál],
+    [```rs trait Crear { fn nuevo() -> Self; }```], [Un método sin `self`: se llama con `Punto::nuevo()`],
+    [```rs trait Nombrar: Display { … }```], [Para cumplir `Nombrar`, el tipo debe cumplir también `Display`],
+    [```rs impl<T: Display> Caja<T> { … }```], [Métodos solo para las `Caja` cuyo `T` cumple `Display`],
+    [```rs impl Add for Punto { type Output = Punto; fn add(self, o: Punto) -> Punto { … } }```], [Deja sumar dos `Punto` con `+`. `Sub`, `Mul` y `Neg` funcionan igual (en `std::ops`)],
+    [```rs let v: Vec<Box<dyn Area>> = vec![Box::new(circulo), Box::new(rect)];```], [Guarda tipos distintos que cumplen `Area` en un vector. `Box` se explica con los punteros],
+    [```rs i64::from(5)```], [`From`: convierte de un tipo a otro sin perder nada],
+  ),
+  caption: [Más sobre _traits_.],
+  supplement: [Tabla],
+)
+
 == Atributos y macros <ref-macros>
 
 Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.
