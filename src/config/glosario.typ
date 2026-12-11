@@ -17,6 +17,7 @@
   (key: "closure", short: "closure", description: [_Clausura_. Una función pequeña sin nombre que se escribe donde se usa: `|x| x * 2`.]),
   (key: "enum", short: "enum", description: [_Enumeración_. Un tipo que inventas tú con una lista de opciones; cada valor es una sola de ellas.]),
   (key: "funcion", short: "función", description: [Bloque de instrucciones con nombre. Todo programa de Rust empieza en la función `main`.]),
+  (key: "generico", short: "generic", description: [_Genérico_. Código con un hueco para un tipo (`<T>`), que sirve para muchos tipos sin escribirlo varias veces.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
   (key: "iterador", short: "iterator", description: [_Iterador_. Un valor que da los elementos de algo de uno en uno, con `next()`, hasta que devuelve `None`.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Casi siempre se reconoce por el `!`, como en `println!`; otras van dentro de `#[derive(…)]`.]),
