@@ -1,3 +1,5 @@
-#include "sections/a.typ"
-#include "sections/b.typ"
-#include "sections/c.typ"
+#include "sections/a_intro.typ"
+#include "sections/b_result.typ"
+#include "sections/c_pasar.typ"
+#include "sections/d_panic.typ"
+#include "sections/e_resumen.typ"

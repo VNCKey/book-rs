@@ -378,6 +378,83 @@ En los ejemplos, `m` es `HashMap::from([("Ana", 30), ("Luis", 25)])`.
   supplement: [Tabla],
 )
 
+== Enums y patrones <ref-enums>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs n @ 1..=10 => …```], [Encaja con un valor del 1 al 10 y lo guarda en `n`],
+    [```rs Pedido::Enviado(1..=99) => …```], [Encaja si el dato de dentro está entre 1 y 99],
+    [```rs Pedido::Enviado(_) => …```], [Encaja con cualquier dato de dentro, sin guardarlo],
+    [```rs matches!(p, Pedido::Pendiente)```], [`true` si el valor encaja con el patrón],
+    [```rs while let Some(x) = pila.pop() { … }```], [Repite mientras el valor encaje],
+    [```rs let Some(x) = dato else { return };```], [Saca el valor; si no encaja, sale de la función],
+    [```rs match &pedido { … }```], [Mira los datos sin llevárselos: hace falta si dentro hay un `String`],
+  ),
+  caption: [Más patrones.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Método de `Option`], [Qué hace],
+    [`is_some()`, `is_none()`], [Preguntan si hay valor o no],
+    [`unwrap_or(0)`], [El valor, o `0` si no hay],
+    [`unwrap()`], [El valor, o un pánico si no hay],
+    [`expect("mensaje")`], [Como `unwrap`, pero con tu mensaje],
+    [`map(|x| x * 2)`], [Cambia el valor de dentro; si es `None`, sigue siendo `None`],
+    [`take()`], [Se lleva el valor y deja `None` en su lugar],
+  ),
+  caption: [Métodos de `Option`.],
+  supplement: [Tabla],
+)
+
+== Errores <ref-errores>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Método de `Result`], [Qué hace],
+    [`is_ok()`, `is_err()`], [Preguntan si salió bien o mal],
+    [`unwrap_or(0)`], [El valor, o `0` si hay error],
+    [`unwrap_or_else(|e| …)`], [El valor, o lo que calcule esa función con el error],
+    [`map(|x| x * 2)`], [Cambia el valor del `Ok`; un `Err` queda igual],
+    [`map_err(|e| e.to_string())`], [Cambia el error; un `Ok` queda igual. Sirve para usar `?` cuando los errores son de tipos distintos],
+    [`and_then(|x| …)`], [Encadena otra operación que también puede fallar],
+    [`ok()`], [Convierte el `Result` en un `Option` y descarta el error],
+  ),
+  caption: [Métodos de `Result`. Casi todos existen también en `Option`.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs std::fs::read_to_string("hola.txt")```], [Lee un archivo entero: `Ok` con su texto o `Err` si no se puede leer],
+    [```rs std::io::stdin().read_line(&mut texto)```], [Lee lo que escribe la persona y lo añade a `texto`, un `String`],
+    [```rs fn main() -> Result<(), String>```], [Deja usar `?` dentro de `main`],
+    [```rs assert!(edad > 0);```], [Pánico si la condición no se cumple],
+    [```rs todo!()```], [Pánico: marca lo que aún no has escrito],
+  ),
+  caption: [Más sobre errores.],
+  supplement: [Tabla],
+)
+
+Para ver qué funciones se llamaron hasta llegar a un pánico (el _backtrace_), en Linux y macOS:
+
+```sh
+RUST_BACKTRACE=1 cargo run
+```
+
+En Windows:
+
+```powershell
+$env:RUST_BACKTRACE=1; cargo run
+```
+
 == Atributos y macros <ref-macros>
 
 Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.
