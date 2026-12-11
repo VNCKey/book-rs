@@ -15,5 +15,6 @@
 #include "15-lifetimes/mod.typ"
 #include "16-tests/mod.typ"
 #include "17-punteros/mod.typ"
-#include "18-async/mod.typ"
-#include "19-conclusion/mod.typ"
+#include "18-concurrencia/mod.typ"
+#include "19-async/mod.typ"
+#include "20-conclusion/mod.typ"

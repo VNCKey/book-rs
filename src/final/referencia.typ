@@ -559,6 +559,24 @@ Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarla
   supplement: [Tabla],
 )
 
+== Concurrencia <ref-concurrencia>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs RwLock::new(datos)```], [Como `Mutex`, pero deja leer a muchos hilos a la vez (`read()`) o escribir a uno solo (`write()`)],
+    [```rs AtomicUsize::new(0)```], [Un número que varios hilos cambian sin candado: `fetch_add(1, Ordering::SeqCst)`. En `std::sync::atomic`],
+    [```rs thread::scope(|s| { s.spawn(|| …); })```], [Hilos que pueden usar préstamos: todos terminan antes de salir del `scope`],
+    [```rs thread::sleep(Duration::from_secs(1))```], [Detiene el hilo un tiempo],
+    [```rs recibir.recv()```], [Espera un mensaje: `Ok(valor)`, o `Err` si ya nadie puede enviar],
+    [```rs recibir.try_recv()```], [Mira si hay mensaje, sin esperar],
+    [```rs thread::available_parallelism()```], [Cuántos hilos pueden trabajar a la vez de verdad (los _cores_)],
+  ),
+  caption: [Más herramientas para hilos.],
+  supplement: [Tabla],
+)
+
 == Atributos y macros <ref-macros>
 
 Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.

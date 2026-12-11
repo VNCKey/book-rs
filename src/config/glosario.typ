@@ -19,6 +19,7 @@
   (key: "funcion", short: "función", description: [Bloque de instrucciones con nombre. Todo programa de Rust empieza en la función `main`.]),
   (key: "generico", short: "generic", description: [_Genérico_. Código con un hueco para un tipo (`<T>`), que sirve para muchos tipos sin escribirlo varias veces.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
+  (key: "hilo", short: "thread", description: [_Hilo_. Una tarea que el programa hace a la vez que las demás. Se crea con `thread::spawn`.]),
   (key: "iterador", short: "iterator", description: [_Iterador_. Un valor que da los elementos de algo de uno en uno, con `next()`, hasta que devuelve `None`.]),
   (key: "lifetime", short: "lifetime", description: [_Tiempo de vida_. El trozo del programa en el que existe una variable o un préstamo. Se escribe con `'`: `'a`, `'static`.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Casi siempre se reconoce por el `!`, como en `println!`; otras van dentro de `#[derive(…)]`.]),
