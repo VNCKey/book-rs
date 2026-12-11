@@ -81,7 +81,6 @@ impl Libro {
     fn cambiar_año(&mut self, nuevo: u32) {   // lo cambia
         self.año = nuevo;
     }
-
     fn vender(self) {                         // se lo queda
         println!("Vendido: {}", self.titulo);
     }
@@ -90,15 +89,13 @@ impl Libro {
 fn main() {
     let mut libro = Libro {
     };
-    libro.cambiar_año(2026);
-    println!("{}", libro.año);   // 2026
-    libro.vender();              // Vendido: Domina Rust
-    // aquí ya no puedes usar libro
+    libro.cambiar_año(2026);   // ahora libro.año es 2026
+    libro.vender();            // Vendido: Domina Rust
 }
 ```.text, (
   (line: 2, start: 21, end: 29, fill: rgb("#3d8ed9")),
-  (line: 6, start: 15, end: 18, fill: rgb("#d742f5")),
-), ..oculto(13, 3, [Domina Rust, Alex Villanueva, 2025], sangria: 4em))
+  (line: 5, start: 15, end: 18, fill: rgb("#d742f5")),
+), ..oculto(12, 3, [Domina Rust, Alex Villanueva, 2025], sangria: 4em))
 
 - *`cambiar_año` cambia el libro*, así que el libro tiene que ser `mut`.
 - *`vender` se queda el libro*: después, la variable `libro` ya no se puede usar.
@@ -119,15 +116,17 @@ impl Libro {
         }
     }
 }
-
-fn main() {
-    let libro = Libro::new("Domina Rust", "Alex Villanueva", 2025);
-    println!("{}", libro.titulo);   // Domina Rust
-}
 ```.text, (
   (line: 2, start: 53, end: 56, fill: rgb("#3d8ed9")),
   (line: 3, start: 9, end: 14, fill: rgb("#d742f5")),
 ))
+
+Se usa así:
+
+```rust
+let libro = Libro::new("Domina Rust", "Alex Villanueva", 2025);
+println!("{}", libro.titulo);   // Domina Rust
+```
 
 Dos detalles:
 
