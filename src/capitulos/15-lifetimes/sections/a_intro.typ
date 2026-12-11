@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_17.typ": colgante
+#import "/src/figuras/capitulo_18.typ": colgante
 
 = Lifetimes
 

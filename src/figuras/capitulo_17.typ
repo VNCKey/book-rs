@@ -1,54 +1,47 @@
-// Figuras del capítulo 17: Lifetimes (hechas con el kit)
+// Figuras del capítulo 17: Módulos (hechas con el kit)
 #import "/src/config/tema.typ": *
 #import "kit.typ": *
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#let _alto = 0.62
-#let _y(i) = -i * _alto
-
-// Código a la izquierda y, a la derecha, una barra por variable: cuánto vive.
-// barras: (nombre, primera línea, última línea, dueño?). error: (línea, texto). marco: (nombre, desde, hasta) en naranja
-#let _vidas(lineas, barras, error: none, marco: none, ancho: 7.6) = canvas({
+#let _caja(a, b, nombre, color, grueso: 1.2pt, fondo: 94%) = {
   import draw: *
-  for (i, l) in lineas.enumerate() {
-    content((0, _y(i)), anchor: "west", codigo(l, tam: 10pt))
-  }
-  for (k, (nombre, desde, hasta, duenio)) in barras.enumerate() {
-    let x = ancho + k * 1.5
-    let c = if duenio { kit-dato } else { kit-importante }
-    content((x, _y(desde) + 0.5), anchor: "base", codigo(nombre, tam: 9.5pt))
-    line((x, _y(desde) + 0.2), (x, _y(hasta) - 0.2), stroke: (paint: c, thickness: 2.4pt, dash: if duenio { none } else { "dashed" }, cap: "round"))
-  }
-  if marco != none {
-    let (nombre, desde, hasta) = marco
-    let x = ancho - 0.75
-    line((x + 0.15, _y(desde) + 0.2), (x, _y(desde) + 0.2), (x, _y(hasta) - 0.2), (x + 0.15, _y(hasta) - 0.2), stroke: 1.4pt + kit-bien)
-    content((x + 0.08, _y(desde) + 0.5), anchor: "base", text(weight: "bold", codigo(nombre, tam: 10pt, color: kit-bien)))
-  }
-  if error != none {
-    let (linea, texto) = error
-    let x = ancho + (barras.len() - 1) * 1.5
-    content((x, _y(linea)), icono(false, tam: 13pt))
-    content((x, _y(linea) - 0.35), anchor: "north", text(9.5pt, fill: kit-error, style: "italic", texto))
-  }
-})
+  rect(a, b, radius: 0.12, fill: color.lighten(fondo), stroke: grueso + color)
+  content((a.at(0) + 0.2, b.at(1) - 0.2), anchor: "north-west", nombre)
+}
 
-// Un préstamo que dura más que su dueño
-#let colgante = figure(kind: image,
-  caption: [Cada barra es la vida de una variable: continua la del dueño, discontinua la del préstamo. `r` sigue viva cuando `x` ya se borró.],
-  _vidas(
-    ("let r;", "{", "    let x = 10;", "    r = &x;", "}   // aquí se borra x", "println!(\"{}\", r);"),
-    (("x", 2, 4, true), ("r", 3, 5, false)),
-    error: (5, [`x` ya no existe]),
-  ))
+// Package ⊃ crates ⊃ módulos ⊃ funciones
+#let niveles = figure(kind: image,
+  caption: [Un _package_ tiene uno o dos _crates_ (un programa, una librería), y cada _crate_, sus módulos: cajones dentro de cajones.],
+  canvas({
+    import draw: *
+    _caja((0, 0), (12.4, 5.2), [#text(10.5pt, weight: "bold", fill: rust-dark)[package] #h(4pt) #codigo("tienda", tam: 10pt) #h(4pt) #text(9.5pt, fill: rust-mid, style: "italic")[(con su `Cargo.toml`)]], kit-contexto, fondo: 97%)
+    _caja((0.4, 0.4), (4.4, 4.4), [#text(10pt, weight: "bold", fill: rust-dark)[crate: programa] \ #codigo("src/main.rs", tam: 9pt, color: rust-mid)], kit-importante)
+    content((2.4, 2), align(center, codigo("fn main()", tam: 10pt)))
+    _caja((4.8, 0.4), (12, 4.4), [#text(10pt, weight: "bold", fill: rust-dark)[crate: librería] \ #codigo("src/lib.rs", tam: 9pt, color: rust-mid)], kit-importante)
+    _caja((5.2, 0.7), (11.7, 3.3), [#text(9.5pt, fill: rust-dark)[módulo] #codigo("precios", tam: 10pt)], kit-dato)
+    content((6.9, 1.9), codigo("con_iva", tam: 9.5pt))
+    content((6.9, 1.2), codigo("iva", tam: 9.5pt))
+    _caja((8.4, 0.95), (11.45, 2.65), [#text(9.5pt, fill: rust-dark)[módulo] #codigo("ofertas", tam: 10pt)], kit-dato)
+    content((9.9, 1.4), codigo("rebajado", tam: 9.5pt))
+  }))
 
-// mas_largo: 'a es la vida más corta de las dos
-#let vida-a = figure(kind: image,
-  caption: [`'a` (en verde) es lo que viven *los dos* textos a la vez: la vida de `corto`. `resultado` no puede usarse fuera de ella.],
-  _vidas(
-    ("let largo = String::from(\"ferrocarril\");", "let resultado;", "{", "    let corto = String::from(\"sol\");", "    resultado = mas_largo(&largo, &corto);", "}   // aquí se borra corto", "println!(\"{}\", resultado);"),
-    (("largo", 0, 6, true), ("corto", 3, 5, true), ("resultado", 4, 6, false)),
-    error: (6, [fuera de `'a`]),
-    marco: ("'a", 3, 5),
-    ancho: 10.8,
-  ))
+// Privado por defecto: desde fuera solo se ve lo que lleva pub
+#let privado = figure(kind: image,
+  caption: [Desde fuera del módulo solo se puede usar lo que lleva `pub`. Dentro, todo se ve.],
+  canvas({
+    import draw: *
+    let va(c, discontinua: false) = (stroke: (paint: c, thickness: 1.4pt, dash: if discontinua { "dashed" } else { none }), mark: (end: "stealth", fill: c, stroke: (dash: none)))
+    // el módulo: una pared
+    rect((4, -1.9), (9.4, 1.1), radius: 0.12, fill: kit-dato.lighten(94%), stroke: 2pt + kit-dato)
+    content((4.2, 0.85), anchor: "north-west", [#text(9.5pt, fill: rust-dark)[módulo] #codigo("precios", tam: 10pt)])
+    // con_iva, en la pared: es la puerta
+    content((4, 0), box(inset: (x: 6pt, y: 4pt), radius: 3pt, fill: white, stroke: 1.2pt + kit-bien, [#codigo("pub", tam: 9pt, color: kit-bien) #codigo("con_iva", tam: 10pt)]))
+    content((7.9, -1.2), box(inset: (x: 6pt, y: 4pt), radius: 3pt, fill: white, stroke: 1pt + kit-contexto, codigo("iva", tam: 10pt)))
+    // main, fuera
+    content((-0.6, -0.6), box(inset: (x: 7pt, y: 5pt), radius: 3pt, fill: luma(246), stroke: 1pt + kit-contexto, codigo("main", tam: 10pt)))
+    line((0, -0.35), (2.75, 0), ..va(kit-bien))
+    content((1.4, 0.3), icono(true, tam: 10pt))
+    line((0, -0.85), (3.85, -1.2), ..va(kit-error, discontinua: true))
+    content((1.9, -1.4), icono(false, tam: 10pt))
+    line((5.15, -0.3), (7.45, -1.0), ..va(kit-dato))
+  }))

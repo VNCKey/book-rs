@@ -1,7 +1,8 @@
-# Capítulo 17 original (Lifetimes)
+# Capítulo 17 original (Modularidad)
 
-Copia del capítulo antes de reescribirlo (dic. 2026). Qué pasó con cada cosa:
+Copia del capítulo antes de reescribirlo (dic. 2026). Ahora va antes de Lifetimes. Qué pasó con cada cosa:
 
-- El préstamo que dura más que su dueño, `'a` en funciones (`mas_largo`), por qué casi nunca se escribe, structs con `'a` y `'static`: en el capítulo, con figuras (`src/figuras/capitulo_17.typ`).
-- Las tres reglas para no escribirlo (_elision_), `impl<'a>`, enums con `'a`, varios _lifetimes_ (`'a`, `'b`), `T: 'a` y _traits_ con _lifetimes_: Referencia rápida (`ref-lifetimes`).
-- `primera_palabra` con `as_bytes`: cambiado por una versión con `split`, más corta.
+- _Packages_, _crates_ (programa y librería), `mod`, `pub`, rutas, `use`, `crate::`, `super::`, módulos en archivos y carpetas, librerías externas: en el capítulo, con figuras (`src/figuras/capitulo_17.typ`). Un solo ejemplo, `tienda` con `precios` y `ofertas`, en vez de varios.
+- `self::`, `pub(crate)`, `pub(super)`, `use …::*`, `use … as`, `pub use` y el estilo antiguo con `mod.rs`: Referencia rápida (`ref-modulos`).
+- Corregido: en el ejemplo de `lib.rs`, `main.rs` usaba `crate::calculadora`; desde el programa hay que usar el nombre del _package_.
+- Los ejemplos de abuelo, padre e hijo con emojis: quitados; `super::` se explica con `ofertas`.

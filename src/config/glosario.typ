@@ -27,6 +27,7 @@
   (key: "referencia", short: "referencia", description: [Un préstamo de un valor, escrito con `&` (para leer) o `&mut` (para cambiar). Apunta al valor sin ser su dueño.]),
   (key: "option", short: "Option", description: [Tipo de Rust para un valor que puede faltar: `Some(valor)` si lo hay, `None` si no. Como una caja que puede venir vacía.]),
   (key: "panico", short: "pánico", description: [Cuando un programa de Rust encuentra un error que no puede resolver, se detiene y te avisa con un mensaje. No es un desastre: es Rust protegiéndote.]),
+  (key: "modulo", short: "módulo", description: [_Module_. Un cajón con nombre dentro de un _crate_ que agrupa funciones, structs y enums. Se crea con `mod`, y lo que hay dentro es privado salvo lo que lleva `pub`.]),
   (key: "patron", short: "patrón", description: [En inglés, _pattern_. La forma que debe tener un valor para entrar en un brazo de `match`, como `Some(x)`.]),
   (key: "procesador", short: "procesador (CPU)", description: [La pieza que hace los cálculos y sigue las instrucciones de los programas. En la cocina del libro, el cocinero.]),
   (key: "ram", short: "RAM", description: [La memoria donde está lo que se usa ahora mismo: muy rápida, pero se borra al apagar. En la cocina del libro, la mesa.]),

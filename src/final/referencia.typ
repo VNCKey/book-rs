@@ -509,6 +509,26 @@ $env:RUST_BACKTRACE=1; cargo run
   supplement: [Tabla],
 )
 
+== Módulos <ref-modulos>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs self::iva()```], [Ruta desde el módulo actual (casi nunca hace falta)],
+    [```rs super::super::f()```], [Sube dos niveles],
+    [```rs pub(crate) fn f()```], [Pública dentro del _crate_, pero no para otros _crates_],
+    [```rs pub(super) fn f()```], [Pública solo para el módulo que contiene a este],
+    [```rs use precios::ofertas as of;```], [Atajo con otro nombre: `of::rebajado`],
+    [```rs use std::collections::*;```], [Trae todo lo público de esa ruta (mejor nombrar lo que usas)],
+    [```rs pub use ofertas::rebajado;```], [Atajo que también pueden usar desde fuera: `precios::rebajado`],
+    [```rs mod precios;``` → `src/precios/mod.rs`], [Estilo antiguo, aún válido: el módulo en `mod.rs` dentro de su carpeta],
+    [```rs #[path = "otro.rs"] mod precios;```], [Busca el módulo en otro archivo],
+  ),
+  caption: [Más sobre módulos y rutas.],
+  supplement: [Tabla],
+)
+
 == Lifetimes <ref-lifetimes>
 
 Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.
