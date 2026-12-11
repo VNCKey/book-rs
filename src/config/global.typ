@@ -126,6 +126,13 @@
   show heading.where(level: 5): it => block(above: 1.1em, below: 0.6em, sticky: true,
     text(10.5pt, weight: "bold", style: "italic", fill: rust-mid, it.body))
 
+  // en los títulos, el código en línea se ve como las demás palabras: misma letra y tamaño, sin recuadro
+  // (va después de los demás `show heading`: si no, esos la anulan)
+  show heading: it => {
+    show raw.where(block: false): r => text(font: "EB Garamond", size: 1.25em, r.text) // 1.25 deshace el 0.8 que Typst aplica al código
+    it
+  }
+
   // ── Párrafos ──────────────────────────────────────────────
   set par(
     justify: true,

@@ -24,6 +24,6 @@
     link(it.element.location(), fila),
   )
 }
-// Código en los títulos (`Vec`): en el índice, solo la letra de código, sin el fondo de cajita
-#show raw: it => text(font: ("JetBrains Mono", "IBM Plex Mono"), size: 0.92em, it.text)
+// Código en los títulos (`Vec`): igual que las demás palabras, como en los propios títulos
+#show raw: it => text(font: "EB Garamond", size: 1.25em, it.text)
 #outline(depth: 2)
