@@ -360,3 +360,102 @@ En los ejemplos, `m` es `HashMap::from([("Ana", 30), ("Luis", 25)])`.
   caption: [Otras colecciones de `std::collections`.],
   supplement: [Tabla],
 )
+
+== Structs <ref-structs>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs struct Punto(i32, i32);```], [Struct con campos sin nombre (_tuple struct_): se crea con ```rs Punto(10, 20)``` y se lee con `p.0`],
+    [```rs struct Vacio;```], [Struct sin campos (_unit struct_): se crea con `Vacio`],
+    [```rs let Libro { titulo, .. } = libro;```], [Saca solo un campo],
+    [```rs fn igual(&self, otro: &Self) -> bool```], [Método que recibe otro valor del mismo tipo],
+    [```rs fn sumar(mut self, x: u32) -> Self```], [Devuelve el mismo valor, para encadenar: ```rs c.sumar(1).sumar(2)```],
+    [```rs texto.trim().to_uppercase()```], [Encadenar: cada método trabaja sobre lo que devuelve el anterior],
+  ),
+  caption: [Más sobre structs y métodos.],
+  supplement: [Tabla],
+)
+
+== Atributos y macros <ref-macros>
+
+Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Atributo], [Qué hace],
+    [```rs #[derive(Debug)]```], [Escribe código para un struct o un enum],
+    [```rs #[test]```], [Marca una función como prueba: la ejecuta `cargo test`],
+    [```rs #[cfg(test)]```], [Lo de abajo solo se compila al probar],
+    [```rs #[allow(dead_code)]```], [No avises si esto no se usa],
+    [```rs #[must_use]```], [Avisa si alguien ignora el resultado de la función],
+  ),
+  caption: [Los atributos más usados.],
+  supplement: [Tabla],
+)
+
+Dentro de `derive` puedes poner:
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué permite], [También necesita],
+    [`Debug`], [Imprimir con `{:?}`, o con `{:#?}`, un campo por línea], [—],
+    [`Clone`], [Copiar con `.clone()`], [—],
+    [`Copy`], [Copiarse solo, en vez de moverse], [`Clone`],
+    [`PartialEq`], [Comparar con `==` y `!=`], [—],
+    [`Eq`], [Promete que todo valor es igual a sí mismo (los `f64` no pueden)], [`PartialEq`],
+    [`PartialOrd`], [Comparar con `<` y `>`, campo por campo], [`PartialEq`],
+    [`Ord`], [Ordenar una lista con `sort`], [`Eq`, `PartialOrd`],
+    [`Hash`], [Usarlo como clave de un `HashMap`], [`Eq`],
+    [`Default`], [Crear uno con valores por defecto: ```rs Libro::default()```], [—],
+  ),
+  caption: [Lo que se puede derivar.],
+  supplement: [Tabla],
+)
+
+Todos los campos del struct deben saber hacer lo mismo: no puedes derivar `Copy` si hay un `String`, porque un `String` no se copia. Sin `derive`, tendrías que escribir el código tú. Para comparar dos puntos, `PartialEq` escribe algo así:
+
+```rust
+struct Punto {
+    x: i32,
+    y: i32,
+}
+
+impl PartialEq for Punto {
+    fn eq(&self, otro: &Self) -> bool {
+        self.x == otro.x && self.y == otro.y
+    }
+}
+```
+
+Una *macro* escribe código antes de que el programa se compile. Hay cuatro clases:
+
+#figure(
+  table(
+    columns: (auto, auto, 1fr),
+    [Clase], [Se usa así], [Cómo se crea],
+    [Con reglas], [```rs println!("hola")```], [Con `macro_rules!`, en tu propio programa],
+    [De función], [```rs sql!(…)```], [En un proyecto aparte: se usa igual que la anterior, pero hace cosas más complejas],
+    [De `derive`], [```rs #[derive(Debug)]```], [En un proyecto aparte; las de las tablas ya vienen con Rust],
+    [De atributo], [```rs #[tokio::main]```], [En un proyecto aparte: cambia el código de debajo],
+  ),
+  caption: [Las cuatro clases de macros.],
+  supplement: [Tabla],
+)
+
+Las más sencillas se crean con `macro_rules!`. Esta recibe una expresión, a la que llama `$x`, y escribe la multiplicación:
+
+```rust
+macro_rules! cuadrado {
+    ($x:expr) => {
+        $x * $x
+    };
+}
+
+fn main() {
+    println!("{}", cuadrado!(5));   // 25
+}
+```

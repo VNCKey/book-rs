@@ -1,6 +1,7 @@
 // Palabras del glosario (paquete glossarium). En el texto: #termino("clave")[palabra]
 // La "key" va sin tildes para que el orden alfabético salga bien.
 #let terminos = (
+  (key: "atributo", short: "atributo", description: [En inglés, _attribute_. Nota para el compilador sobre lo que viene debajo. Va entre `#[` y `]`, como `#[derive(Debug)]`.]),
   (key: "bit", short: "bit", description: [La unidad más pequeña de información: un 0 o un 1, como un interruptor apagado o encendido.]),
   (key: "bufer", short: "buffer", description: [_Búfer_. Espacio reservado en la memoria para guardar datos, como un vaso para el agua.]),
   (key: "byte", short: "byte", description: [Grupo de 8 bits. Puede tomar 256 valores distintos, por ejemplo un número del 0 al 255.]),
@@ -15,7 +16,7 @@
   (key: "enlazador", short: "linker", description: [Enlazador: el programa que junta las piezas que produce el compilador en un solo ejecutable.]),
   (key: "funcion", short: "función", description: [Bloque de instrucciones con nombre. Todo programa de Rust empieza en la función `main`.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
-  (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Se reconoce por el `!`, como en `println!`.]),
+  (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Casi siempre se reconoce por el `!`, como en `println!`; otras van dentro de `#[derive(…)]`.]),
   (key: "pila", short: "stack (pila)", description: [La zona ordenada de la memoria: los datos se apilan y se quitan en orden inverso, como platos. Muy rápida, pero solo para datos de tamaño fijo.]),
   (key: "heap", short: "heap", description: [La zona libre de la memoria (en español, _montón_), para datos que pueden crecer, como un `String`. Más lenta que la pila: hay que buscar un hueco.]),
   (key: "referencia", short: "referencia", description: [Un préstamo de un valor, escrito con `&` (para leer) o `&mut` (para cambiar). Apunta al valor sin ser su dueño.]),
@@ -24,6 +25,7 @@
   (key: "procesador", short: "procesador (CPU)", description: [La pieza que hace los cálculos y sigue las instrucciones de los programas. En la cocina del libro, el cocinero.]),
   (key: "ram", short: "RAM", description: [La memoria donde está lo que se usa ahora mismo: muy rápida, pero se borra al apagar. En la cocina del libro, la mesa.]),
   (key: "recolector", short: "garbage collector", description: [_Recolector de basura_. Ayudante de lenguajes como Java o Python que libera la memoria que ya no se usa mientras el programa funciona. Rust no lo necesita.]),
+  (key: "struct", short: "struct", description: [_Estructura_. Un tipo que inventas tú y que junta varios datos, cada uno con su nombre.]),
   (key: "target", short: "target", description: [_Objetivo_. El destino para el que el compilador traduce tu programa: un procesador y un sistema, como Linux en Intel/AMD, Android en ARM o la web con WebAssembly.]),
   (key: "utf8", short: "UTF-8", description: [La forma de guardar el texto en bytes que usa Rust: cada símbolo ocupa de 1 a 4 bytes, según lo necesite.]),
   (key: "unicode", short: "Unicode", description: [La lista mundial que le da un número a cada símbolo de todos los idiomas, emojis incluidos. La `A` es el 65; el 🦀, el 129 408.]),

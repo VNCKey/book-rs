@@ -17,3 +17,8 @@
   // el estilo (números, colores suaves) viene de las reglas de codly en global.typ
   marco-codigo(lang, codly.new(raw(texto, block: true, lang: lang), highlights: highlights, ..opciones), archivo: archivo)
 }
+
+// Oculta en `resaltado` las n líneas que irían antes de la línea `pos`:
+// #resaltado(texto, (), ..oculto(2, 3, [los mismos campos]))
+#let oculto(pos, n, idea, sangria: 2em) = arguments(skips: ((pos, n),), skip-number: none,
+  skip-line: text(fill: luma(130))[#h(sangria)⋯ #emph(idea)])

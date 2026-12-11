@@ -14,6 +14,11 @@ Valen para cualquier persona o IA que escriba o revise el libro.
 - Si un tipo aparece antes de su capítulo (`i32`, `u32`), dar al menos cómo leer su nombre.
 - Lo avanzado no se borra: va a la «Referencia rápida» al final del libro (`src/final/referencia.typ`, tablas cortas de métodos por tipo; en el capítulo se enlaza con `#ver-referencia(<ref-...>)`) o al capítulo donde se usa de verdad (copia en `archivo/` con nota de destino).
 
+- **Cada explicación se entiende sola** (cap. 11): usar solo el ejemplo que el lector tiene delante. Nada de variables de otros capítulos (`texto`, `notas`) ni nombres que salen de la nada (`Cancion`) para explicar algo: si el lector se olvidó, se pierde. Si hace falta recordar algo, decirlo en la misma frase («`push`, que añade un valor a una lista»).
+- **En un bloque de código se explica solo lo nuevo**: ni se repite lo que ya enseñó otro capítulo (`-> bool`) ni se deja sin explicar un signo nuevo (`&self`).
+- **Definición real, no solo el ejemplo**: primero qué es para cualquier caso («`self` es el primer parámetro de un método…») y después qué es en el ejemplo («aquí, el libro»).
+- **Lo que va junto se explica junto**: campo y valor salen de la misma línea (`año: 2025`), y las piezas del código se explican antes de la `#salida`.
+
 ## Visual antes que texto
 - Si un bloque de texto se puede dibujar, se dibuja. Figuras **compactas**: mucho significado en poco espacio (una franja mejor que dos cajas grandes).
 - Todas las figuras con el kit `src/figuras/kit.typ`. Colores con significado fijo: naranja Rust = lo importante; azul = datos/resultados; rojo = error; verde = bien; gris = contexto.
@@ -52,6 +57,9 @@ Valen para cualquier persona o IA que escriba o revise el libro.
 - Empezar desde algo que el lector ya conoce y una pregunta («Cada variable que creas ocupa un sitio en la memoria. ¿Qué pasa con ese sitio cuando ya no se usa?»). Nada de arranques en frío ni frases que no conectan con nada.
 - **Sin frases de presentador** que hablan del propio libro o capítulo («Este capítulo lo cuenta en pocas páginas», «Vamos despacio y con dibujos», «Veamos…» de relleno): suenan a IA, no a libro. Ir directo a la idea.
 - Sin afirmaciones de más: si Rust tiene un coste (cuesta aprenderlo), decirlo.
+
+- **Títulos sin aspecto de código**: las palabras de Rust en un título o en el índice van con la misma letra y tamaño que las demás, sin recuadro (lo hace solo `global.typ`).
+- En el código, `año` se escribe con ñ.
 
 ## Cajas y elementos repetidos
 - Mismo aspecto en todo el libro: tablas, cajas, bloques de código y salidas.
