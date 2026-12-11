@@ -509,6 +509,36 @@ $env:RUST_BACKTRACE=1; cargo run
   supplement: [Tabla],
 )
 
+== Lifetimes <ref-lifetimes>
+
+Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.
+
+#figure(
+  table(
+    columns: (1fr, auto),
+    [Regla], [Ejemplo: escribes → Rust entiende],
+    [Cada préstamo de entrada recibe su propio _lifetime_], [```rs fn f(a: &str, b: &str)``` → ```rs fn f<'a, 'b>(a: &'a str, b: &'b str)```],
+    [Si solo hay un préstamo de entrada, el resultado recibe el suyo], [```rs fn f(a: &str) -> &str``` → ```rs fn f<'a>(a: &'a str) -> &'a str```],
+    [En un método con `&self`, el resultado recibe el de `self`], [```rs fn f(&self, b: &str) -> &str``` → el resultado vive como `self`],
+  ),
+  caption: [Cuándo no hace falta escribir los _lifetimes_ (_lifetime elision_).],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué significa],
+    [```rs fn f<'a, 'b>(a: &'a str, b: &'b str) -> &'b str```], [Dos vidas distintas: el resultado solo depende de `b`],
+    [```rs impl<'a> Extracto<'a> { … }```], [Métodos de un struct con _lifetime_: se anuncia como `impl<T>`],
+    [```rs enum Mensaje<'a> { Texto(&'a str), Numero(i32) }```], [Un enum que guarda un préstamo, igual que un struct],
+    [```rs fn f<'a, T: Debug + 'a>(x: &'a T)```], [`T: 'a`: lo que haya dentro de `T` vive, al menos, `'a`],
+    [```rs trait Registro<'a> { fn guardar(&self, m: &'a str); }```], [Un _trait_ con _lifetime_],
+  ),
+  caption: [Más formas de usar _lifetimes_.],
+  supplement: [Tabla],
+)
+
 == Atributos y macros <ref-macros>
 
 Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.

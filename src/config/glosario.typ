@@ -20,6 +20,7 @@
   (key: "generico", short: "generic", description: [_Genérico_. Código con un hueco para un tipo (`<T>`), que sirve para muchos tipos sin escribirlo varias veces.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
   (key: "iterador", short: "iterator", description: [_Iterador_. Un valor que da los elementos de algo de uno en uno, con `next()`, hasta que devuelve `None`.]),
+  (key: "lifetime", short: "lifetime", description: [_Tiempo de vida_. El trozo del programa en el que existe una variable o un préstamo. Se escribe con `'`: `'a`, `'static`.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Casi siempre se reconoce por el `!`, como en `println!`; otras van dentro de `#[derive(…)]`.]),
   (key: "pila", short: "stack (pila)", description: [La zona ordenada de la memoria: los datos se apilan y se quitan en orden inverso, como platos. Muy rápida, pero solo para datos de tamaño fijo.]),
   (key: "heap", short: "heap", description: [La zona libre de la memoria (en español, _montón_), para datos que pueden crecer, como un `String`. Más lenta que la pila: hay que buscar un hueco.]),
