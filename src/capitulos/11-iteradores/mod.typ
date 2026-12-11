@@ -1,1 +1,5 @@
-#include "sections/a.typ"
+#include "sections/a_intro.typ"
+#include "sections/b_recorrer.typ"
+#include "sections/c_closures.typ"
+#include "sections/d_cadenas.typ"
+#include "sections/e_resumen.typ"

@@ -455,6 +455,40 @@ En Windows:
 $env:RUST_BACKTRACE=1; cargo run
 ```
 
+== Iteradores <ref-iteradores>
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Con `[7, 4, 9, 5, 10]`],
+    [```rs notas.iter().rev()```], [Al revés], [`10 5 9 4 7`],
+    [```rs notas.iter().enumerate()```], [Posición y valor], [`(0, 7)`, `(1, 4)`…],
+    [```rs nombres.iter().zip(notas.iter())```], [Une dos iteradores en pares; para en el más corto], [`("Ana", 7)`…],
+    [```rs notas.iter().take(2)```], [Solo los primeros], [`7 4`],
+    [```rs notas.iter().skip(3)```], [Se salta los primeros], [`5 10`],
+    [```rs notas.iter().any(|n| *n == 10)```], [¿Alguno cumple?], [`true`],
+    [```rs notas.iter().all(|n| *n >= 5)```], [¿Todos cumplen?], [`false`],
+    [```rs notas.iter().position(|n| *n == 9)```], [Posición del primero que cumple (un `Option`)], [`Some(2)`],
+    [```rs notas.iter().fold(0, |total, n| total + n)```], [Acumula: empieza en `0` y suma cada valor], [`35`],
+  ),
+  caption: [Más métodos de los iteradores.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Escribes], [Qué hace], [Resultado],
+    [```rs notas.retain(|n| *n >= 5)```], [Deja en el vector solo los que cumplen], [`[7, 9, 5, 10]`],
+    [```rs notas.sort_by_key(|n| Reverse(*n))```], [Ordena según lo que da el _closure_ (aquí, de mayor a menor; `Reverse` está en `std::cmp`)], [`[10, 9, 7, 5, 4]`],
+    [```rs "hola".chars().rev().collect::<String>()```], [Le da la vuelta a un texto], [`"aloh"`],
+    [```rs "a1b2".chars().filter(|c| c.is_alphabetic()).collect::<String>()```], [Se queda solo con las letras], [`"ab"`],
+    [```rs mapa.entry("Ana").and_modify(|n| *n += 1)```], [Cambia el valor de una clave, si existe], [],
+  ),
+  caption: [Vectores, textos y mapas con _closures_.],
+  supplement: [Tabla],
+)
+
 == Atributos y macros <ref-macros>
 
 Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.
