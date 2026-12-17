@@ -610,6 +610,26 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
   supplement: [Tabla],
 )
 
+== Async <ref-async>
+
+Todo con Tokio (`cargo add tokio --features full`).
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs tokio::select! { a = uno() => a, b = otro() => b }```], [Espera a la *primera* que termine y cancela las demás],
+    [```rs timeout(Duration::from_secs(2), tarea()).await```], [Tiempo máximo: `Err` si tarda más (en `tokio::time`)],
+    [```rs tokio::task::spawn_blocking(|| calcular())```], [Lanza un cálculo largo en un hilo aparte, sin parar a las tareas `async`],
+    [```rs JoinSet::new()```], [Un grupo de tareas: `set.spawn(…)` y, al final, `set.join_all().await` (en `tokio::task`)],
+    [```rs tokio::sync::mpsc::channel(10)```], [Un canal para tareas: `send(v).await` y `recv().await`. El 10 es cuántos mensajes caben esperando],
+    [`Stream`], [Como un iterador, pero sus valores llegan poco a poco y se esperan con `.await` (librería `futures` o `tokio-stream`)],
+    [`reqwest`], [Librería para pedir páginas web y datos de internet con `async`],
+  ),
+  caption: [Más herramientas para _async_.],
+  supplement: [Tabla],
+)
+
 == Atributos y macros <ref-macros>
 
 #block(sticky: true)[Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.]

@@ -11,7 +11,7 @@ Llegaste hasta aquí. Empezaste sin saber qué es un compilador y ahora entiende
   columnas: 3,
   tarjeta("Base", none, [Fundamentos])[Instalar Rust, usar Cargo, variables, tipos y control de flujo.],
   tarjeta("Núcleo", none, [Lo propio de Rust])[Propiedad, préstamos, enums, `Option`, `Result` y tiempos de vida.],
-  tarjeta("Oficio", none, [Programar en serio])[Genéricos, traits, iteradores, módulos, pruebas y asincronía.],
+  tarjeta("Oficio", none, [Programar en serio])[Genéricos, traits, iteradores, módulos, tests, punteros inteligentes, hilos y _async_.],
 )
 
 == Qué sigue

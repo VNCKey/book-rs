@@ -1,6 +1,7 @@
 // Palabras del glosario (paquete glossarium). En el texto: #termino("clave")[palabra]
 // La "key" va sin tildes para que el orden alfabético salga bien.
 #let terminos = (
+  (key: "async", short: "async", description: [_Asíncrono_. Código que puede pausarse mientras espera (la red, un archivo, un temporizador) y dejar trabajar a otro, en el mismo hilo.]),
   (key: "atributo", short: "atributo", description: [En inglés, _attribute_. Nota para el compilador sobre lo que viene debajo. Va entre `#[` y `]`, como `#[derive(Debug)]`.]),
   (key: "bit", short: "bit", description: [La unidad más pequeña de información: un 0 o un 1, como un interruptor apagado o encendido.]),
   (key: "bufer", short: "buffer", description: [_Búfer_. Espacio reservado en la memoria para guardar datos, como un vaso para el agua.]),
@@ -17,6 +18,7 @@
   (key: "closure", short: "closure", description: [_Clausura_. Una función pequeña sin nombre que se escribe donde se usa: `|x| x * 2`.]),
   (key: "enum", short: "enum", description: [_Enumeración_. Un tipo que inventas tú con una lista de opciones; cada valor es una sola de ellas.]),
   (key: "funcion", short: "función", description: [Bloque de instrucciones con nombre. Todo programa de Rust empieza en la función `main`.]),
+  (key: "future", short: "future", description: [Lo que devuelve una función `async`: una tarea por hacer. No hace nada hasta que se espera con `.await`.]),
   (key: "generico", short: "generic", description: [_Genérico_. Código con un hueco para un tipo (`<T>`), que sirve para muchos tipos sin escribirlo varias veces.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
   (key: "hilo", short: "thread", description: [_Hilo_. Una tarea que el programa hace a la vez que las demás. Se crea con `thread::spawn`.]),
@@ -27,6 +29,7 @@
   (key: "heap", short: "heap", description: [La zona libre de la memoria (en español, _montón_), para datos que pueden crecer, como un `String`. Más lenta que la pila: hay que buscar un hueco.]),
   (key: "referencia", short: "referencia", description: [Un préstamo de un valor, escrito con `&` (para leer) o `&mut` (para cambiar). Apunta al valor sin ser su dueño.]),
   (key: "option", short: "Option", description: [Tipo de Rust para un valor que puede faltar: `Some(valor)` si lo hay, `None` si no. Como una caja que puede venir vacía.]),
+  (key: "runtime", short: "runtime", description: [En _async_, el programa que reparte el trabajo entre las tareas que esperan. El más usado en Rust es Tokio.]),
   (key: "smart-pointer", short: "smart pointer", description: [_Puntero inteligente_. Un valor que apunta a otro (casi siempre en el heap) y además hace algo más, como borrarlo al terminar o contar sus dueños: `Box`, `Rc`, `String`, `Vec`.]),
   (key: "test", short: "test", description: [_Prueba_. Función marcada con `#[test]` que comprueba que otra da el resultado esperado. Se ejecutan con `cargo test`.]),
   (key: "panico", short: "pánico", description: [Cuando un programa de Rust encuentra un error que no puede resolver, se detiene y te avisa con un mensaje. No es un desastre: es Rust protegiéndote.]),
