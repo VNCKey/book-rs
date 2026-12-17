@@ -19,7 +19,7 @@
   #place(top + center, dy: 9.3cm, text(17pt, style: "italic", fill: cols.at(1))[#libro.lema])
 
   // guiño a Rust: el primer programa, coloreado a mano
-  #place(top + center, dy: 23.9cm, {
+  #place(top + center, dy: 25.2cm, {
     set text(font: "JetBrains Mono", size: 11pt, fill: luma(190))
     let c(color, t) = text(fill: color, t)
     c(cols.at(0), "fn "); c(cols.at(2), "main"); "() { "
