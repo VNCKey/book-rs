@@ -573,6 +573,25 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
   supplement: [Tabla],
 )
 
+== Punteros inteligentes <ref-punteros>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs Rc::strong_count(&r)```], [Cuántos dueños tiene un `Rc`],
+    [```rs Rc::ptr_eq(&a, &b)```], [¿Apuntan `a` y `b` al mismo valor?],
+    [```rs Rc::downgrade(&r)```], [Crea un `Weak`: apunta al valor sin ser dueño (no suma a la cuenta). Sirve para que dos valores se apunten sin quedar en círculo y no borrarse nunca],
+    [```rs debil.upgrade()```], [De `Weak` a `Rc`, en un `Option`: `None` si el valor ya se borró],
+    [```rs Cell::new(5)```], [Como `RefCell`, para valores que se copian (números, `bool`…): `get()` y `set(6)`, sin préstamos ni pánicos],
+    [```rs celda.try_borrow_mut()```], [Como `borrow_mut()`, pero devuelve un `Result` en vez de entrar en pánico],
+    [```rs Cow<str>```], [_Copy on write_: presta un texto y solo lo copia si hace falta cambiarlo],
+    [```rs Box<dyn Area>```], [Un valor de cualquier tipo que cumple `Area` (ver _traits_)],
+  ),
+  caption: [Más sobre punteros inteligentes.],
+  supplement: [Tabla],
+)
+
 == Concurrencia <ref-concurrencia>
 
 #figure(

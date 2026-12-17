@@ -27,6 +27,7 @@
   (key: "heap", short: "heap", description: [La zona libre de la memoria (en español, _montón_), para datos que pueden crecer, como un `String`. Más lenta que la pila: hay que buscar un hueco.]),
   (key: "referencia", short: "referencia", description: [Un préstamo de un valor, escrito con `&` (para leer) o `&mut` (para cambiar). Apunta al valor sin ser su dueño.]),
   (key: "option", short: "Option", description: [Tipo de Rust para un valor que puede faltar: `Some(valor)` si lo hay, `None` si no. Como una caja que puede venir vacía.]),
+  (key: "smart-pointer", short: "smart pointer", description: [_Puntero inteligente_. Un valor que apunta a otro (casi siempre en el heap) y además hace algo más, como borrarlo al terminar o contar sus dueños: `Box`, `Rc`, `String`, `Vec`.]),
   (key: "test", short: "test", description: [_Prueba_. Función marcada con `#[test]` que comprueba que otra da el resultado esperado. Se ejecutan con `cargo test`.]),
   (key: "panico", short: "pánico", description: [Cuando un programa de Rust encuentra un error que no puede resolver, se detiene y te avisa con un mensaje. No es un desastre: es Rust protegiéndote.]),
   (key: "modulo", short: "módulo", description: [_Module_. Un cajón con nombre dentro de un _crate_ que agrupa funciones, structs y enums. Se crea con `mod`, y lo que hay dentro es privado salvo lo que lleva `pub`.]),
