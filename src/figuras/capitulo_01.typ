@@ -1013,20 +1013,20 @@
       content((cx, ys), text(12pt, weight: "bold", fill: rust-dark)[64 + 1 = 65])
       // la tabla de letras
       let tx = x(8) + 0.4
-      content((tx + 1.7, 0.75), anchor: "south", etiqueta(tam: 9pt)[tabla de letras (ASCII)])
+      content((tx + 1.7, 0.88), anchor: "south", etiqueta(tam: 9pt)[tabla de letras (ASCII)])
       let filas = (("64", "@"), ("65", "A"), ("66", "B"), ("67", "C"), ("97", "a"))
       for (k, (n, l)) in filas.enumerate() {
-        let y = 0.45 - k * 0.62
+        let y = 0.45 - k * 0.74
         let es = n == "65"
-        if k == 4 { content((tx + 1.7, y + 0.0), text(8pt, fill: luma(160))[⋮]) }
-        let y2 = if k == 4 { y - 0.32 } else { y }
-        rect((tx, y2 - 0.27), (tx + 3.4, y2 + 0.27), radius: 0.06,
+        if k == 4 { content((tx + 1.7, y + 0.02), text(8pt, fill: luma(160))[⋮]) }
+        let y2 = if k == 4 { y - 0.4 } else { y }
+        rect((tx, y2 - 0.26), (tx + 3.4, y2 + 0.26), radius: 0.08,
           fill: if es { rust-orange } else { luma(244) }, stroke: none)
         content((tx + 0.85, y2), codigo(n, tam: 10pt, color: if es { white } else { rust-mid }))
         content((tx + 2.55, y2), text(12pt, weight: "bold", fill: if es { white } else { rust-dark }, l))
       }
       // del 65 de la suma al 65 de la tabla
-      line((cx + 1.6, ys), (tx - 0.4, ys), (tx - 0.4, 0.45 - 0.62), (tx - 0.08, 0.45 - 0.62), ..flecha)
+      line((cx + 1.6, ys), (tx - 0.4, ys), (tx - 0.4, 0.45 - 0.74), (tx - 0.08, 0.45 - 0.74), ..flecha)
     }),
   )
 }
