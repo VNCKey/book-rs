@@ -81,7 +81,7 @@
 
 #page(
   fill: fondo,
-  header: context { set text(size: 9.5pt, fill: tenue); [#libro.nombre · #libro.subtitulo]; h(1fr); [Sobre el autor] },
+  header: none,
   footer: context align(right, text(fill: tenue, counter(page).display())),
 )[
   #set text(fill: texto-gris)
