@@ -16,9 +16,9 @@ Más formas de usar _traits_ (`where`, `Add`, tipos distintos en un vector…) e
 ]
 
 #ya-sabes[
-  Un _trait_, como `Area`, es una lista de métodos que un tipo promete tener. Un tipo la cumple con `impl Area for Circulo`. Una función que recibe `&impl Area` (o `T: Area`) acepta cualquier tipo que la cumpla, y el compilador lo comprueba. Un _trait_ puede traer métodos con cuerpo de serie. `Display` enseña a tu tipo a imprimirse con `{}`.
+  Un _trait_, como `Area`, es una lista de métodos que un tipo promete tener. Un tipo la cumple con `impl Area for Circulo`. Una función que recibe `&impl Area` (o `T: Area`) acepta cualquier tipo que la cumpla, y el compilador lo comprueba. Un _trait_ puede traer métodos con cuerpo de serie. `Display` enseña a tu tipo a imprimirse con `{}`, y `From` deja que el `?` convierta errores solo.
 ]
 
 #v(1fr)
 
-#camino-ferris([trait], [impl … for], [impl Area], [T: Area], [Display])
+#camino-ferris([trait], [impl … for], [T: Area], [Display], [From y ?])

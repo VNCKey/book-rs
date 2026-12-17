@@ -34,3 +34,5 @@ El `?` mira el `Result`. Si es un `Ok`, saca el valor y la función sigue. Si es
 #error-comun[
   #raw("the `?` operator can only be used in a function that returns `Result` or `Option`"): usaste `?` en una función que no devuelve un `Result`, así que no tiene cómo devolver el error.
 ]
+
+El `?` devuelve el error tal cual, así que tiene que ser del mismo tipo que el de tu función. Si son distintos, el `?` también puede convertirlo solo; para eso hacen falta los _traits_, y se ve con ellos.

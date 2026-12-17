@@ -500,6 +500,7 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
     [```rs impl Add for Punto {``` \ #h(1em)```rs type Output = Punto;``` \ #h(1em)```rs fn add(self, o: Punto) -> Punto``` \ ```rs }```], [Deja sumar dos `Punto` con `+`. `Sub`, `Mul` y `Neg` funcionan igual (en `std::ops`)],
     [```rs let v: Vec<Box<dyn Area>> =``` \ #h(1em)```rs vec![Box::new(circulo), Box::new(rect)];```], [Guarda tipos distintos que cumplen `Area` en un vector. `Box` se explica con los punteros],
     [```rs i64::from(5)```], [`From`: convierte de un tipo a otro sin perder nada],
+    [```rs impl From<ParseIntError> for MiError```], [Con esto, el `?` convierte un `ParseIntError` en `MiError` solo],
   ),
   caption: [Más sobre _traits_.],
   supplement: [Tabla],
