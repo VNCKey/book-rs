@@ -30,9 +30,8 @@
   place(dx: 10.5cm - 4cm, dy: -1.5cm, circle(radius: 4cm, stroke: none,
     fill: gradient.radial(naranja.transparentize(88%), naranja.transparentize(100%))))
   cometa(13.9, 3.5, -22deg, 2.6, semilla: 900)
-  // el logo dentro de un aro, donde iría tu foto
-  place(dx: 0.9cm, dy: 0.85cm, circle(radius: 1.45cm, fill: fondo, stroke: 1.4pt + naranja,
-    align(center + horizon, logo-vnc(ancho: 1.55cm, letras: false))))
+  // tu logo, solo, sin aro
+  place(dx: 0.8cm, dy: 0.75cm, box(width: 3.1cm, height: 3.1cm, align(center + horizon, logo-vnc(ancho: 2.5cm, letras: false))))
   place(dx: 4.6cm, dy: 1.15cm, {
     set par(spacing: 0.5em, leading: 0.5em)
     text(21pt, weight: "bold", fill: claro, libro.autor-completo)
