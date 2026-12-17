@@ -5,17 +5,17 @@
 
 // Dos controles en el camino del código: el compilador (reglas) y el test (resultado)
 #let dos-revisiones = {
-  let control(pos, nombre, papel, fondo) = node(pos, width: 2.8cm, height: 1.4cm, fill: fondo, inset: 5pt,
-    align(center, stack(spacing: 6pt, codigo(nombre, tam: 11pt, color: white), text(9pt, fill: white, papel))))
+  let control(pos, dibujo, nombre) = node(pos, inset: 4pt,
+    align(center, stack(spacing: 7pt, dibujo, codigo(nombre, tam: 10pt))))
   figure(kind: image,
-    caption: [Dos controles. El compilador (el inspector) revisa las reglas; el test prueba el plato: que `con_descuento(1000, 20)` dé `800`.],
+    caption: [Dos controles. El compilador (la lupa) revisa las reglas del código; el test (la balanza) compara lo que da `con_descuento(1000, 20)` con lo que esperas, `800`.],
     diagram(
       spacing: (26pt, 14pt),
       node-corner-radius: 6pt,
       edge-stroke: 1.2pt + rust-mid,
       node((0, 0), codigo("lib.rs", tam: 10pt), fill: noche.lighten(92%), inset: 8pt),
-      control((1, 0), "rustc", [revisa las reglas], rust-orange),
-      control((2, 0), "cargo test", [prueba el plato], azul),
+      control((1, 0), dibujo-lupa(), "rustc"),
+      control((2, 0), dibujo-balanza(), "cargo test"),
       node((3, 0), pildora(true, [800])),
       node((1, 1), pildora(false, [no compila])),
       node((2, 1), pildora(false, [980 ≠ 800])),

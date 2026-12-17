@@ -110,3 +110,33 @@
   let texto = if t != none { etiqueta(t, color: color, tam: 8pt) } else { [] }
   box(width: largo, align(center, stack(spacing: 2pt, texto, raya, hide(texto))))
 }
+
+// ── Dibujos reutilizables (cetz) ──────────────────────────────
+#import "@preview/cetz:0.3.4" as _cetz
+
+// Lupa sobre una hoja de código: el compilador, el inspector que revisa la receta
+#let dibujo-lupa(color: kit-importante, escala: 1) = _cetz.canvas(length: escala * 1cm, {
+  import _cetz.draw: *
+  rect((0, 0), (0.95, 1.2), radius: 0.07, fill: white, stroke: 1pt + kit-contexto)
+  for (y, fin) in ((0.95, 0.75), (0.75, 0.55), (0.55, 0.7), (0.35, 0.45)) {
+    line((0.17, y), (fin, y), stroke: (paint: kit-contexto.lighten(30%), thickness: 1.6pt, cap: "round"))
+  }
+  line((1.05, 0.08), (1.4, -0.27), stroke: (paint: color, thickness: 4pt, cap: "round"))
+  circle((0.82, 0.3), radius: 0.33, fill: color.lighten(85%).transparentize(25%), stroke: 2.2pt + color)
+})
+
+// Balanza de dos platos: compara dos cosas (assert_eq!). inclinada: el plato izquierdo baja
+#let dibujo-balanza(color: kit-dato, inclinada: false, escala: 1) = _cetz.canvas(length: escala * 1cm, {
+  import _cetz.draw: *
+  let t = (paint: color, thickness: 2pt, cap: "round", join: "round")
+  let d = if inclinada { 0.22 } else { 0 }
+  line((0.45, 0), (1.15, 0), stroke: t)
+  line((0.8, 0), (0.8, 1.15), stroke: t)
+  line((0.1, 1.05 - d), (1.5, 1.05 + d), stroke: t)
+  circle((0.8, 1.15), radius: 0.07, fill: color, stroke: none)
+  for (x, y) in ((0.1, 1.05 - d), (1.5, 1.05 + d)) {
+    line((x, y), (x - 0.26, y - 0.5), stroke: 0.8pt + color)
+    line((x, y), (x + 0.26, y - 0.5), stroke: 0.8pt + color)
+    bezier((x - 0.3, y - 0.5), (x + 0.3, y - 0.5), (x, y - 0.78), fill: color.lighten(80%), stroke: 1.4pt + color)
+  }
+})
