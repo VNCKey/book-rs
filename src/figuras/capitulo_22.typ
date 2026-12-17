@@ -35,3 +35,37 @@
       fila([], ((0, 300, 0.65, [hervir agua], kit-importante), (0, 200, 0.05, [cortar cebolla], kit-dato)), 300),
     )
   })
+
+// Debajo de un .await: el runtime pregunta (poll), el future contesta «aún no» (Pending)
+// y deja un aviso; cuando el temporizador avisa, el runtime vuelve a preguntar y recibe Ready.
+#let _flecha-v(x, y0, y1, c, t, lado: "east") = {
+  draw.line((x, y0), (x, y1), stroke: 1.1pt + c, mark: (end: "stealth", fill: c))
+  draw.content((x + (if lado == "east" { 0.12 } else { -0.12 }), (y0 + y1) / 2), anchor: if lado == "east" { "west" } else { "east" }, t)
+}
+#let por-dentro = figure(kind: image,
+  caption: [El _runtime_ pregunta (`poll`). El _future_ avanza hasta su espera y contesta «aún no» (`Pending`). Mientras, el hilo atiende otras tareas. Cuando el temporizador avisa, el _runtime_ vuelve a preguntar y recibe el valor (`Ready`).],
+  canvas(length: 1cm, {
+    let (arriba, abajo) = (1.6, 0)
+    for (y, n) in ((arriba, "runtime"), (abajo, "hervir_agua()")) {
+      draw.content((-0.3, y), anchor: "east", codigo(n, tam: 9.5pt, color: rust-dark))
+      draw.line((0, y), (11.2, y), stroke: 0.6pt + luma(205))
+    }
+    let pq(t) = codigo(t, tam: 8.5pt, color: kit-contexto)
+    // primera pregunta
+    _flecha-v(0.6, arriba - 0.1, abajo + 0.25, kit-dato, pq("poll"))
+    draw.rect((0.4, abajo - 0.22), (2.6, abajo + 0.22), radius: 0.08, fill: kit-importante.lighten(80%), stroke: 0.9pt + kit-importante)
+    draw.content((1.5, abajo), text(8.5pt, fill: rust-dark, [hasta el `sleep`]))
+    _flecha-v(2.4, abajo + 0.25, arriba - 0.1, kit-contexto, pq("Pending"), lado: "east")
+    // el hilo atiende otras tareas; el future espera
+    draw.rect((3.7, arriba - 0.22), (7.5, arriba + 0.22), radius: 0.08, fill: kit-gris, stroke: 0.8pt + kit-contexto)
+    draw.content((5.6, arriba), text(8.5pt, style: "italic", fill: rust-dark, [otras tareas]))
+    draw.line((2.8, abajo), (7.9, abajo), stroke: (paint: kit-contexto, thickness: 1.4pt, dash: "dashed"))
+    draw.content((5.35, abajo - 0.3), anchor: "north", text(8.5pt, style: "italic", fill: kit-contexto, [espera 300 ms sin gastar nada]))
+    // el aviso
+    _flecha-v(8.1, abajo + 0.25, arriba - 0.1, kit-importante, pq("¡listo!"), lado: "west")
+    // segunda pregunta y respuesta
+    _flecha-v(8.7, arriba - 0.1, abajo + 0.25, kit-dato, pq("poll"))
+    _flecha-v(10.2, abajo + 0.25, arriba - 0.1, kit-bien, codigo("Ready", tam: 8.5pt, color: kit-bien))
+    draw.rect((9.6, abajo - 0.22), (10.8, abajo + 0.22), radius: 0.08, fill: kit-bien.lighten(80%), stroke: 1.4pt + kit-bien)
+    draw.content((10.2, abajo), text(8.5pt, fill: rust-dark, [valor]))
+  }))

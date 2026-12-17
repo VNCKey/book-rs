@@ -624,6 +624,8 @@ Todo con Tokio (`cargo add tokio --features full`).
     [```rs JoinSet::new()```], [Un grupo de tareas: `set.spawn(…)` y, al final, `set.join_all().await` (en `tokio::task`)],
     [```rs tokio::sync::mpsc::channel(10)```], [Un canal para tareas: `send(v).await` y `recv().await`. El 10 es cuántos mensajes caben esperando],
     [`Stream`], [Como un iterador, pero sus valores llegan poco a poco y se esperan con `.await` (librería `futures` o `tokio-stream`)],
+    [```rs #[tokio::test]```], [Un test que puede ser `async`],
+    [`Pin`], [Fija un _future_ en la memoria para que no se mueva. Solo aparece si escribes _futures_ a mano o los guardas en un `Box` (`Box::pin`)],
     [`reqwest`], [Librería para pedir páginas web y datos de internet con `async`],
   ),
   caption: [Más herramientas para _async_.],

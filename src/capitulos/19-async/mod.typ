@@ -1,4 +1,5 @@
 #include "sections/a_intro.typ"
 #include "sections/b_await.typ"
 #include "sections/c_join.typ"
-#include "sections/d_resumen.typ"
+#include "sections/d_mas.typ"
+#include "sections/e_resumen.typ"

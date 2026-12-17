@@ -27,7 +27,7 @@ Más herramientas (esperar la primera que termine con `select!`, poner un tiempo
 ]
 
 #ya-sabes[
-  Una función `async` puede pausarse mientras espera y dejar trabajar a otras. Llamarla da un _future_, que no hace nada hasta el `.await`. Hace falta un _runtime_ que reparta las tareas, como Tokio, que se activa con `#[tokio::main]`. `tokio::join!` espera varias a la vez y `tokio::spawn` lanza tareas ligeras. Dentro de `async`, nunca pares el hilo: usa las versiones de Tokio.
+  Una función `async` puede pausarse mientras espera y dejar trabajar a otras. Llamarla da un _future_, que no hace nada hasta el `.await`. Hace falta un _runtime_ que reparta las tareas, como Tokio, que se activa con `#[tokio::main]`. `tokio::join!` espera varias a la vez y `tokio::spawn` lanza tareas ligeras, que terminan en cualquier orden. `timeout` corta una espera larga, y `#[tokio::test]` prueba funciones `async`. Dentro de `async`, nunca pares el hilo: usa las versiones de Tokio.
 ]
 
 #v(1fr)
