@@ -562,6 +562,24 @@ Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarla
   supplement: [Tabla],
 )
 
+== Tests <ref-tests>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs cargo test nombre```], [Solo los tests cuyo nombre contiene `nombre`],
+    [```rs cargo test -- --nocapture```], [Muestra lo que imprimen los tests con `println!` (si no, Cargo lo oculta cuando pasan)],
+    [```rs cargo test -- --test-threads=1```], [Los tests de uno en uno. Por defecto van a la vez, en varios hilos, para acabar antes],
+    [```rs #[ignore]```], [Encima de un `#[test]`: lo deja apartado (por ejemplo, uno muy lento). Se ejecuta con `cargo test -- --ignored`],
+    [```rs cargo test --doc```], [Solo los ejemplos de la documentación],
+    [```rs cargo test --test tienda```], [Solo el archivo `tests/tienda.rs`],
+    [```rs fn t() -> Result<(), String>```], [Un test que devuelve `Result`: dentro puedes usar `?`, y falla si devuelve `Err`],
+  ),
+  caption: [Más opciones para los tests.],
+  supplement: [Tabla],
+)
+
 == Concurrencia <ref-concurrencia>
 
 #figure(
