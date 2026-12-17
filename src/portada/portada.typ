@@ -1,4 +1,4 @@
-// Portada: galaxia espiral con figuras de física y matemática
+// Portada: galaxia espiral, esporas de la roya y curva de Hilbert en 3D
 #import "arte.typ": *
 #import "/src/config/libro.typ": *
 #set page(paper: "a4", margin: 0pt, fill: noche)

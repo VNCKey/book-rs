@@ -1,4 +1,4 @@
-// Dibujos de la portada, compartidos con "Cómo leer este libro"
+// Dibujos de la portada: galaxia, esporas de la roya (ángulo de oro) y curva de Hilbert en 3D
 #import "/src/config/tema.typ": *
 
 #let cols = (rust-orange, oro, azul)
@@ -56,34 +56,53 @@
 #let satelites() = {
   let rust = rust-orange
 
-  // 1. cono de luz (relatividad): pasado en naranja, futuro en azul
-  let (x, y, R, H) = (3.5, 13.5, 1.05, 1.25)
-  for (lado, color) in ((-1, azul), (1, rust)) {
-    for h in (0.34, 0.67, 1.0) {
-      curva(90, k => (x + h * R * calc.cos(k * tau), y + lado * h * H + h * 0.28 * calc.sin(k * tau)),
-        s: 0.6pt + color.transparentize(70% - h * 55%))
+  // 1. esporas de la roya (el hongo que dio nombre a Rust): filotaxis con el ángulo de oro
+  let (ex, ey, n-esporas) = (3.6, 13.7, 230)
+  let oro-ang = tau * (1 - 1 / 1.6180339887)   // 137,5°
+  let espora(n) = { let r = 0.092 * calc.sqrt(n); (ex + r * calc.cos(n * oro-ang), ey + r * calc.sin(n * oro-ang)) }
+  // las espirales de Fibonacci (21 y 34 brazos) que salen solas
+  for (salto, color) in ((21, rust), (34, azul)) {
+    for k in range(salto) {
+      linea(range(k + salto, n-esporas, step: salto).map(espora), 0.45pt + color.transparentize(25%))
     }
-    for i in range(14) { let t = i / 14 * tau
-      linea(((x, y), (x + R * calc.cos(t), y + lado * H + 0.28 * calc.sin(t))), 0.35pt + color.transparentize(40%)) }
   }
-  // línea de universo que cruza el presente
-  curva(60, k => { let v = 2 * k - 1; (x + 0.28 * calc.sin(v * 2.6), y - v * 1.55) }, s: 0.9pt + oro)
-  nodo(x, y, 0.08, color: white)
+  let tono-esporas = gradient.linear(white, oro, rust)
+  for n in range(1, n-esporas) {
+    let (px, py) = espora(n)
+    nodo(px, py, 0.012 + 0.03 * n / n-esporas, color: tono-esporas.sample(n / n-esporas * 100%))
+  }
 
-  // 2. superficie de error y descenso del gradiente (IA)
-  let alto(u, v) = (0.55 * (u * u + v * v)
-    - 0.9 * calc.exp(-3 * (calc.pow(u - 0.35, 2) + calc.pow(v - 0.2, 2))))
-  let sup(u, v) = (17.5 + (u - v) * 0.82, 13.9 + (u + v) * 0.42 - alto(u, v) * 0.95)
-  let tono = gradient.linear(rust, oro, azul)
-  for i in range(13) {
-    let c = -1 + i / 6
-    let color = tono.sample(calc.abs(c) * 100%).transparentize(25%)
-    curva(40, k => sup(c, -1 + 2 * k), s: 0.45pt + color)
-    curva(40, k => sup(-1 + 2 * k, c), s: 0.45pt + color)
+  // 2. curva de Hilbert en 3D: recorre los 64 casilleros de un cubo de memoria
+  // una sola vez, sin cruzarse (puntos calculados con el algoritmo de Skilling)
+  let cubo = ((0,0,0), (0,1,0), (1,1,0), (1,0,0), (1,0,1), (1,1,1), (0,1,1), (0,0,1), (0,0,2), (0,0,3), (1,0,3), (1,0,2), (1,1,2), (1,1,3), (0,1,3), (0,1,2), (0,2,2), (0,2,3), (0,3,3), (0,3,2), (1,3,2), (1,3,3), (1,2,3), (1,2,2), (1,2,1), (0,2,1), (0,3,1), (1,3,1), (1,3,0), (0,3,0), (0,2,0), (1,2,0), (2,2,0), (3,2,0), (3,3,0), (2,3,0), (2,3,1), (3,3,1), (3,2,1), (2,2,1), (2,2,2), (2,2,3), (2,3,3), (2,3,2), (3,3,2), (3,3,3), (3,2,3), (3,2,2), (3,1,2), (3,1,3), (2,1,3), (2,1,2), (2,0,2), (2,0,3), (3,0,3), (3,0,2), (3,0,1), (3,1,1), (2,1,1), (2,0,1), (2,0,0), (2,1,0), (3,1,0), (3,0,0))
+  let (hx, hy, esc) = (17.3, 13.75, 0.74)
+  let (giro, alzado) = (33deg, 22deg)
+  // (x, y, z) del cubo → punto en la hoja y profundidad (más grande = más lejos)
+  let proy3((x, y, z)) = {
+    let (u, v, w) = (x - 1.5, y - 1.5, z - 1.5)
+    let xr = u * calc.cos(giro) - v * calc.sin(giro)
+    let yr = u * calc.sin(giro) + v * calc.cos(giro)
+    ((hx + xr * esc, hy - (w * calc.cos(alzado) + yr * calc.sin(alzado)) * esc), yr * calc.cos(alzado) - w * calc.sin(alzado))
   }
-  let paso = range(8).map(i => { let f = calc.pow(0.62, i); sup(0.35 - 1.2 * f, 0.2 + 0.7 * f * f) })
-  linea(paso, 0.8pt + white)
-  for (px, py) in paso { nodo(px, py, 0.055, color: white) }
+  // resplandor suave debajo del cubo (sin bordes, para que siga flotando en el espacio)
+  let ((bx, by), _) = proy3((1.5, 1.5, -0.4))
+  let (rw, rh) = (2.1, 0.75)
+  place(dx: (bx - rw) * 1cm, dy: (by - rh) * 1cm, ellipse(width: 2 * rw * 1cm, height: 2 * rh * 1cm, stroke: none,
+    fill: gradient.radial((oro.transparentize(78%), 0%), (azul.transparentize(88%), 45%), (azul.transparentize(100%), 100%))))
+  let tono-hilbert = gradient.linear(rust, oro, azul)
+  let tramos = range(cubo.len() - 1).map(d => {
+    let (a, pa) = proy3(cubo.at(d))
+    let (b, pb) = proy3(cubo.at(d + 1))
+    (d, a, b, (pa + pb) / 2)
+  })
+  // de atrás hacia delante: lo lejano más apagado
+  for (d, a, b, prof) in tramos.sorted(key: t => -t.at(3)) {
+    let lejos = calc.clamp((prof + 2.2) / 4.4, 0, 1)
+    linea((a, b), (thickness: 1.5pt, cap: "round", join: "round", paint: tono-hilbert.sample(d / cubo.len() * 100%).transparentize(lejos * 45%)))
+    nodo(..b, 0.028, color: white.transparentize(30% + lejos * 50%))
+  }
+  nodo(..proy3(cubo.first()).at(0), 0.065, color: white)
+  nodo(..proy3(cubo.last()).at(0), 0.065, color: white)
 
   // estrellas sueltas
   for (x, y) in ((6.2, 12.4), (14.4, 11.9), (2.3, 18.4), (18.8, 18.2), (6.4, 23.6), (14.8, 23.8)) {
