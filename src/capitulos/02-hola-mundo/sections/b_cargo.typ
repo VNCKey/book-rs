@@ -95,6 +95,41 @@ Al compilar, Cargo crea dos cosas que tú no escribiste:
   supplement: [Tabla],
 )
 
+== Pedir ayuda: `--help`
+
+No hace falta memorizar los comandos: Cargo te los explica. `cargo --help` muestra la lista completa, y detrás de cualquier comando, `--help` explica ese comando:
+
+```bash
+cargo new --help
+```
+
+Verás algo así (aquí, recortado):
+
+#salida("Create a new cargo package at <path>\n\nUsage: cargo new [OPTIONS] <PATH>\n\nOptions:\n      --bin       Use a binary (application) template [default]\n      --lib       Use a library template\n  -q, --quiet     Do not print cargo log messages\n  -h, --help      Print help",
+  colores: ("3": oro-oscuro))
+
+La línea `Usage` (uso) es la más importante, y se lee igual en casi todos los programas de terminal:
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [En la ayuda], [Qué significa],
+    [`<PATH>`], [Entre `< >`: tienes que escribirlo tú. Aquí, el nombre o la carpeta del proyecto],
+    [`[OPTIONS]`], [Entre `[ ]`: opcional. Las opciones de la lista de abajo],
+    [`-q, --quiet`], [La misma opción en corto (un guion) y en largo (dos guiones)],
+    [`[default]`], [Lo que pasa si no dices nada: `cargo new` crea un programa, no una librería],
+  ),
+  caption: [Cómo leer una ayuda de terminal.],
+  supplement: [Tabla],
+)
+
+Así, `cargo new --lib calculadora` se lee: el comando `new`, la opción `--lib` y el nombre `calculadora`. Muchos comandos tienen un atajo de una letra que aparece en la lista de `cargo --help`: `cargo r` es `cargo run`, `cargo b` es `cargo build` y `cargo c` es `cargo check`.
+
+Dos ayudas más que vienen con Rust:
+
+- `cargo --explain E0384` explica a fondo un error del compilador, con un ejemplo. El código (`E0384`) aparece en el propio mensaje de error.
+- `rustup doc` abre en el navegador toda la documentación oficial, sin internet: el libro de Rust, la biblioteca estándar y la guía de Cargo.
+
 == Dos ayudantes: `cargo fmt` y `cargo clippy`
 
 Cada persona escribe a su manera: unos ponen espacios de más, otros abren la llave en la línea siguiente. Cuando lees el código de otro, esas diferencias distraen. Rust trae dos ayudantes que ya se instalaron con él.
@@ -132,8 +167,8 @@ Todo el mundo usa el mismo formato, así que cualquier proyecto de Rust se lee i
 ]
 
 #ya-sabes[
-  Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás. `cargo fmt` ordena tu código y `cargo clippy` te enseña a escribirlo mejor.
+  Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás. `--help` te explica cualquier comando, `cargo fmt` ordena tu código y `cargo clippy` te enseña a escribirlo mejor.
 ]
 
 #v(1fr)
-#camino-ferris([¡Hola, mundo!], [Compilar y ejecutar], [Crear un proyecto], [Comandos de Cargo], [fmt y clippy])
+#camino-ferris([¡Hola, mundo!], [Compilar y ejecutar], [Crear un proyecto], [Comandos de Cargo], [--help], [fmt y clippy])
