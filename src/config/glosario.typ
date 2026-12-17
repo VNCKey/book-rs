@@ -21,6 +21,8 @@
   (key: "future", short: "future", description: [Lo que devuelve una función `async`: una tarea por hacer. No hace nada hasta que se espera con `.await`.]),
   (key: "generico", short: "generic", description: [_Genérico_. Código con un hueco para un tipo (`<T>`), que sirve para muchos tipos sin escribirlo varias veces.]),
   (key: "git", short: "Git", description: [Programa que guarda el historial de los cambios de tu código.]),
+  (key: "concurrencia", short: "concurrency", description: [_Concurrencia_. Atender varias tareas a la vez, aunque sea saltando de una a otra, como un cocinero con dos platos.]),
+  (key: "paralelismo", short: "parallelism", description: [_Paralelismo_. Hacer varias tareas exactamente al mismo tiempo, en varios _cores_, como dos cocineros.]),
   (key: "hilo", short: "thread", description: [_Hilo_. Una tarea que el programa hace a la vez que las demás. Se crea con `thread::spawn`.]),
   (key: "iterador", short: "iterator", description: [_Iterador_. Un valor que da los elementos de algo de uno en uno, con `next()`, hasta que devuelve `None`.]),
   (key: "lifetime", short: "lifetime", description: [_Tiempo de vida_. El trozo del programa en el que existe una variable o un préstamo. Se escribe con `'`: `'a`, `'static`.]),

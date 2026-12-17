@@ -6,7 +6,7 @@
 
 El procesador de tu computadora, el cocinero de la cocina, en realidad son varios: casi todos tienen 4, 8 o más _cores_ (núcleos), y cada uno trabaja por su cuenta. Pero un programa normal usa solo uno. ¿Cómo se reparten las tareas entre todos?
 
-Con hilos. Un #termino("hilo")[_thread_ (hilo)] es una tarea que el programa hace *a la vez* que las demás. Cada programa empieza con uno, el de `main`, y puede crear más. Hacer varias cosas al mismo tiempo se llama _concurrency_ (concurrencia).
+Con hilos. Un #termino("hilo")[_thread_ (hilo)] es una tarea que el programa hace *a la vez* que las demás. Cada programa empieza con uno, el de `main`, y puede crear más. Atender varias cosas a la vez se llama _concurrency_ (concurrencia).
 
 El peligro está en los datos compartidos. Si dos hilos cambian el mismo valor a la vez, el resultado puede salir mal, y solo a veces: son los fallos más difíciles de encontrar. Rust no deja compilar ese código. Se le llama _fearless concurrency_: concurrencia sin miedo.
 

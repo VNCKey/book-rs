@@ -646,6 +646,7 @@ VOL IV  Bajo el capó                                           │
 | `docs/FUNDAMENTOS_CS.md` | **JIT en Vol I** + apéndices/cápsulas; crypto profundo → **Vol IV** |
 | `docs/VISION.md` / `AI_CONTEXT.md` | **Volumen 0** + estilo de toda la serie |
 | _Async Rust_ (Flitton y Morton, O'Reilly 2024): resumen del autor en `~/Downloads/Telegram Desktop/2.-Async Rust.md` | **Vol III**, caps. 3–4 (futures, `Pin`, wakers, runtime propio, actores, patrones). Actualizar a 2026: `async fn` en traits (1.75) y closures `async` (1.85) sin `async_trait`; corrutinas aún en nightly. Del libro ya pasó al Vol I (cap. Async): orden de tareas, `timeout`, backoff, `poll` en una figura, `#[tokio::test]` |
+| _Asynchronous Programming in Rust_ (Samson, Packt 2024): PDF en `~/Downloads/Telegram Desktop/` | **Vol IV** (y la parte profunda del III): colas de eventos del SO (epoll, kqueue, IOCP), _fibers_ con ensamblador, corrutinas, _reactor-executor_, `Pin` a fondo, runtime propio. Ya pasó al Vol I: concurrencia frente a paralelismo (cap. Async) |
 | Leptos / interactivos | Acompañamiento web del Vol I–II (no bloquea el PDF) |
 | `leptos-tutorial`, demos | Labs y demos, no el hilo del core |
 

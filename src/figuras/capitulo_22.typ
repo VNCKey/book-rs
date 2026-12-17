@@ -69,3 +69,29 @@
     draw.rect((9.6, abajo - 0.22), (10.8, abajo + 0.22), radius: 0.08, fill: kit-bien.lighten(80%), stroke: 1.4pt + kit-bien)
     draw.content((10.2, abajo), text(8.5pt, fill: rust-dark, [valor]))
   }))
+
+// Concurrencia frente a paralelismo: un cocinero que alterna dos platos, o dos cocineros, cada uno con el suyo
+#let _tramo(x0, x1, y, t, c) = {
+  draw.rect((x0, y - 0.25), (x1, y + 0.25), radius: 0.08, fill: c.lighten(80%), stroke: 1pt + c)
+  draw.content(((x0 + x1) / 2, y), text(8.5pt, fill: rust-dark, t))
+}
+#let concurrencia-paralelismo = figure(kind: image,
+  caption: [Concurrencia: un cocinero *atiende* los dos platos y salta de uno a otro. Paralelismo: dos cocineros *hacen* un plato cada uno, al mismo tiempo.],
+  {
+    let carril(filas) = canvas(length: 1cm, {
+      for (k, (nombre, tramos)) in filas.enumerate() {
+        let y = -k * 0.7
+        draw.content((-0.3, y), anchor: "east", codigo(nombre, tam: 9pt, color: kit-contexto))
+        draw.line((0, y), (8.4, y), stroke: 0.6pt + luma(205))
+        for (x0, x1, t, c) in tramos { _tramo(x0, x1, y, t, c) }
+      }
+    })
+    let (a, c) = (kit-importante, kit-dato)
+    grid(columns: (auto,), row-gutter: 8pt, align: left,
+      text(9.5pt, weight: "bold", fill: rust-dark)[Concurrencia (_async_): un hilo],
+      carril((("cocinero", ((0, 1.6, [agua], a), (1.7, 3.6, [cebolla], c), (3.7, 5.3, [agua], a), (5.4, 7.3, [cebolla], c), (7.4, 8.4, [agua], a))),)),
+      v(4pt),
+      text(9.5pt, weight: "bold", fill: rust-dark)[Paralelismo (hilos en varios _cores_)],
+      carril((("cocinero 1", ((0, 4.2, [agua], a),)), ("cocinero 2", ((0, 3.8, [cebolla], c),)))),
+    )
+  })
