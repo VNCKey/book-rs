@@ -13,7 +13,7 @@ Valen para cualquier persona o IA que escriba o revise el libro.
 - Nunca usar algo antes de explicarlo. Ejemplo: nada de `&str`, `String`, `unsafe`, `Option` en los primeros capítulos; usar números (`edad`, `puntos`).
 - Si un tipo aparece antes de su capítulo (`i32`, `u32`), dar al menos cómo leer su nombre.
 - La «Referencia rápida» es solo tablas y frases cortas: **sin bloques de código ni ventanas de terminal**. Un comando va en una fila de tabla; si un ejemplo necesita varias líneas, va en su capítulo.
-- Lo avanzado no se borra: va a la «Referencia rápida» al final del libro (`src/final/referencia.typ`, tablas cortas de métodos por tipo; en el capítulo se enlaza con `#ver-referencia(<ref-...>)`) o al capítulo donde se usa de verdad (copia en `archivo/` con nota de destino).
+- Lo avanzado no se borra: va a la «Referencia rápida» al final del libro (`src/final/referencia.typ`, tablas cortas de métodos por tipo; en el capítulo se enlaza con `#ver-referencia(<ref-...>)`) o al capítulo donde se usa de verdad. Lo que se quita queda en el historial de git (decirlo en el mensaje del commit).
 
 - **Cada explicación se entiende sola** (cap. 11): usar solo el ejemplo que el lector tiene delante. Nada de variables de otros capítulos (`texto`, `notas`) ni nombres que salen de la nada (`Cancion`) para explicar algo: si el lector se olvidó, se pierde. Si hace falta recordar algo, decirlo en la misma frase («`push`, que añade un valor a una lista»).
 - **En un bloque de código se explica solo lo nuevo**: ni se repite lo que ya enseñó otro capítulo (`-> bool`) ni se deja sin explicar un signo nuevo (`&self`).

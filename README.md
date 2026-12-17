@@ -71,7 +71,6 @@ book-rs/
 │   └── assets/          # Imágenes
 ├── fonts/               # Fuentes del libro
 ├── docs/                # Visión, plan y documentación local de Typst
-└── archivo/             # Material antiguo, no se publica
 ```
 
 ## Cómo escribir
