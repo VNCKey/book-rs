@@ -10,7 +10,7 @@
 
 // paleta de la página: pocos colores, cada uno con un papel
 #let fondo = rgb("#0B0F1A")   // azul noche, un poco más claro que la portada
-#let caja = rgb("#141A2A")    // cabecera y tarjetas
+#let caja = rgb("#141A2A")    // cabecera
 #let borde = rgb("#263049")   // marcos finos
 #let claro = rgb("#F2EEE8")   // títulos y tu nombre
 #let texto-gris = rgb("#DADDE4") // texto (blanco suave)
@@ -45,33 +45,36 @@
   })
 })
 
-// tu camino, como el de Ferris al final de cada capítulo: cuatro paradas y la meta
+// tu camino en vertical: una línea con paradas, de arriba (el principio) abajo (lo que viene), y Ferris al final
 #let mi-camino(..paradas) = {
   let ps = paradas.pos()
-  let puntos = ps.enumerate().map(((k, _)) => (0.6 + k * 11.6 / (ps.len() - 1), if calc.even(k) { 0.3 } else { 1.0 }))
-  align(center, canvas(length: 1cm, {
+  let paso = 1.45
+  let fin = -(ps.len() - 1) * paso
+  canvas(length: 1cm, {
     import draw: *
-    catmull((-0.4, 0.7), ..puntos, (13.2, 0.6), (14.6, 0.6), stroke: (paint: naranja.transparentize(25%), thickness: 2pt, cap: "round"))
+    line((0, 0.2), (0, fin - 0.55), stroke: (paint: naranja.transparentize(25%), thickness: 2pt, cap: "round"))
     for (k, (anio, que)) in ps.enumerate() {
-      let (x, y) = puntos.at(k)
-      circle((x, y), radius: 0.2, fill: if k == ps.len() - 1 { fondo } else { naranja }, stroke: 1.5pt + naranja)
-      let arriba = calc.odd(k)
-      content((x, if arriba { y + 0.38 } else { y - 0.4 }), anchor: if arriba { "south" } else { "north" },
-        align(center, text(8.5pt, fill: claro)[#text(weight: "bold", anio) \ #text(fill: tenue, que)]))
+      let y = -k * paso
+      let ultimo = k == ps.len() - 1
+      circle((0, y), radius: 0.17, fill: if ultimo { fondo } else { naranja }, stroke: 1.5pt + naranja)
+      content((0.45, y), anchor: "west", box(width: 5.6cm, {
+        set par(spacing: 0.35em, leading: 0.4em)
+        text(10pt, weight: "bold", fill: claro, anio)
+        parbreak()
+        text(9.5pt, que)
+      }))
     }
-    content((14.0, 1.05), image("/src/assets/ferris-peru.svg", width: 1.2cm))
-  }))
+    content((0, fin - 1.3), image("/src/assets/ferris-peru.svg", width: 1.1cm))
+  })
 }
 
-// tarjeta oscura, de la misma familia que la cabecera
-#let tarjeta-oscura(nombre, clave, cuerpo) = block(width: 100%, fill: caja, stroke: 0.6pt + borde,
-  radius: 4pt, inset: (x: 12pt, y: 11pt), {
-    set par(justify: false, spacing: 0.6em, leading: 0.5em)
-    text(8.5pt, weight: "bold", fill: tenue, tracking: 1pt, upper(nombre))
-    v(2pt)
-    par(text(15pt, weight: "bold", fill: claro, clave))
-    text(9.5pt, cuerpo)
-  })
+// un dato tuyo: etiqueta pequeña en naranja y el texto debajo
+#let dato(etiqueta, cuerpo) = block(above: 1.1em, below: 0pt, {
+  set par(spacing: 0.45em)
+  text(8.5pt, weight: "bold", fill: naranja, tracking: 1pt, upper(etiqueta))
+  parbreak()
+  cuerpo
+})
 
 #let enlace(url, t) = link(url, text(fill: naranja.lighten(25%), t))
 
@@ -100,22 +103,26 @@
     Escribe aquí dos o tres frases: quién eres, de dónde eres, a qué te dedicas y cómo llegaste a Rust. Habla como en el libro, de tú a tú. Si quieres, cuenta también por qué te importa que aprender sea más fácil para quien se distrae.
   ]
 
-  == Mi camino
-
-  #mi-camino(
-    ([año], [mi primer programa]),
-    ([año], [descubro Rust]),
-    ([2026], [empiezo este libro]),
-    ([año], [lo que viene]),
+  #grid(columns: (1fr, 1.15fr), column-gutter: 1.2cm,
+    [
+      == Mi camino
+      #v(0.3em)
+      #mi-camino(
+        ([año], [mi primer programa]),
+        ([año], [descubro Rust]),
+        ([2026], [empiezo este libro]),
+        ([año], [lo que viene]),
+      )
+    ],
+    [
+      == Más de mí
+      #dato("Lo que hago")[#por-escribir[Tu trabajo o tus proyectos, en una frase.]]
+      #dato("Lo que me gusta")[#por-escribir[El universo, la física, el diseño… lo que te mueve.]]
+      #dato("Por qué este libro")[#por-escribir[El libro que te hubiera gustado tener al empezar.]]
+    ],
   )
 
-  #v(0.6em)
-  #grid(columns: (1fr,) * 3, gutter: 8pt,
-    tarjeta-oscura("Lo que hago", [Hago], por-escribir[Tu trabajo o tus proyectos, en una frase.]),
-    tarjeta-oscura("Lo que me gusta", [Me gusta], por-escribir[El universo, la física, el diseño… lo que te mueve.]),
-    tarjeta-oscura("Por qué este libro", [Porque], por-escribir[El libro que te hubiera gustado tener al empezar.]),
-  )
-
+  #v(0.4em)
   == Dónde encontrarme
 
   #grid(columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 8pt, align: (right, left),
