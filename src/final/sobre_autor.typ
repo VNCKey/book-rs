@@ -121,8 +121,9 @@
     ],
   )
 
-  #v(0.4em)
-  == Dónde encontrarme
+  #v(0.8em)
+  #line(length: 100%, stroke: 0.5pt + borde)
+  #v(0.3em)
 
   #grid(columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 8pt, align: (right, left),
     text(weight: "bold", fill: claro)[GitHub], enlace("https://github.com/VNCKey")[github.com/VNCKey],
