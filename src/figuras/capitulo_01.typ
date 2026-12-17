@@ -68,15 +68,24 @@
       rect((x, y + 0.02), (x + w, y + h), radius: 0.05, fill: c.lighten(55%), stroke: none)
     }
   })
-  // la mesa: tablero, patas y un plato
+  // la mesa, vista un poco desde arriba: tablero con grosor, cuatro patas, un plato, un vaso y un tenedor
   let mesa(c) = canvas(length: 1cm, {
     import draw: *
-    line((0, 0.62), (1.6, 0.62), stroke: (paint: c, thickness: 2.2pt, cap: "round"))
-    line((0.2, 0.62), (0.2, 0), stroke: trazo(c))
-    line((1.4, 0.62), (1.4, 0), stroke: trazo(c))
-    circle((0.8, 0.82), radius: (0.42, 0.11), fill: c.lighten(60%), stroke: trazo(c))
-    circle((0.8, 0.84), radius: (0.22, 0.05), fill: none, stroke: (paint: c, thickness: 0.8pt))
-    rect((1.15, 0.65), (1.3, 1.05), radius: 0.03, fill: c.lighten(40%), stroke: none)
+    let t = trazo(c)
+    // patas de atrás (más cortas, detrás del tablero)
+    line((0.42, 0.62), (0.42, 0.18), stroke: (paint: c.lighten(30%), thickness: 1.2pt, cap: "round"))
+    line((1.38, 0.62), (1.38, 0.18), stroke: (paint: c.lighten(30%), thickness: 1.2pt, cap: "round"))
+    // tablero: la superficie en perspectiva y su canto
+    line((0.0, 0.62), (1.8, 0.62), (1.5, 1.12), (0.3, 1.12), close: true, fill: c.lighten(82%), stroke: t)
+    rect((0.0, 0.5), (1.8, 0.62), fill: c.lighten(45%), stroke: t)
+    // patas de delante
+    line((0.12, 0.5), (0.12, -0.05), stroke: t)
+    line((1.68, 0.5), (1.68, -0.05), stroke: t)
+    // sobre la mesa: plato, vaso y tenedor
+    circle((0.88, 0.86), radius: (0.34, 0.11), fill: white, stroke: (paint: c, thickness: 1pt))
+    circle((0.88, 0.87), radius: (0.18, 0.055), fill: none, stroke: (paint: c.lighten(30%), thickness: 0.7pt))
+    rect((1.3, 0.8), (1.44, 1.15), radius: 0.02, fill: c.lighten(55%), stroke: (paint: c, thickness: 0.9pt))
+    line((0.36, 0.74), (0.44, 1.0), stroke: (paint: c, thickness: 0.9pt, cap: "round"))
   })
   // el cocinero: su gorro
   let cocinero(c) = canvas(length: 1cm, {
