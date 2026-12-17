@@ -59,7 +59,7 @@ Más adelante leerás palabras como _referencia_ o _puntero_. No te asusten: gua
   [
     Muchos de los ataques informáticos más conocidos aprovecharon descuidos con la memoria.
 
-    En las películas, entrar en un sistema parece magia. En la realidad, muchos atacantes simplemente entendían la memoria mejor que quien había escrito el programa. Veamos uno de sus trucos más conocidos.
+    En las películas, entrar en un sistema parece magia. En la realidad, muchos atacantes simplemente entendían la memoria mejor que quien había escrito el programa. Uno de sus trucos más conocidos empieza con algo tan sencillo como una contraseña.
   ],
   figure(
     image("../assets/hacker.svg", width: 3.2cm),
