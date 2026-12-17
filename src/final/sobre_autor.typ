@@ -86,9 +86,8 @@
 )[
   #set text(fill: texto-gris)
   #show underline: it => it.body
-  #show heading.where(level: 1): it => grid(columns: (6pt, 1fr), column-gutter: 2pt,
-    rect(width: 2pt, height: 22pt, fill: naranja),
-    align(left + horizon, text(22pt, weight: "bold", fill: claro, tracking: -0.5pt, it.body)))
+  // el título no se ve (la cabecera ya lo dice), pero sigue en el índice
+  #show heading.where(level: 1): none
   #show heading.where(level: 2): it => block(sticky: true, above: 1.1em, below: 0.7em, {
     text(15pt, weight: "bold", fill: claro, it.body)
     v(-8pt)
