@@ -11,9 +11,9 @@ En muchos lenguajes, los tests necesitan una herramienta aparte: JUnit en Java, 
 ]
 
 #ya-sabes[
-  Un test es una función con `#[test]` que comprueba otra, y `cargo test` los ejecuta todos. `assert_eq!`, `assert_ne!` y `assert!` comprueban: si fallan, el test falla y te dice qué esperabas (`right`) y qué salió (`left`). Los tests van en `mod tests` con `#[cfg(test)]`, en la carpeta `tests/` (vistos desde fuera) o como ejemplos en la documentación. `#[should_panic]` prueba que una función se detiene cuando debe.
+  Un test es una función con `#[test]` que comprueba otra, y `cargo test` los ejecuta todos. `assert_eq!`, `assert_ne!` y `assert!` comprueban: si fallan, el test falla y te dice qué esperabas (`right`) y qué salió (`left`). Los tests van en `mod tests` con `#[cfg(test)]`, en la carpeta `tests/` (vistos desde fuera) o como ejemplos en la documentación. `#[should_panic]` prueba que una función se detiene cuando debe. Un test de propiedades (_proptest_) inventa cientos de casos para comprobar una regla, y el _fuzzing_ busca durante horas entradas que tiren tu programa.
 ]
 
 #v(1fr)
 
-#camino-ferris([\#[test]], [assert_eq!], [Cuando falla], [should_panic], [tests/])
+#camino-ferris([\#[test]], [assert_eq!], [should_panic], [tests/], [proptest])

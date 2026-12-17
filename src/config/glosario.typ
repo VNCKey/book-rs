@@ -30,6 +30,7 @@
   (key: "lifetime", short: "lifetime", description: [_Tiempo de vida_. El trozo del programa en el que existe una variable o un préstamo. Se escribe con `'`: `'a`, `'static`.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Casi siempre se reconoce por el `!`, como en `println!`; otras van dentro de `#[derive(…)]`.]),
   (key: "semver", short: "SemVer", description: [_Semantic Versioning_. Versiones de tres números, `MAYOR.MENOR.PARCHE`: si cambia el primero, la librería puede romper tu código.]),
+  (key: "proptest", short: "property-based test", description: [_Test de propiedades_. Test que comprueba una regla que debe cumplirse siempre, con cientos de datos inventados al azar.]),
   (key: "rustfmt", short: "rustfmt", description: [Ayudante de Rust que ordena el formato del código (sangría, espacios y llaves) siempre igual. Se usa con `cargo fmt`.]),
   (key: "workspace", short: "workspace", description: [_Espacio de trabajo_. Varios _packages_ en una carpeta, con un solo `Cargo.lock` y una sola carpeta `target/`.]),
   (key: "pila", short: "stack (pila)", description: [La zona ordenada de la memoria: los datos se apilan y se quitan en orden inverso, como platos. Muy rápida, pero solo para datos de tamaño fijo.]),
