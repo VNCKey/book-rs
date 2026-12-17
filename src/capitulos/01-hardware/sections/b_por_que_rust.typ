@@ -4,10 +4,8 @@
 
 = ¿Por qué Rust?<intro>
 
-Ya viste qué pasa cuando un programa escribe donde no debe: un atacante cambia un NO por un SÍ. Durante décadas, evitarlo dependió de algo frágil: que quien programa no se equivoque nunca. Rust nació para cambiar eso.
-
-== Historia
-En 2006, Graydon Hoare, un programador de Mozilla, llegó a su edificio y encontró el ascensor fuera de servicio: su software se había colgado. Vivía en el piso 21, y mientras subía las escaleras pensó en algo que sabía bien: muchos de esos fallos vienen de cómo los programas usan la memoria@thompson2023rust.
+== Cómo nació
+En 2006, Graydon Hoare, un programador de Mozilla, llegó a su edificio y encontró el ascensor fuera de servicio: su software se había colgado. Vivía en el piso 21, y mientras subía las escaleras pensó en algo que sabía bien: muchos de esos fallos vienen de cómo los programas usan la memoria, como los casilleros pisados del capítulo anterior@thompson2023rust.
 
 Aquella experiencia le dio una idea: crear un lenguaje que fuera fiable sin dejar de ser rápido. Lo llamó *Rust*, por un grupo de hongos (la roya) famosos por lo difícil que es acabar con ellos.
 
@@ -17,7 +15,7 @@ Aquella experiencia le dio una idea: crear un lenguaje que fuera fiable sin deja
   block: true,
 )[¿Y si un lenguaje pudiera ser tan rápido como C, pero cuidara la memoria por ti?]
 
-Durante décadas pareció que había que elegir: rápido o seguro. Rust demostró que se pueden tener las dos cosas.
+Durante décadas pareció que había que elegir: rápido o seguro. Evitar fallos como el _buffer overflow_ dependía de algo frágil: que quien programa no se equivocara nunca. Rust demostró que se pueden tener las dos cosas.
 
 == ¿Qué es Rust?
 Ya sabes que Rust es un lenguaje de programación. Con él puedes crear casi cualquier cosa, desde una pequeña calculadora hasta partes de un sistema operativo.
@@ -27,6 +25,8 @@ Su gran idea es juntar dos mundos que parecían opuestos: la comodidad de los le
 Rust destaca por tres cosas:
 
 #tres-virtudes
+
+Esa es la respuesta corta a «¿por qué Rust?»: tus programas van tan rápido como en C, y los descuidos con la memoria se detectan antes de que existan. El resto del capítulo cuenta cómo lo consigue, por qué te conviene a ti y quién confía ya en él.
 
 == El inspector: cómo lo consigue
 Al cocinar, la mesa se llena de platos usados que ocupan sitio, y alguien tiene que recogerlos. Si nadie lo hace, la mesa se llena; si alguien recoge un plato que todavía se estaba usando, todo se viene abajo.
