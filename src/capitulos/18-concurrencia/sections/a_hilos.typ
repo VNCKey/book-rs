@@ -12,7 +12,7 @@ El peligro está en los datos compartidos. Si dos hilos cambian el mismo valor a
 
 == Crear un hilo: `thread::spawn`
 
-`thread::spawn` crea un hilo, que ejecuta el _closure_ que le pasas. Aquí, el hilo y `main` cuentan hasta 3 a la vez. `thread::sleep` los hace esperar un momento en cada vuelta, para que se note:
+`thread::spawn` crea un hilo, que ejecuta el _closure_ que le pasas (`||`, sin nada entre las barras, es un _closure_ sin parámetros). Aquí, el hilo y `main` cuentan hasta 3 a la vez. `thread::sleep` los hace esperar un momento en cada vuelta, para que se note:
 
 ```rust
 use std::thread;

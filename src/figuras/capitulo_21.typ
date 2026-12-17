@@ -52,3 +52,25 @@
        (_vacio, _paso[escribe 7, suelta], text(weight: "bold", _paso(color: kit-bien)[7])),
      ))],
   ))
+
+// Un canal: el hilo envía por un extremo y main recibe por el otro, en orden
+#let canal = figure(kind: image,
+  caption: [Un canal es un tubo con dos extremos. El hilo mete las notas por `enviar` y `main` las saca por `recibir`, en el mismo orden.],
+  canvas(length: 1cm, {
+    import draw: *
+    // quien envía y quien recibe
+    content((0, 0), box(inset: (x: 7pt, y: 5pt), radius: 3pt, fill: luma(246), stroke: 1pt + kit-importante, codigo("hilo", tam: 10pt)))
+    content((10.2, 0), box(inset: (x: 7pt, y: 5pt), radius: 3pt, fill: luma(246), stroke: 1pt + kit-dato, codigo("main", tam: 10pt)))
+    // el tubo
+    rect((1.6, -0.42), (8.6, 0.42), radius: 0.42, fill: kit-gris, stroke: 1pt + kit-contexto)
+    content((1.6, -0.75), anchor: "north", codigo("enviar", tam: 9pt, color: kit-importante))
+    content((8.6, -0.75), anchor: "north", codigo("recibir", tam: 9pt, color: kit-dato))
+    line((0.75, 0), (1.45, 0), stroke: 1.2pt + kit-importante, mark: (end: "stealth", fill: kit-importante))
+    line((8.75, 0), (9.45, 0), stroke: 1.2pt + kit-dato, mark: (end: "stealth", fill: kit-dato))
+    // las notas, viajando de izquierda a derecha (la primera en salir, a la derecha)
+    for (k, n) in ("5", "9", "7").enumerate() {
+      let x = 3.2 + k * 1.6
+      rect((x - 0.3, -0.24), (x + 0.3, 0.24), radius: 0.05, fill: kit-dato.lighten(75%), stroke: 0.9pt + kit-dato)
+      content((x, 0), text(9.5pt, font: kit-mono, weight: "bold", fill: rust-dark, n))
+    }
+  }))

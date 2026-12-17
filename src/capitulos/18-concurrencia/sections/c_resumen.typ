@@ -4,12 +4,12 @@
 
 == ¿Y en otros lenguajes?
 
-- En *C* y *C++*, dos hilos pueden cambiar el mismo dato sin candado, y el programa compila. El fallo aparece a veces, en producción.
+- En *C* y *C++*, dos hilos pueden cambiar el mismo dato sin candado, y el programa compila. El fallo aparece solo a veces, y a menudo cuando el programa ya está en manos de la gente.
 - *Java* tiene candados (`synchronized`), pero nada te obliga a usarlos.
 - *Python*, en su versión habitual, tiene un candado global (_GIL_) que deja trabajar a un solo hilo a la vez.
 - *Go* anima a usar canales, como los de Rust, pero no impide compartir datos sin candado.
 
-En Rust, si compartes un dato entre hilos sin `Arc` y `Mutex` (o algo parecido), *no compila*.
+En Rust, si compartes un dato entre hilos sin `Arc` y `Mutex` (o algo parecido), *no compila*. Lo que Rust no evita es que dos hilos se queden esperándose el uno al otro para siempre, cada uno con un candado que el otro necesita (un _deadlock_): eso sigue siendo cosa tuya.
 
 Los hilos sirven para repartir trabajo entre los _cores_. Para un programa que pasa casi todo el tiempo *esperando* (respuestas de la red, archivos), hay otra herramienta: `async`, el tema del capítulo siguiente.
 
