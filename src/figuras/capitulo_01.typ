@@ -999,13 +999,13 @@
           fill: if on { rust-orange } else { luma(170) }, str(v)))
         line((x(i), -lado / 2 - 0.05), (x(i), -0.82), stroke: 0.6pt + luma(215))
       }
-      // los encendidos bajan a la suma
-      let ys = -2.35
+      // los encendidos bajan a la suma, en escuadra: abajo, hacia el centro y abajo otra vez
+      let ys = -2.55
       let cx = x(3.5)
-      for i in (1, 7) {
-        line((x(i), -1.3), (cx + (if i == 1 { -0.6 } else { 0.6 }), ys + 0.32),
-          stroke: 1.2pt + rust-orange, mark: (end: "stealth", fill: rust-orange))
-      }
+      let codo = ys + 0.75
+      let flecha = (stroke: (paint: rust-orange, thickness: 1.3pt, join: "round"), mark: (end: "stealth", fill: rust-orange, scale: 0.8))
+      line((x(1), -1.3), (x(1), codo), (cx - 0.5, codo), (cx - 0.5, ys + 0.36), ..flecha)
+      line((x(7), -1.3), (x(7), codo), (cx + 0.5, codo), (cx + 0.5, ys + 0.36), ..flecha)
       rect((cx - 1.55, ys - 0.32), (cx + 1.55, ys + 0.32), radius: 0.12, fill: rust-orange.lighten(88%), stroke: 1pt + rust-orange)
       content((cx, ys), text(12pt, weight: "bold", fill: rust-dark)[64 + 1 = 65])
       // la tabla de letras
@@ -1023,8 +1023,7 @@
         content((tx + 2.55, y2), text(12pt, weight: "bold", fill: if es { white } else { rust-dark }, l))
       }
       // del 65 de la suma al 65 de la tabla
-      line((cx + 1.6, ys), (tx - 0.25, ys), (tx - 0.25, 0.45 - 0.62), (tx - 0.05, 0.45 - 0.62),
-        stroke: 1.2pt + rust-orange, mark: (end: "stealth", fill: rust-orange))
+      line((cx + 1.6, ys), (tx - 0.4, ys), (tx - 0.4, 0.45 - 0.62), (tx - 0.08, 0.45 - 0.62), ..flecha)
     }),
   )
 }
