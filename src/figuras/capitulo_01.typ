@@ -2,7 +2,7 @@
 #import "@preview/fletcher:0.5.8": diagram, node, edge
 #import "/src/config/tema.typ": *
 #import "/src/componentes/tarjetas.typ": tarjeta, tarjetas
-#import "kit.typ": pildora
+#import "kit.typ": pildora, icono
 #import "@preview/cetz:0.3.4": canvas, draw
 
 #let linea-del-tiempo = figure(
@@ -214,15 +214,19 @@
     let nota(bien, t) = grid.cell(colspan: n, align(left, pildora(bien, t)))
     let hueco = grid.cell(colspan: n, v(4pt))
     // las letras que no entran: fuera de la fila, en gris discontinuo
-    let fuera(l) = _casilla(l, ancho: ancho, fondo: white, tinta: luma(170),
-      borde: (paint: luma(170), thickness: 0.8pt, dash: "dashed"))
+    let fuera(l) = box({
+      _casilla(l, ancho: ancho, fondo: white, tinta: luma(150),
+        borde: (paint: luma(150), thickness: 0.8pt, dash: "dashed"))
+      // un icono ✗ dibujado en la esquina: rechazada (la letra se sigue leyendo)
+      place(top + right, dx: 4pt, dy: -4pt, icono(false, tam: 9pt))
+    })
     grid(
       columns: (ancho,) * 8 + (10pt,) + (ancho,) * 2 + (14pt,) + (ancho,) * 2,
       column-gutter: 2pt,
       row-gutter: 5pt,
       // ── antes
       titulo[1. Antes],
-      ..range(8).map(_ => c("", fondo: rust-orange.lighten(88%))), limite,
+      ..range(8).map(_ => c("", fondo: rust-orange.lighten(88%), borde: 0.7pt + rust-orange.lighten(30%))), limite,
       c("N", fondo: verde, tinta: white), c("O", fondo: verde, tinta: white), [], [], [],
       llave(8, [contraseña: 8 casilleros], rust-orange), [], llave(2, [permiso], verde), [], [], [],
       // ── en C
@@ -238,7 +242,7 @@
       ..range(8).map(_ => c("A", fondo: rust-orange.lighten(65%))), limite,
       c("N", fondo: verde, tinta: white), c("O", fondo: verde, tinta: white), [],
       fuera("S"), fuera("Í"),
-      llave(8, [8 letras: caben], rust-orange), [], llave(2, [no se toca], verde), [], llave(2, [no entran], luma(150)),
+      llave(8, [8 letras: caben], rust-orange), [], llave(2, [no se toca], verde), [], llave(2, [no entran], rojo),
       nota(true, [Rust se detiene: el permiso sigue diciendo NO]),
     )
   },
