@@ -67,7 +67,7 @@ book-rs/
 │   ├── portada/         # Portada y sus dibujos
 │   ├── preliminares/    # Portada interior, créditos, dedicatoria, prefacio
 │   ├── capitulos/       # Un directorio por capítulo (se incluyen en mod.typ)
-│   ├── final/           # Sobre la portada y sobre el autor
+│   ├── final/           # Glosario, referencia rápida y sobre el autor
 │   └── assets/          # Imágenes
 ├── fonts/               # Fuentes del libro
 ├── docs/                # Visión, plan y documentación local de Typst

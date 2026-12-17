@@ -30,5 +30,4 @@
 #pagebreak(weak: true)
 #bibliography("/refs.bib")
 
-#include "/src/final/sobre_portada.typ"
 #include "/src/final/sobre_autor.typ"
