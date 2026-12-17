@@ -87,16 +87,29 @@
     rect((1.3, 0.8), (1.44, 1.15), radius: 0.02, fill: c.lighten(55%), stroke: (paint: c, thickness: 0.9pt))
     line((0.36, 0.74), (0.44, 1.0), stroke: (paint: c, thickness: 0.9pt, cap: "round"))
   })
-  // el cocinero: su gorro
+  // el cocinero: busto con su gorro, la cara y el pañuelo al cuello
   let cocinero(c) = canvas(length: 1cm, {
     import draw: *
-    let bollos = ((0.42, 0.72, 0.3), (1.08, 0.72, 0.3), (0.75, 0.9, 0.36))
-    // primero el borde de los tres bollos; después el relleno encima, que tapa los arcos de dentro
-    for (x, y, r) in bollos { circle((x, y), radius: r, fill: none, stroke: trazo(c)) }
-    for (x, y, r) in bollos { circle((x, y), radius: r - 0.03, fill: c.lighten(85%), stroke: none) }
-    rect((0.43, 0.23), (1.07, 0.72), fill: c.lighten(85%), stroke: none)
-    line((0.42, 0.72), (0.42, 0), (1.08, 0), (1.08, 0.72), stroke: trazo(c))
-    line((0.42, 0.22), (1.08, 0.22), stroke: trazo(c))
+    let t = trazo(c)
+    let piel = c.lighten(88%)
+    // hombros y chaqueta
+    arc((1.55, 0.0), start: 0deg, stop: 180deg, radius: (0.6, 0.42), fill: white, stroke: t, mode: "CLOSE")
+    // botones de la chaqueta
+    for y in (0.12, 0.26) { circle((0.95, y), radius: 0.035, fill: c, stroke: none) }
+    // pañuelo
+    line((0.78, 0.4), (1.12, 0.4), (0.95, 0.24), close: true, fill: c, stroke: none)
+    // cabeza
+    circle((0.95, 0.66), radius: 0.24, fill: piel, stroke: t)
+    // ojos y sonrisa
+    circle((0.87, 0.69), radius: 0.025, fill: c, stroke: none)
+    circle((1.03, 0.69), radius: 0.025, fill: c, stroke: none)
+    arc((0.87, 0.6), start: 200deg, stop: 340deg, radius: 0.085, stroke: (paint: c, thickness: 0.9pt, cap: "round"))
+    // gorro: tres bollos y la banda
+    let bollos = ((0.72, 1.12, 0.17), (1.18, 1.12, 0.17), (0.95, 1.24, 0.21))
+    for (x, y, r) in bollos { circle((x, y), radius: r, fill: none, stroke: t) }
+    for (x, y, r) in bollos { circle((x, y), radius: r - 0.03, fill: white, stroke: none) }
+    rect((0.74, 0.88), (1.16, 1.12), fill: white, stroke: none)
+    line((0.72, 1.12), (0.74, 0.88), (1.16, 0.88), (1.18, 1.12), stroke: t)
   })
   // filas fijas: dibujo, nombre, papel y descripción quedan a la misma altura en las tres
   let pieza(dibujo, nombre, papel, idea, color) = box(width: 4.1cm, height: alto, radius: 6pt,
