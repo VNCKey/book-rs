@@ -1,4 +1,5 @@
 #import "/src/config/global.typ": *
+#import "/src/componentes/logo.typ": logo-vnc
 
 // PORTADA INTERIOR
 #page(numbering: none, header: none)[
@@ -17,6 +18,8 @@
 
   #v(1fr)
 
+  #logo-vnc(ancho: 2.2cm, letras: false)
+  #v(0.3cm)
   #text(18pt, weight: "bold", marca)
 ]
 
