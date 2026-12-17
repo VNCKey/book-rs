@@ -39,7 +39,7 @@ Valen para cualquier persona o IA que escriba o revise el libro.
   - **Tamaño justo**: una figura sencilla no ocupa todo el ancho; reducirla con `scale(…, reflow: true)`.
   - El rojo se reserva para errores: no usarlo para resaltar algo correcto (parece un fallo).
   - Orden en una sección con programa: código → explicación → figura → `#salida`.
-- **Una figura es un diagrama, no un texto en cajas** (cap. 19, Tests): el autor las lee como dibujos. Piezas con un icono y una o dos palabras, flechas que muestran el camino y el resultado con `pildora`; las explicaciones van en el texto o en el pie de figura. Si una caja necesita una frase, probablemente sobra o va en el texto.
+- **Una figura es un diagrama, no un texto en cajas** (cap. 19, Tests): el autor las lee como dibujos. Piezas con un icono y una o dos palabras, flechas que muestran el camino y el resultado con `pildora`; las explicaciones van en el texto o en el pie de figura. **Sin emojis como adorno**: cansan y no se ven bien impresos. Las piezas se distinguen por color y forma (como `rustc` en naranja); un emoji solo si es el dato mismo (el 🦀 de `char`). Si una caja necesita una frase, probablemente sobra o va en el texto.
 - Lo que aprendimos con la cocina del cap. 1 (alinear y ordenar):
   - **Cajas paralelas con filas fijas**: dibujo, nombre y texto a la misma altura en todas; nunca que cada caja coloque su contenido a su manera.
   - **Aire alrededor de cada pieza**: un emoji o dibujo tiene su propio espacio y no toca el texto.

@@ -5,9 +5,8 @@
 
 // Dos controles en el camino del código: el compilador (reglas) y el test (resultado)
 #let dos-revisiones = {
-  let emoji(e) = text(18pt, font: "Noto Color Emoji", e)
-  let control(pos, e, nombre) = node(pos, width: 2.6cm, height: 1.5cm, fill: kit-gris, inset: 5pt,
-    align(center, stack(spacing: 5pt, emoji(e), text(10pt, weight: "bold", fill: rust-dark, nombre))))
+  let control(pos, nombre, papel, fondo) = node(pos, width: 2.8cm, height: 1.4cm, fill: fondo, inset: 5pt,
+    align(center, stack(spacing: 6pt, codigo(nombre, tam: 11pt, color: white), text(9pt, fill: white, papel))))
   figure(kind: image,
     caption: [Dos controles. El compilador (el inspector) revisa las reglas; el test prueba el plato: que `con_descuento(1000, 20)` dé `800`.],
     diagram(
@@ -15,8 +14,8 @@
       node-corner-radius: 6pt,
       edge-stroke: 1.2pt + rust-mid,
       node((0, 0), codigo("lib.rs", tam: 10pt), fill: noche.lighten(92%), inset: 8pt),
-      control((1, 0), "🔎", [compilador]),
-      control((2, 0), "🥄", [test]),
+      control((1, 0), "rustc", [revisa las reglas], rust-orange),
+      control((2, 0), "cargo test", [prueba el plato], azul),
       node((3, 0), pildora(true, [800])),
       node((1, 1), pildora(false, [no compila])),
       node((2, 1), pildora(false, [980 ≠ 800])),
