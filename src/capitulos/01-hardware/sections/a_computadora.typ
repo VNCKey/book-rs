@@ -32,7 +32,7 @@ Imagina una cocina. El #termino("procesador")[*procesador*] (CPU) es el cocinero
 
 Un programa es una receta para ese cocinero. Mientras no lo usas, descansa en la despensa; al abrirlo, se lleva a la mesa y el cocinero lo sigue paso a paso.
 
-Pero el cocinero solo entiende un idioma: pasos diminutos escritos en ceros y unos. `10110000 01100001`, por ejemplo, quiere decir «guarda la letra _a_ en tu mano». Escribir recetas enteras así sería agotador, y casi imposible de leer. Por eso existen los lenguajes de programación, como Rust: idiomas a medio camino entre las personas y la máquina, con palabras que se pueden leer, como `println!("Hola")`, y reglas exactas, sin dobles sentidos. Un programa traductor convierte lo que escribes en los pasos del cocinero. C, Java y Python son otros lenguajes.
+Pero el cocinero solo entiende un idioma: pasos diminutos escritos en ceros y unos. `10110000 01100001`, por ejemplo, quiere decir «guarda la letra _a_ en tu mano». Escribir recetas enteras así sería agotador, y casi imposible de leer. Por eso existen los lenguajes de programación, como Rust: idiomas a medio camino entre las personas y la máquina, con palabras que se pueden leer y reglas exactas, sin dobles sentidos. En Rust, por ejemplo, `println!("Hola")` quiere decir «escribe _Hola_ en la pantalla». Un programa traductor convierte lo que escribes en los pasos del cocinero. C, Java y Python son otros lenguajes.
 
 Cuando escribas en Rust, estarás escribiendo recetas, y Rust tiene dos virtudes que lo hacen especial en esta cocina:
 
