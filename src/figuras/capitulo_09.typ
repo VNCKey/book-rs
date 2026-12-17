@@ -86,37 +86,60 @@
 
 // La idea del capítulo con algo de la vida diaria: un documento compartido
 // (la misma analogía que las reglas del préstamo, al final del capítulo)
-#let emoji(e, tam: 24pt) = text(tam, font: "Noto Color Emoji", e)
+// dibujos propios (sin emojis): una persona (cabeza y hombros) y una hoja con la esquina doblada.
+// `ida: true` dibuja a la persona en discontinuo y gris: ya no está.
+#let _persona(pos, color: rust-dark, ida: false, tam: 1) = {
+  import draw: *
+  let (x, y) = pos
+  let c = if ida { luma(170) } else { color }
+  let t = (paint: c, thickness: 1.3pt, dash: if ida { "dashed" } else { none })
+  let relleno = if ida { none } else { c.lighten(80%) }
+  circle((x, y + 0.2 * tam), radius: 0.17 * tam, fill: relleno, stroke: t)
+  arc((x + 0.3 * tam, y - 0.38 * tam), start: 0deg, stop: 180deg, radius: 0.3 * tam, fill: relleno, stroke: t, mode: "CLOSE")
+}
+#let _hoja(pos, tam: 1, borrada: false) = {
+  import draw: *
+  let (x, y) = pos
+  let (w, h, d) = (0.28 * tam, 0.36 * tam, 0.12 * tam)
+  let c = if borrada { luma(180) } else { rust-mid }
+  let t = (paint: c, thickness: 1.1pt, join: "round", dash: if borrada { "dashed" } else { none })
+  line((x - w, y - h), (x - w, y + h), (x + w - d, y + h), (x + w, y + h - d), (x + w, y - h), close: true,
+    fill: if borrada { none } else { white }, stroke: t)
+  line((x + w - d, y + h), (x + w - d, y + h - d), (x + w, y + h - d), stroke: t)
+  if not borrada {
+    for k in range(3) { line((x - w + 0.08 * tam, y + 0.12 * tam - k * 0.14 * tam), (x + w - 0.08 * tam, y + 0.12 * tam - k * 0.14 * tam), stroke: 0.7pt + luma(190)) }
+  }
+}
 #let idea-propiedad = figure(kind: image,
   caption: [A la izquierda, Ana es la dueña: si se va, el documento se borra. A la derecha, se lo presta a Luis: él lo lee, pero sigue siendo de Ana.],
   canvas(length: 1cm, {
     // Ownership
     zona(0, -0.3, 6.2, 4.2, [Ownership], fondo-pila)
-    draw.content((1.0, 2.75), emoji("👩"))
+    _persona((1.0, 2.75), color: dueno)
     draw.content((1.0, 1.95), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
     flecha-c((1.6, 2.75), (4.25, 2.75), dueno)
     draw.content((2.92, 3.02), etiqueta([owner], color: dueno, tam: 8pt))
-    draw.content((5.0, 2.75), emoji("📄"))
+    _hoja((5.0, 2.75))
     draw.content((5.0, 1.95), codigo("doc", tam: 8.5pt))
     draw.line((0.4, 1.65), (5.8, 1.65), stroke: (paint: luma(205), thickness: 0.6pt, dash: "dashed"))
-    draw.content((1.0, 0.85), emoji("👋", tam: 20pt))
+    _persona((1.0, 0.85), ida: true, tam: 0.85)
     draw.content((1.0, 0), etiqueta([Ana se va], tam: 8pt))
     flecha-c((1.6, 0.85), (4.25, 0.85), kit-contexto)
     // el mismo documento, borroso: ya no está
-    draw.content((5.0, 0.85), emoji("📄", tam: 20pt))
+    _hoja((5.0, 0.85), tam: 0.85, borrada: true)
     draw.circle((5.0, 0.85), radius: 0.48, fill: fondo-pila.transparentize(25%),
       stroke: (paint: luma(160), thickness: 0.7pt, dash: "dashed"))
     draw.content((5.0, 0), etiqueta([el doc se borra], tam: 8pt))
     // Borrowing
     let bx = 6.8
     zona(bx, -0.3, bx + 6.2, 4.2, [Borrowing], kit-dato.lighten(90%))
-    draw.content((bx + 1.0, 2.75), emoji("👩"))
+    _persona((bx + 1.0, 2.75), color: dueno)
     draw.content((bx + 1.0, 1.95), etiqueta([Ana], color: rust-dark, tam: 8.5pt))
     flecha-c((bx + 1.6, 2.75), (bx + 4.25, 2.75), dueno)
     draw.content((bx + 2.92, 3.02), etiqueta([owner], color: dueno, tam: 8pt))
-    draw.content((bx + 5.0, 2.75), emoji("📄"))
+    _hoja((bx + 5.0, 2.75))
     draw.content((bx + 5.0, 1.95), codigo("doc", tam: 8.5pt))
-    draw.content((bx + 1.0, 0.85), emoji("👨"))
+    _persona((bx + 1.0, 0.85), color: kit-dato)
     draw.content((bx + 1.0, 0), etiqueta([Luis lo lee], color: rust-dark, tam: 8.5pt))
     flecha-c((bx + 1.6, 0.95), (bx + 4.4, 2.1), kit-dato)
     draw.content((bx + 3.25, 0.95), codigo("&doc", tam: 8.5pt, color: kit-dato))
