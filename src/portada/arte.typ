@@ -52,7 +52,6 @@
 
 #let nodo(x, y, r, color: oro) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm,
   circle(radius: r * 1cm, fill: color, stroke: none))
-#let aro(x, y, r, s: fino) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: s))
 
 #let satelites() = {
   let rust = rust-orange
@@ -85,30 +84,6 @@
   let paso = range(8).map(i => { let f = calc.pow(0.62, i); sup(0.35 - 1.2 * f, 0.2 + 0.7 * f * f) })
   linea(paso, 0.8pt + white)
   for (px, py) in paso { nodo(px, py, 0.055, color: white) }
-
-  // iconos de Rust (fila inferior)
-  let yi = 25.95
-  // concurrencia: tres hilos trenzados que nunca chocan
-  for k in range(3) {
-    curva(90, t => (6.5 + 1.8 * t, yi + 0.38 * calc.sin(t * 2 * tau + k * tau / 3)),
-      s: 0.7pt + cols.at(k))
-  }
-  // asincronía: un centro (ejecutor) y tareas en órbitas, cada una a su ritmo
-  nodo(10.5, yi, 0.09, color: white)
-  for (k, r) in (0.25, 0.43, 0.61).enumerate() {
-    aro(10.5, yi, r, s: 0.35pt + cols.at(k).transparentize(45%))
-    let a = (0.6, 2.7, 4.5).at(k)
-    curva(30, t => (10.5 + r * calc.cos(a - 1.7 * t), yi + r * calc.sin(a - 1.7 * t)), s: 1pt + cols.at(k))
-    nodo(10.5 + r * calc.cos(a), yi + r * calc.sin(a), 0.07, color: cols.at(k))
-  }
-  // multiplataforma: un mismo origen, tres geometrías de destino
-  let origen = (12.8, yi)
-  for (k, lados) in (3, 4, 6).enumerate() {
-    let (x, y) = (14.2, yi + (k - 1) * 0.52)
-    linea((origen, (x - 0.2, y)), 0.45pt + cols.at(k).transparentize(25%))
-    linea(range(lados + 1).map(i => (x + 0.2 * calc.cos(i / lados * tau), y + 0.2 * calc.sin(i / lados * tau))), 0.7pt + cols.at(k))
-  }
-  nodo(..origen, 0.09, color: white)
 
   // estrellas sueltas
   for (x, y) in ((6.2, 12.4), (14.4, 11.9), (2.3, 18.4), (18.8, 18.2), (6.4, 23.6), (14.8, 23.8)) {
