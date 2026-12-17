@@ -6,23 +6,19 @@
 #import "@preview/cetz:0.3.4": canvas, draw
 
 // SOBRE EL AUTOR
-// Lo que está en gris tenue, dentro de un marco discontinuo, es para que lo escribas tú:
-// cambia `por-escribir[...]` por tu texto normal.
+// Lo que va dentro de `por-escribir[...]` es texto de ejemplo: cámbialo por el tuyo.
 
 // paleta de la página: pocos colores, cada uno con un papel
 #let fondo = rgb("#0B0F1A")   // azul noche, un poco más claro que la portada
 #let caja = rgb("#141A2A")    // cabecera y tarjetas
 #let borde = rgb("#263049")   // marcos finos
 #let claro = rgb("#F2EEE8")   // títulos y tu nombre
-#let texto-gris = rgb("#B6BCC9") // texto
+#let texto-gris = rgb("#DADDE4") // texto (blanco suave)
 #let tenue = rgb("#6F7890")   // lo secundario y los huecos
 #let naranja = rgb("#E2623F") // el único acento (el naranja de Rust, algo más vivo sobre oscuro)
 
-#let por-escribir(t) = box(
-  width: 100%, inset: (x: 7pt, y: 5pt), radius: 3pt,
-  stroke: (paint: tenue.transparentize(30%), thickness: 0.6pt, dash: "dashed"),
-  text(9.5pt, style: "italic", fill: claro, t),
-)
+// por ahora se ve como texto normal, para ver la página como quedará
+#let por-escribir(t) = t
 
 // cabecera: un trozo del cielo de la portada, con tu logo, tu nombre y un cometa
 #let cabecera = box(width: 100%, height: 4.6cm, radius: 6pt, clip: true, fill: caja, stroke: 0.6pt + borde, {
@@ -74,7 +70,7 @@
     text(8.5pt, weight: "bold", fill: tenue, tracking: 1pt, upper(nombre))
     v(2pt)
     par(text(15pt, weight: "bold", fill: claro, clave))
-    cuerpo
+    text(9.5pt, cuerpo)
   })
 
 #let enlace(url, t) = link(url, text(fill: naranja.lighten(25%), t))
