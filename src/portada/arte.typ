@@ -122,3 +122,61 @@
   }
 }
 
+
+// Polvo cósmico: nubes muy tenues en una franja diagonal, detrás de la galaxia,
+// y granos finos que le dan textura
+#let polvo() = {
+  // la franja va de abajo a la izquierda a arriba a la derecha
+  let franja(t) = (-1 + 23 * t, 25.5 - 15 * t)
+  // la galaxia queda sobre cielo limpio: el polvo se apaga cerca de ella
+  let lejos-galaxia(x, y) = calc.clamp((calc.sqrt(calc.pow((x - 10.5) / 7.5, 2) + calc.pow((y - 18.5) / 4.8, 2)) - 1) / 0.6, 0, 1)
+  for i in range(70) {
+    let t = azar(i + 41000)
+    let (x, y) = franja(t)
+    let (x, y) = (x + (azar(i + 43000) - 0.5) * 3.5, y + (azar(i + 45000) - 0.5) * 3.5)
+    let r = 0.8 + 1.6 * azar(i + 47000)
+    let f = lejos-galaxia(x, y)
+    if f == 0 { continue }
+    let color = if azar(i + 49000) < 0.25 { azul } else if azar(i + 49000) < 0.6 { oro } else { rust-orange }
+    place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
+      fill: gradient.radial(color.transparentize(100% - 9% * f), color.transparentize(100%))))
+  }
+  for i in range(1600) {
+    let t = azar(i + 51000)
+    let (x, y) = franja(t)
+    let d = (azar(i + 53000) + azar(i + 55000) - 1) * 2.6
+    let (gx, gy) = (x + d * 0.55, y + d * 0.83)
+    let f = lejos-galaxia(gx, gy)
+    if f == 0 { continue }
+    place(dx: gx * 1cm, dy: gy * 1cm,
+      circle(radius: 0.06mm + 0.1mm * azar(i + 57000), stroke: none, fill: oro.transparentize(100% - (30% - 25% * azar(i + 59000)) * f)))
+  }
+}
+
+// Un cometa: cabeza brillante, cola azul recta (iones) y cola dorada curva (polvo).
+// (x, y): cabeza; angulo: hacia dónde apunta la cola; largo en cm
+#let cometa(x, y, angulo, largo, semilla: 0) = {
+  let (ux, uy) = (calc.cos(angulo), calc.sin(angulo))
+  let (px, py) = (-uy, ux)   // perpendicular
+  // cola de polvo: granos que se abren y se curvan
+  for k in range(260) {
+    let t = calc.pow(azar(k + 61000 + semilla), 0.8)
+    let abre = t * largo * 0.16 * (azar(k + 63000 + semilla) - 0.5) * 2
+    let curva = t * t * largo * 0.12
+    let (gx, gy) = (x + ux * t * largo + px * (abre + curva), y + uy * t * largo + py * (abre + curva))
+    place(dx: gx * 1cm, dy: gy * 1cm, circle(radius: (0.08 + 0.12 * (1 - t)) * 1mm, stroke: none,
+      fill: oro.transparentize(35% + 60% * t)))
+  }
+  // cola de iones: tramos rectos que se apagan
+  let tramos = 30
+  for k in range(tramos) {
+    let (t0, t1) = (k / tramos, (k + 1) / tramos)
+    linea(((x + ux * t0 * largo * 1.15, y + uy * t0 * largo * 1.15), (x + ux * t1 * largo * 1.15, y + uy * t1 * largo * 1.15)),
+      (thickness: (1.6 - 1.3 * t0) * 1pt, cap: "round", paint: azul.lighten(30%).transparentize(25% + 73% * t0)))
+  }
+  // cabeza: resplandor y núcleo
+  let r = 0.32
+  place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
+    fill: gradient.radial((white.transparentize(20%), 0%), (oro.transparentize(70%), 35%), (oro.transparentize(100%), 100%))))
+  nodo(x, y, 0.045, color: white)
+}

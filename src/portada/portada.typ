@@ -1,4 +1,4 @@
-// Portada: galaxia espiral, esporas de la roya y curva de Hilbert en 3D
+// Portada: galaxia espiral, esporas de la roya, curva de Hilbert en 3D, polvo cósmico y cometas
 #import "arte.typ": *
 #import "/src/config/libro.typ": *
 #set page(paper: "a4", margin: 0pt, fill: noche)
@@ -6,6 +6,8 @@
 
 #let portada(arte) = page[
   #place(top + left, cielo())
+  #place(top + left, polvo())
+  #place(top + left, { cometa(16.6, 3.0, -28deg, 3.6); cometa(3.4, 22.6, 140deg, 1.6, semilla: 500) })
   #place(top + left, arte)
   #let margen = 1.8cm
   #let mayus(t, size: 11pt, fill: white, tracking: 4pt) = text(size, fill: fill, tracking: tracking, upper(t))
