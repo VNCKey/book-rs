@@ -1,5 +1,5 @@
 // Figuras del capítulo «Variables y alcances» (hechas con el kit)
-// Una variable es un casillero de memoria con un nombre (los casilleros de «Cómo funciona tu computadora»).
+// Una variable es un casillero de memoria con un nombre (los casilleros de «Antes de Rust: tu computadora por dentro»).
 // Azul = el valor; naranja = el nombre; gris y discontinuo = lo que ya no se ve o ya no existe.
 #import "/src/config/tema.typ": *
 #import "kit.typ": *

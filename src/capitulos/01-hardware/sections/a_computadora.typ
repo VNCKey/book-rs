@@ -2,7 +2,7 @@
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_01.typ": *
 
-= Cómo funciona tu computadora
+= Antes de Rust: tu computadora por dentro
 
 ¿Qué pasa dentro de la computadora cuando un programa funciona? Muchos lenguajes te dejan programar sin saberlo. Rust no lo esconde: te deja decidir cómo se usa la memoria, y para decidir bien conviene saber qué hay dentro.
 
