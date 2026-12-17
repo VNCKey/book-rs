@@ -56,12 +56,44 @@
 // Cada pieza con su dibujo (la analogía), su nombre real y lo que la caracteriza.
 #let tres-piezas = {
   let alto = 4.4cm
-  let emoji(e) = text(28pt, font: "Noto Color Emoji", e)
+  // dibujos propios, de línea, en el color de cada pieza (sin emojis)
+  let trazo(c) = (paint: c, thickness: 1.4pt, cap: "round", join: "round")
+  // la despensa: un mueble con dos baldosas y tarros
+  let despensa(c) = canvas(length: 1cm, {
+    import draw: *
+    rect((0, 0), (1.5, 1.2), radius: 0.06, stroke: trazo(c))
+    line((0, 0.42), (1.5, 0.42), stroke: trazo(c))
+    line((0, 0.82), (1.5, 0.82), stroke: trazo(c))
+    for (x, y, w, h) in ((0.15, 0.42, 0.3, 0.32), (0.55, 0.42, 0.25, 0.25), (0.95, 0.42, 0.38, 0.3), (0.2, 0.82, 0.45, 0.3), (0.8, 0.82, 0.25, 0.22)) {
+      rect((x, y + 0.02), (x + w, y + h), radius: 0.05, fill: c.lighten(55%), stroke: none)
+    }
+  })
+  // la mesa: tablero, patas y un plato
+  let mesa(c) = canvas(length: 1cm, {
+    import draw: *
+    line((0, 0.62), (1.6, 0.62), stroke: (paint: c, thickness: 2.2pt, cap: "round"))
+    line((0.2, 0.62), (0.2, 0), stroke: trazo(c))
+    line((1.4, 0.62), (1.4, 0), stroke: trazo(c))
+    circle((0.8, 0.82), radius: (0.42, 0.11), fill: c.lighten(60%), stroke: trazo(c))
+    circle((0.8, 0.84), radius: (0.22, 0.05), fill: none, stroke: (paint: c, thickness: 0.8pt))
+    rect((1.15, 0.65), (1.3, 1.05), radius: 0.03, fill: c.lighten(40%), stroke: none)
+  })
+  // el cocinero: su gorro
+  let cocinero(c) = canvas(length: 1cm, {
+    import draw: *
+    let bollos = ((0.42, 0.72, 0.3), (1.08, 0.72, 0.3), (0.75, 0.9, 0.36))
+    // primero el borde de los tres bollos; después el relleno encima, que tapa los arcos de dentro
+    for (x, y, r) in bollos { circle((x, y), radius: r, fill: none, stroke: trazo(c)) }
+    for (x, y, r) in bollos { circle((x, y), radius: r - 0.03, fill: c.lighten(85%), stroke: none) }
+    rect((0.43, 0.23), (1.07, 0.72), fill: c.lighten(85%), stroke: none)
+    line((0.42, 0.72), (0.42, 0), (1.08, 0), (1.08, 0.72), stroke: trazo(c))
+    line((0.42, 0.22), (1.08, 0.22), stroke: trazo(c))
+  })
   // filas fijas: dibujo, nombre, papel y descripción quedan a la misma altura en las tres
-  let pieza(e, nombre, papel, idea, color) = box(width: 4.1cm, height: alto, radius: 6pt,
+  let pieza(dibujo, nombre, papel, idea, color) = box(width: 4.1cm, height: alto, radius: 6pt,
     fill: color.lighten(90%), stroke: 0.8pt + color.lighten(30%), inset: (x: 8pt, y: 10pt),
     grid(columns: 1fr, rows: (1.25cm, auto, auto, auto), row-gutter: 5pt, align: center + horizon,
-      emoji(e),
+      dibujo,
       text(12pt, weight: "bold", fill: color.darken(20%), nombre),
       text(9.5pt, style: "italic", fill: rust-mid, papel),
       align(center + top, { set par(justify: false, leading: 0.45em); text(9pt, fill: rust-dark, idea) }),
@@ -76,11 +108,11 @@
     caption: [La cocina de tu computadora. Un programa espera en la despensa; al abrirlo, pasa a la mesa, y el cocinero lo sigue paso a paso. Cuanto más cerca del cocinero, más rápido; cuanto más lejos, más espacio.],
     stack(spacing: 9pt,
       grid(columns: 5, align: horizon,
-        pieza("🗄️", [Disco], [la despensa], [Lo guarda todo, aunque apagues. Enorme, pero lento.], luma(110)),
+        pieza(despensa(luma(110)), [Disco], [la despensa], [Lo guarda todo, aunque apagues. Enorme, pero lento.], luma(110)),
         paso[al abrir\ el programa],
-        pieza("🍽️", [Memoria RAM], [la mesa], [Lo que se usa ahora. Rápida, pero se borra al apagar.], azul),
+        pieza(mesa(azul), [Memoria RAM], [la mesa], [Lo que se usa ahora. Rápida, pero se borra al apagar.], azul),
         paso[el cocinero\ lo usa],
-        pieza("🧑‍🍳", [Procesador], [el cocinero], [Hace los cálculos. Rapidísimo, con muy poco espacio.], rust-orange),
+        pieza(cocinero(rust-orange), [Procesador], [el cocinero], [Hace los cálculos. Rapidísimo, con muy poco espacio.], rust-orange),
       ),
       // una sola regla debajo: hacia la izquierda, más espacio; hacia la derecha, más rápido
       box(width: 3 * 4.1cm + 2 * 1.9cm, grid(columns: (auto, 1fr, auto), column-gutter: 6pt, align: horizon,
@@ -749,7 +781,6 @@
 // paradas, dos o tres palabras cada una) y Ferris, la mascota de Rust (de dominio público),
 // llega a la meta. Decorativo: sin número de figura.
 #let camino-ferris(..aprendido) = {
-  let emoji(e, tam) = text(tam, font: "Noto Color Emoji", e)
   let temas = aprendido.pos()
   // las paradas, repartidas a lo ancho: una abajo, otra arriba
   let paradas = temas.enumerate().map(((k, _)) => (
@@ -771,8 +802,17 @@
     }
     // Ferris, contento: diseño del autor y su equipo, con la bandera de Perú
     content((13.0, 0.92), image("/src/assets/ferris-peru.svg", width: 1.3cm))
-    // la meta
-    content((14.9, 0.88), emoji("🏁", 18pt))
+    // la meta: una bandera a cuadros dibujada (sin emoji)
+    let (bx, by, lado) = (14.75, 1.0, 0.14)
+    line((bx, 0.45), (bx, by + 2 * lado + 0.05), stroke: (paint: rust-dark, thickness: 1.3pt, cap: "round"))
+    for fila in range(3) {
+      for col in range(4) {
+        let negro = calc.even(fila + col)
+        rect((bx + col * lado, by - fila * lado + lado), (bx + (col + 1) * lado, by - fila * lado + 2 * lado),
+          fill: if negro { rust-dark } else { white }, stroke: none)
+      }
+    }
+    rect((bx, by - lado), (bx + 4 * lado, by + 2 * lado), stroke: 0.6pt + rust-dark)
   }))
 }
 
