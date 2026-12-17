@@ -50,7 +50,7 @@
   align(center, text(9.5pt, fill: color, etiqueta))
 }
 
-// 1. ocho bits forman un byte: la letra A
+
 
 // 2. procesador, memoria y disco, como una cocina: despensa → mesa → cocinero.
 // Cada pieza con su dibujo (la analogía), su nombre real y lo que la caracteriza.
