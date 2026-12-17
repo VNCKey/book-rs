@@ -241,7 +241,7 @@ Así, ```rs !false && true || false``` se resuelve como ```rs ((!false) && true)
 
 == Vectores (`Vec`) <ref-vec>
 
-En los ejemplos, `v` es `vec![3, 1, 2]`. Los que cambian el vector necesitan `let mut v`.
+#block(sticky: true)[En los ejemplos, `v` es `vec![3, 1, 2]`. Los que cambian el vector necesitan `let mut v`.]
 
 #figure(
   table(
@@ -285,10 +285,12 @@ Con una condición (quedarse con los mayores de 1, buscar la posición del prime
 
 == Textos (`String` y `&str`) <ref-textos>
 
+// tabla larga: puede seguir en la página siguiente, con la cabecera repetida
+#show figure: set block(breakable: true)
 #figure(
   table(
     columns: (auto, 1fr, auto),
-    [Escribes], [Qué hace], [Resultado],
+    table.header([Escribes], [Qué hace], [Resultado]),
     [```rs String::new()```], [Un texto vacío], [`""`],
     [```rs "hola".to_string()```], [Lo mismo que `String::from("hola")`], [`"hola"`],
     [```rs saludo.as_str()```], [De `String` a `&str`], [`"hola"`],
@@ -321,12 +323,13 @@ Con una condición (quedarse con los mayores de 1, buscar la posición del prime
   caption: [Métodos de texto.],
   supplement: [Tabla],
 )
+#show figure: set block(breakable: false)
 
 Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result`: está en el capítulo de errores. Darle la vuelta a un texto o filtrar sus letras usa iteradores.
 
 == `HashMap` y otras colecciones <ref-hashmap>
 
-En los ejemplos, `m` es `HashMap::from([("Ana", 30), ("Luis", 25)])`.
+#block(sticky: true)[En los ejemplos, `m` es `HashMap::from([("Ana", 30), ("Luis", 25)])`.]
 
 #figure(
   table(
@@ -484,9 +487,9 @@ $env:RUST_BACKTRACE=1; cargo run
     [Escribes], [Qué hace], [Resultado],
     [```rs notas.retain(|n| *n >= 5)```], [Deja en el vector solo los que cumplen], [`[7, 9, 5, 10]`],
     [```rs notas.sort_by_key(|n| Reverse(*n))```], [Ordena según lo que da el _closure_ (aquí, de mayor a menor; `Reverse` está en `std::cmp`)], [`[10, 9, 7, 5, 4]`],
-    [```rs "hola".chars().rev().collect::<String>()```], [Le da la vuelta a un texto], [`"aloh"`],
-    [```rs "a1b2".chars().filter(|c| c.is_alphabetic()).collect::<String>()```], [Se queda solo con las letras], [`"ab"`],
-    [```rs mapa.entry("Ana").and_modify(|n| *n += 1)```], [Cambia el valor de una clave, si existe], [],
+    [```rs "hola".chars().rev()``` \ ```rs .collect::<String>()```], [Le da la vuelta a un texto], [`"aloh"`],
+    [```rs "a1b2".chars()``` \ ```rs .filter(|c| c.is_alphabetic())``` \ ```rs .collect::<String>()```], [Se queda solo con las letras], [`"ab"`],
+    [```rs mapa.entry("Ana")``` \ ```rs .and_modify(|n| *n += 1)```], [Cambia el valor de una clave, si existe], [],
   ),
   caption: [Vectores, textos y mapas con _closures_.],
   supplement: [Tabla],
@@ -499,13 +502,13 @@ $env:RUST_BACKTRACE=1; cargo run
     columns: (auto, 1fr),
     [Escribes], [Qué hace],
     [```rs fn f<T: Area + Debug>(t: &T)```], [Pide dos _traits_ a la vez],
-    [```rs fn f<T, U>(t: T, u: U) where T: Debug, U: Clone```], [Las condiciones van aparte, con `where`: se lee mejor cuando son muchas],
+    [```rs fn f<T, U>(t: T, u: U)``` \ ```rs where T: Debug, U: Clone```], [Las condiciones van aparte, con `where`: se lee mejor cuando son muchas],
     [```rs fn crear() -> impl Area```], [Devuelve algún tipo que cumple `Area`, sin decir cuál],
     [```rs trait Crear { fn nuevo() -> Self; }```], [Un método sin `self`: se llama con `Punto::nuevo()`],
     [```rs trait Nombrar: Display { … }```], [Para cumplir `Nombrar`, el tipo debe cumplir también `Display`],
     [```rs impl<T: Display> Caja<T> { … }```], [Métodos solo para las `Caja` cuyo `T` cumple `Display`],
-    [```rs impl Add for Punto { type Output = Punto; fn add(self, o: Punto) -> Punto { … } }```], [Deja sumar dos `Punto` con `+`. `Sub`, `Mul` y `Neg` funcionan igual (en `std::ops`)],
-    [```rs let v: Vec<Box<dyn Area>> = vec![Box::new(circulo), Box::new(rect)];```], [Guarda tipos distintos que cumplen `Area` en un vector. `Box` se explica con los punteros],
+    [```rs impl Add for Punto {``` \ #h(1em)```rs type Output = Punto;``` \ #h(1em)```rs fn add(self, o: Punto) -> Punto``` \ ```rs }```], [Deja sumar dos `Punto` con `+`. `Sub`, `Mul` y `Neg` funcionan igual (en `std::ops`)],
+    [```rs let v: Vec<Box<dyn Area>> =``` \ #h(1em)```rs vec![Box::new(circulo), Box::new(rect)];```], [Guarda tipos distintos que cumplen `Area` en un vector. `Box` se explica con los punteros],
     [```rs i64::from(5)```], [`From`: convierte de un tipo a otro sin perder nada],
   ),
   caption: [Más sobre _traits_.],
@@ -534,7 +537,7 @@ $env:RUST_BACKTRACE=1; cargo run
 
 == Lifetimes <ref-lifetimes>
 
-Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.
+#block(sticky: true)[Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.]
 
 #figure(
   table(
@@ -600,7 +603,7 @@ Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarla
 
 == Atributos y macros <ref-macros>
 
-Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.
+#block(sticky: true)[Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.]
 
 #figure(
   table(
