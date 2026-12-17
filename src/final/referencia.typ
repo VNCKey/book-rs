@@ -603,6 +603,7 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
     [```rs AtomicUsize::new(0)```], [Un número que varios hilos cambian sin candado: `fetch_add(1, Ordering::SeqCst)`. En `std::sync::atomic`],
     [```rs thread::scope(|s| { s.spawn(|| …); })```], [Hilos que pueden usar préstamos: todos terminan antes de salir del `scope`],
     [```rs thread::sleep(Duration::from_secs(1))```], [Detiene el hilo un tiempo],
+    [```rs lista.par_iter().map(…).sum()```], [Con Rayon: recorre la lista en paralelo, en todos los _cores_. También `par_iter_mut()`, `into_par_iter()` y `par_sort()`],
     [```rs recibir.recv()```], [Espera un mensaje: `Ok(valor)`, o `Err` si ya nadie puede enviar],
     [```rs recibir.try_recv()```], [Mira si hay mensaje, sin esperar],
     [```rs thread::available_parallelism()```], [Cuántos hilos pueden trabajar a la vez de verdad (los _cores_)],

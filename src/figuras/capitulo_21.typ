@@ -98,3 +98,29 @@
       content((x, 0), text(9.5pt, font: kit-mono, weight: "bold", fill: rust-dark, n))
     }
   }))
+
+// Rayon: el mismo trabajo, en un core (iter) o repartido en trozos entre varios cores (par_iter).
+// Los cuatro trozos del vector llevan el mismo tono en las dos fotos; la línea discontinua marca cuándo termina cada una.
+#let repartir = figure(kind: image,
+  caption: [Con `iter()`, un solo _core_ recorre el vector entero. Con `par_iter()`, Rayon lo parte en trozos y cada _core_ hace uno: el trabajo es el mismo, pero termina mucho antes.],
+  canvas({
+    import draw: *
+    let tonos = (kit-dato.lighten(55%), kit-dato.lighten(35%), kit-dato.lighten(15%), kit-dato.darken(10%))
+    let trozo(x, y, k) = rect((x, y - 0.2), (x + 2.4, y + 0.2), fill: tonos.at(k), stroke: 0.6pt + white)
+    // foto 1: iter()
+    content((-0.4, 0), anchor: "east", codigo("iter()", tam: 10pt))
+    for k in range(4) { trozo(k * 2.4, 0, k) }
+    content((4.8, 0.3), anchor: "south", etiqueta(tam: 8pt)[_core_ 1, de principio a fin])
+    // foto 2: par_iter()
+    content((-0.4, -1.75), anchor: "east", codigo("par_iter()", tam: 10pt, color: kit-importante))
+    for k in range(4) {
+      let y = -1.0 - k * 0.5
+      trozo(0, y, k)
+      content((2.55, y), anchor: "west", etiqueta(tam: 8pt)[_core_ #(k + 1)])
+    }
+    // cuándo termina cada una
+    line((2.4, 0.6), (2.4, -2.75), stroke: (paint: kit-importante, thickness: 1pt, dash: "dashed"))
+    line((9.6, 0.6), (9.6, -2.75), stroke: (paint: kit-contexto, thickness: 1pt, dash: "dashed"))
+    content((2.4, -2.95), anchor: "north", etiqueta(color: kit-importante, peso: "bold")[termina aquí])
+    content((9.6, -2.95), anchor: "north", etiqueta[con `iter()`, aquí])
+  }))
