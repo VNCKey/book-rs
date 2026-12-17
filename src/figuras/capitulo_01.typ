@@ -975,7 +975,7 @@
   import "kit.typ": etiqueta, codigo
   figure(
     kind: image,
-    caption: [Cada casilla vale el doble que la de su derecha. Se suman las encendidas: 64 + 1 = 65. Y en la tabla de letras que usan todas las computadoras, el 65 es la A.],
+    caption: [Cada casilla vale el doble que la de su derecha: 2 elevado a su posición, contando desde 0 por la derecha. Se suman las encendidas: 64 + 1 = 65. Y en la tabla de letras que usan todas las computadoras, el 65 es la A.],
     canvas(length: 1cm, {
       import draw: *
       let bits = (0, 1, 0, 0, 0, 0, 0, 1)
@@ -998,14 +998,17 @@
         content((x(i), -1.05), text(11pt, weight: if on { "bold" } else { "regular" },
           fill: if on { rust-orange } else { luma(170) }, str(v)))
         line((x(i), -lado / 2 - 0.05), (x(i), -0.82), stroke: 0.6pt + luma(215))
+        // la fórmula, en pequeño: 2 elevado a la posición (contando desde 0 por la derecha)
+        content((x(i), -1.5), text(10pt, fill: if on { rust-orange } else { luma(170) })[2#super(size: 0.8em, baseline: -0.45em)[#(7 - i)]])
       }
+      content((-0.75, -1.5), anchor: "east", etiqueta(tam: 8.5pt)[es decir])
       // los encendidos bajan a la suma, en escuadra: abajo, hacia el centro y abajo otra vez
-      let ys = -2.55
+      let ys = -2.95
       let cx = x(3.5)
-      let codo = ys + 0.75
+      let codo = ys + 0.7
       let flecha = (stroke: (paint: rust-orange, thickness: 1.3pt, join: "round"), mark: (end: "stealth", fill: rust-orange, scale: 0.8))
-      line((x(1), -1.3), (x(1), codo), (cx - 0.5, codo), (cx - 0.5, ys + 0.36), ..flecha)
-      line((x(7), -1.3), (x(7), codo), (cx + 0.5, codo), (cx + 0.5, ys + 0.36), ..flecha)
+      line((x(1), -1.72), (x(1), codo), (cx - 0.5, codo), (cx - 0.5, ys + 0.36), ..flecha)
+      line((x(7), -1.72), (x(7), codo), (cx + 0.5, codo), (cx + 0.5, ys + 0.36), ..flecha)
       rect((cx - 1.55, ys - 0.32), (cx + 1.55, ys + 0.32), radius: 0.12, fill: rust-orange.lighten(88%), stroke: 1pt + rust-orange)
       content((cx, ys), text(12pt, weight: "bold", fill: rust-dark)[64 + 1 = 65])
       // la tabla de letras
