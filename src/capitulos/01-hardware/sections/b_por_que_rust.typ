@@ -24,16 +24,18 @@ Aquella experiencia le dio una idea: crear un lenguaje que fuera fiable sin deja
 Durante décadas pareció que había que elegir: rápido o seguro. Rust demostró que se pueden tener las dos cosas.
 
 == ¿Qué es Rust?
-Rust es un lenguaje de programación: una forma de escribir instrucciones que la computadora puede seguir. Con él puedes crear casi cualquier cosa, desde una pequeña calculadora hasta partes de un sistema operativo.
+Ya sabes que Rust es un lenguaje de programación. Con él puedes crear casi cualquier cosa, desde una pequeña calculadora hasta partes de un sistema operativo.
 
 Su gran idea es juntar dos mundos que parecían opuestos: la comodidad de los lenguajes modernos, que se leen casi como texto, y el control total de la máquina que daban lenguajes como C. El resultado son programas rápidos, que gastan poca memoria y que esquivan los descuidos con ella más comunes.
+
+#escalera-lenguajes
 
 Rust destaca por tres cosas:
 
 #tres-virtudes
 
 == ¿Qué lo hace diferente?
-Para entenderlo, volvamos a la cocina. Al cocinar, la mesa se llena de platos usados que ocupan sitio, y alguien tiene que recogerlos. Cada lenguaje lo resuelve a su manera:
+La cocina lo explica bien. Al cocinar, la mesa se llena de platos usados que ocupan sitio, y alguien tiene que recogerlos. Cada lenguaje lo resuelve a su manera:
 
 - *Java o Python* tienen un ayudante que recoge la mesa por ti; se llama #termino("recolector")[_garbage collector_] (recolector de basura). Es muy cómodo, pero de vez en cuando detiene la cocina un momento para limpiar, y no sabes cuándo.
 - *C o C++* te dejan recoger a ti. Es muy rápido, pero si se te olvida, la mesa se llena; y si recoges un plato que alguien todavía estaba usando, todo se viene abajo.
