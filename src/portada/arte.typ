@@ -155,7 +155,7 @@
 
 // Un cometa: cabeza brillante, cola azul recta (iones) y cola dorada curva (polvo).
 // (x, y): cabeza; angulo: hacia dónde apunta la cola; largo en cm
-#let cometa(x, y, angulo, largo, semilla: 0) = {
+#let cometa(x, y, angulo, largo, semilla: 0, nucleo: white) = {
   let (ux, uy) = (calc.cos(angulo), calc.sin(angulo))
   let (px, py) = (-uy, ux)   // perpendicular
   // cola de polvo: granos que se abren y se curvan
@@ -177,6 +177,6 @@
   // cabeza: resplandor y núcleo
   let r = 0.32
   place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
-    fill: gradient.radial((white.transparentize(20%), 0%), (oro.transparentize(70%), 35%), (oro.transparentize(100%), 100%))))
-  nodo(x, y, 0.045, color: white)
+    fill: gradient.radial((nucleo.transparentize(20%), 0%), (oro.transparentize(70%), 35%), (oro.transparentize(100%), 100%))))
+  nodo(x, y, 0.045, color: nucleo)
 }
