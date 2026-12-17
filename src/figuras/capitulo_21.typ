@@ -24,34 +24,58 @@
     }
   }))
 
-// Una suma con dos hilos: sin Mutex se pierde; con Mutex, uno detrás de otro
-#let _paso(t, color: rust-dark) = text(9.5pt, fill: color, t)
-#let _vacio = sym.space.nobreak
-#let _tabla(filas) = table(
-  columns: (auto, auto, auto), inset: (x: 6pt, y: 4pt), align: left + horizon,
-  stroke: (x, y) => if y == 0 { (bottom: 0.8pt + kit-contexto) } else { none },
-  fill: none,
-  table.header(_paso[*Hilo A*], _paso[*Hilo B*], _paso[*Contador*]),
-  ..filas.flatten(),
-)
+// Una suma con dos hilos: sin Mutex se pierde; con Mutex, uno detrás de otro.
+// Tres carriles: hilo A arriba, el contador en medio, hilo B abajo. Leer = flecha azul del contador al hilo;
+// escribir = flecha naranja del hilo al contador.
+#let _cel(x, y, v, c: kit-dato, grueso: false) = {
+  draw.rect((x - 0.28, y - 0.22), (x + 0.28, y + 0.22), radius: 0.05, fill: c.lighten(80%), stroke: (if grueso { 1.6pt } else { 0.9pt }) + c)
+  draw.content((x, y), text(9.5pt, font: kit-mono, weight: "bold", fill: rust-dark, v))
+}
+#let _baja(x, y0, y1, c) = draw.line((x, y0), (x, y1), stroke: 1.1pt + c, mark: (end: "stealth", fill: c))
+#let _candado(x, y, c) = {
+  draw.arc((x - 0.09, y + 0.06), start: 180deg, stop: 0deg, radius: 0.09, stroke: 1.2pt + c)
+  draw.rect((x - 0.14, y - 0.12), (x + 0.14, y + 0.07), radius: 0.03, fill: c, stroke: none)
+}
+#let _carriles(fin) = {
+  for (y, n) in ((1.2, "hilo A"), (0, "contador"), (-1.2, "hilo B")) {
+    draw.content((-0.5, y), anchor: "east", codigo(n, tam: 9.5pt, color: if y == 0 { rust-dark } else { kit-contexto }))
+    draw.line((-0.3, y), (fin, y), stroke: 0.6pt + luma(205))
+  }
+}
 #let carrera = figure(kind: image,
-  caption: [Dos hilos suman 1 al mismo contador. Sin `Mutex` (lo que Rust no deja compilar), una suma se pierde. Con `Mutex`, B espera su turno.],
-  grid(columns: (1fr, 1fr), column-gutter: 14pt,
-    [#pildora(false)[Sin `Mutex`] #v(4pt)
-     #_tabla((
-       (_paso[lee 5], _vacio, _paso[5]),
-       (_vacio, _paso[lee 5], _paso[5]),
-       (_paso[escribe 6], _vacio, _paso[6]),
-       (_vacio, _paso[escribe 6], text(weight: "bold", _paso(color: kit-error)[6, no 7])),
-     ))],
-    [#pildora(true)[Con `Mutex`] #v(4pt)
-     #_tabla((
-       (_paso[`lock`, lee 5], _paso(color: rust-mid)[_espera_], _paso[5]),
-       (_paso[escribe 6, suelta], _paso(color: rust-mid)[_espera_], _paso[6]),
-       (_vacio, _paso[`lock`, lee 6], _paso[6]),
-       (_vacio, _paso[escribe 7, suelta], text(weight: "bold", _paso(color: kit-bien)[7])),
-     ))],
-  ))
+  caption: [Dos hilos suman 1 al contador. Arriba, sin `Mutex` (Rust no lo deja compilar): los dos leen 5 y una suma se pierde. Abajo, con `Mutex`: el candado hace que B espere su turno, y el contador llega a 7.],
+  {
+    let sin = canvas(length: 1cm, {
+      _carriles(6.4)
+      _cel(0, 0, "5")
+      _baja(1.4, 0.05, 0.95, kit-dato); _cel(1.4, 1.2, "5")
+      _baja(2.8, -0.05, -0.95, kit-dato); _cel(2.8, -1.2, "5")
+      _cel(4.2, 1.2, "6", c: kit-importante); _baja(4.2, 0.95, 0.25, kit-importante); _cel(4.2, 0, "6")
+      _cel(5.6, -1.2, "6", c: kit-importante); _baja(5.6, -0.95, -0.25, kit-importante); _cel(5.6, 0, "6", c: kit-error, grueso: true)
+      draw.content((6.05, 0), anchor: "west", text(10pt, weight: "bold", fill: kit-error, "≠ 7"))
+    })
+    let con = canvas(length: 1cm, {
+      _carriles(8.2)
+      // turno de A: franja con candado; B espera (discontinuo)
+      draw.rect((0.85, 0.9), (4.6, 1.5), radius: 0.1, fill: kit-importante.lighten(90%), stroke: 0.8pt + kit-importante)
+      _candado(1.0, 1.2, kit-importante)
+      draw.line((0.85, -1.2), (4.6, -1.2), stroke: (paint: kit-contexto, thickness: 1.4pt, dash: "dashed"))
+      draw.content((2.7, -1.45), anchor: "north", text(8.5pt, style: "italic", fill: kit-contexto, [espera]))
+      _cel(0, 0, "5")
+      _baja(1.8, 0.05, 0.95, kit-dato); _cel(1.8, 1.2, "5")
+      _cel(3.8, 1.2, "6", c: kit-importante); _baja(3.8, 0.95, 0.25, kit-importante); _cel(3.8, 0, "6")
+      // turno de B
+      draw.rect((4.85, -1.5), (8.0, -0.9), radius: 0.1, fill: kit-importante.lighten(90%), stroke: 0.8pt + kit-importante)
+      _candado(5.0, -1.2, kit-importante)
+      _baja(5.8, -0.05, -0.95, kit-dato); _cel(5.8, -1.2, "6")
+      _cel(7.4, -1.2, "7", c: kit-importante); _baja(7.4, -0.95, -0.25, kit-importante); _cel(7.4, 0, "7", c: kit-bien, grueso: true)
+    })
+    grid(columns: (auto,), row-gutter: 8pt, align: left,
+      pildora(false)[Sin `Mutex`], sin,
+      v(4pt),
+      pildora(true)[Con `Mutex`], con,
+    )
+  })
 
 // Un canal: el hilo envía por un extremo y main recibe por el otro, en orden
 #let canal = figure(kind: image,
