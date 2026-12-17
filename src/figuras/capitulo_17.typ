@@ -45,3 +45,27 @@
     content((1.9, -1.4), icono(false, tam: 10pt))
     line((5.15, -0.3), (7.45, -1.0), ..va(kit-dato))
   }))
+
+// Qué versiones acepta Cargo: una regla por línea de Cargo.toml.
+// La franja verde es lo que acepta; la versión que podría romper tu código, con ✗.
+#let _version(x, y, t, bien) = {
+  import draw: *
+  let c = if bien { kit-bien } else { kit-error }
+  circle((x, y), radius: 0.09, fill: c, stroke: none)
+  content((x, y - 0.25), anchor: "north", codigo(t, tam: 8pt, color: c.darken(10%)))
+}
+#let versiones = figure(kind: image,
+  caption: [Lo que acepta cada línea. Cargo sube solo dentro de la franja verde y nunca salta a la versión que puede romper tu código, la roja. En las versiones `0.x`, el segundo número ya cuenta como «grande».],
+  canvas({
+    import draw: *
+    let fila(y, nombre, ini, fin, puntos) = {
+      content((-0.4, y), anchor: "east", codigo(nombre, tam: 9.5pt))
+      line((0, y), (10, y), stroke: 1pt + luma(200))
+      rect((ini, y - 0.13), (fin, y + 0.13), fill: kit-bien.lighten(75%), stroke: none, radius: 0.13)
+      for (x, t, bien) in puntos { _version(x, y, t, bien) }
+    }
+    fila(0, "rand = \"0.10.5\"", 0.5, 4.1, ((0.5, "0.10.5", true), (2.4, "0.10.8", true), (4.6, "0.11.0", false)))
+    fila(-1.4, "serde = \"1.0.230\"", 0.5, 8.6, ((0.5, "1.0.230", true), (3.6, "1.0.250", true), (6.6, "1.4.0", true), (9.1, "2.0.0", false)))
+    content((4.6, 0.3), anchor: "south", box(icono(false, tam: 9pt)))
+    content((9.1, -1.1), anchor: "south", box(icono(false, tam: 9pt)))
+  }))

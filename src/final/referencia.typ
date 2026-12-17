@@ -526,6 +526,42 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
   supplement: [Tabla],
 )
 
+== Cargo <ref-cargo>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [En `Cargo.toml`], [Qué hace],
+    [```toml rand = "=0.10.1"```], [Exactamente esa versión, ninguna otra],
+    [```toml rand = ">=0.9, <0.11"```], [Cualquier versión dentro del rango],
+    [```toml description = "…"``` \ ```toml license = "MIT"``` \ ```toml repository = "https://…"```], [Ficha del _package_ en `[package]`: hace falta para publicarlo en crates.io],
+    [```toml rust-version = "1.85"```], [Versión mínima de Rust que necesita tu proyecto],
+    [```toml default = ["emojis"]```], [En `[features]`: las _features_ encendidas si no se pide nada. `--no-default-features` las apaga],
+    [```toml rand = { version = "0.10", optional = true }```], [Una dependencia que solo se usa si una _feature_ la enciende: ```toml azar = ["dep:rand"]```],
+    [```toml [workspace.dependencies]``` \ ```toml serde = "1.0"```], [Versiones compartidas por todo el _workspace_. Cada _package_ escribe ```toml serde = { workspace = true }```],
+    [```toml [profile.dev]``` \ ```toml opt-level = 1```], [Optimiza un poco también al desarrollar: más rápido al ejecutar, algo más lento al compilar],
+    [```toml [[bin]]``` \ ```toml name = "otro"``` \ ```toml path = "src/otro.rs"```], [Un segundo programa en el mismo _package_. También vale ponerlo en `src/bin/otro.rs`, sin escribir nada],
+  ),
+  caption: [Más de `Cargo.toml`.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Comando], [Qué hace],
+    [`cargo add rand@0.9`], [Añade una versión concreta],
+    [`cargo remove rand`], [Quita una dependencia],
+    [`cargo update -p rand`], [Sube solo esa librería dentro de lo que permite `Cargo.toml`],
+    [`cargo tree`], [Dibuja el árbol de dependencias: las tuyas y las de ellas],
+    [`cargo doc --open`], [Crea la documentación de tu proyecto y de sus librerías, y la abre],
+    [`cargo install ripgrep`], [Instala un programa escrito en Rust desde crates.io],
+    [`cargo publish`], [Publica tu librería en crates.io (antes, `cargo login`)],
+  ),
+  caption: [Más comandos de Cargo.],
+  supplement: [Tabla],
+)
+
 == Lifetimes <ref-lifetimes>
 
 #block(sticky: true)[Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.]
