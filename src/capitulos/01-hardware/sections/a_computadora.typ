@@ -43,7 +43,7 @@ Esa segunda virtud es la gran idea de Rust, y la irás descubriendo a lo largo d
 
 == La memoria: casilleros con dirección
 
-La memoria es una fila enorme de casilleros. Cada casillero guarda un byte y tiene un número único, su #termino("direccion")[*dirección*]. Cuando tu programa guarda un dato, ocupa uno o varios casilleros; para leerlo de nuevo, el procesador va directo a esa dirección.
+La memoria, la mesa de la cocina, está dividida en una fila enorme de casilleros. Cada casillero guarda un byte y tiene un número único, su #termino("direccion")[*dirección*]. Cuando tu programa guarda un dato, ocupa uno o varios casilleros: un número pequeño cabe en uno, y una palabra como «Hola» necesita uno por letra, cada una con su número de la tabla ASCII. Para leer un dato, el procesador no busca casillero por casillero: va directo a su dirección.
 
 #casilleros
 

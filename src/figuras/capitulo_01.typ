@@ -147,27 +147,54 @@
   )
 }
 
-// 3. la memoria: casilleros con dirección
-#let casilleros = figure(
-  kind: image,
-  caption: [Cada casillero guarda un byte y tiene una dirección. El dato `edad` vive en el casillero 1002.],
-  {
-    let datos = (72, 105, 30, 0, 7, 255)
-    grid(
-      columns: (1.1cm,) * 6,
-      column-gutter: 3pt,
-      row-gutter: 4pt,
-      ..range(6).map(i => align(center, text(8.5pt, fill: rust-mid, str(1000 + i)))),
-      ..datos.enumerate().map(((i, d)) => _casilla(
-        str(d),
-        ancho: 1.1cm,
-        fondo: if i == 2 { rust-orange } else { luma(238) },
-        tinta: if i == 2 { white } else { rust-mid },
-      )),
-      [], [], align(center, text(9.5pt, fill: rust-orange, weight: "bold")[↑ `edad`]), [], [], [],
-    )
-  },
-)
+// 3. la memoria: una fila enorme de casilleros, cada uno con su dirección.
+// «Hola» ocupa cuatro casilleros seguidos (azul, sus números de la tabla ASCII); el 30, uno solo (naranja).
+// La CPU va directa a una dirección: flecha dibujada en escuadra. Los extremos se difuminan: la fila sigue.
+#let casilleros = {
+  import "kit.typ": etiqueta, codigo
+  figure(
+    kind: image,
+    caption: [La memoria es una fila enorme de casilleros con dirección. «Hola» ocupa cuatro, una letra en cada uno, con su número de la tabla ASCII; el 30, uno solo. El procesador va directo a la dirección que necesita.],
+    canvas(length: 1cm, {
+      import draw: *
+      let datos = (0, 7, 72, 111, 108, 97, 30, 0, 255, 12)
+      let paso = 1.2
+      let lado = 1.05
+      let x(i) = i * paso
+      for (i, d) in datos.enumerate() {
+        let hola = i >= 2 and i <= 5
+        let numero = i == 6
+        let borde = i == 0 or i == 9
+        let fondo = if hola { azul.lighten(80%) } else if numero { rust-orange } else { luma(238) }
+        let tinta = if numero { white } else if hola { azul.darken(25%) } else { rust-mid }
+        let op = if borde { 65% } else { 0% }
+        rect((x(i), 0), (x(i) + lado, lado), radius: 0.08, fill: fondo.transparentize(op),
+          stroke: if hola { 1pt + azul } else { none })
+        content((x(i) + lado / 2, lado / 2), text(12pt, weight: "bold", fill: tinta.transparentize(op), str(d)))
+        content((x(i) + lado / 2, lado + 0.22), codigo(str(1000 + i), tam: 8pt, color: luma(150).transparentize(op)))
+      }
+      content((-0.35, lado / 2), anchor: "east", text(14pt, fill: luma(190))[⋯])
+      content((x(9) + lado + 0.35, lado / 2), anchor: "west", text(14pt, fill: luma(190))[⋯])
+      // «Hola»: una llave bajo sus cuatro casilleros, con las letras
+      let (h0, h1) = (x(2), x(5) + lado)
+      for (k, l) in ("H", "o", "l", "a").enumerate() {
+        content((x(2 + k) + lado / 2, -0.25), text(10pt, weight: "bold", fill: azul.darken(20%), l))
+      }
+      line((h0, -0.5), (h0, -0.6), (h1, -0.6), (h1, -0.5), stroke: 1pt + azul)
+      content(((h0 + h1) / 2, -0.75), anchor: "north", etiqueta(tam: 9pt, color: azul.darken(20%))[«Hola»: 4 casilleros])
+      // el 30: un solo casillero
+      line((x(6) + lado / 2, -0.12), (x(6) + lado / 2, -0.62), stroke: 1pt + rust-orange)
+      content((x(6) + lado / 2 - 0.12, -0.75), anchor: "north-west", etiqueta(tam: 9pt, color: rust-orange)[un número: 1 casillero])
+      // la CPU va directo a la 1002
+      let cy = lado + 1.05
+      rect((-1.95, cy - 0.32), (-0.85, cy + 0.32), radius: 0.08, fill: rust-orange, stroke: none)
+      content((-1.4, cy), text(9pt, weight: "bold", fill: white)[CPU])
+      line((-0.85, cy), (x(2) + lado / 2, cy), (x(2) + lado / 2, lado + 0.45),
+        stroke: (paint: rust-orange, thickness: 1.3pt, join: "round"), mark: (end: "stealth", fill: rust-orange, scale: 0.8))
+      content(((-0.85 + x(2) + lado / 2) / 2, cy + 0.08), anchor: "south", etiqueta(tam: 8.5pt)[va directo a la 1002])
+    }),
+  )
+}
 
 // 4. desbordamiento de búfer: 10 letras en 8 casilleros pisan el permiso «¿puede entrar?».
 // Dos fotos (antes y después) con el límite del espacio reservado marcado entre las dos zonas.
