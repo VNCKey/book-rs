@@ -200,7 +200,7 @@
 // Dos fotos (antes y después) con el límite del espacio reservado marcado entre las dos zonas.
 #let desbordamiento = figure(
   kind: image,
-  caption: [Antes: 8 casilleros para la contraseña y, al lado, el permiso: «NO». Después: el atacante escribe 10 letras; las 8 primeras caben, pero las 2 que sobran cruzan el límite y cambian NO por SÍ.],
+  caption: [Antes: 8 casilleros para la contraseña y, al lado, el permiso: «NO». En C, el atacante escribe 10 letras; las 8 primeras caben, pero las 2 que sobran cruzan el límite y cambian NO por SÍ. En Rust, las 2 que sobran no entran: el programa se detiene y el permiso sigue diciendo NO.],
   {
     let rojo = rgb("#B3261E")
     let verde = rgb("#2E7D5B")
@@ -208,24 +208,39 @@
     let c(l, fondo: luma(238), tinta: rust-dark, borde: none) = _casilla(l, ancho: ancho, fondo: fondo, tinta: tinta, borde: borde)
     // el límite: una raya discontinua entre la contraseña y el permiso
     let limite = align(center, line(angle: 90deg, length: ancho, stroke: (paint: rojo, thickness: 1pt, dash: "dashed")))
-    let titulo(t) = grid.cell(colspan: 11, align(left, text(9pt, weight: "bold", fill: rust-mid, t)))
-    let llave(n, t, color) = grid.cell(colspan: n, _corchete(color: color, t))
-    stack(spacing: 10pt, grid(
-      columns: (ancho,) * 8 + (10pt,) + (ancho,) * 2,
+    let n = 14
+    let titulo(t) = grid.cell(colspan: n, align(left, text(9pt, weight: "bold", fill: rust-mid, t)))
+    let llave(k, t, color) = grid.cell(colspan: k, _corchete(color: color, t))
+    let nota(bien, t) = grid.cell(colspan: n, align(left, pildora(bien, t)))
+    let hueco = grid.cell(colspan: n, v(4pt))
+    // las letras que no entran: fuera de la fila, en gris discontinuo
+    let fuera(l) = _casilla(l, ancho: ancho, fondo: white, tinta: luma(170),
+      borde: (paint: luma(170), thickness: 0.8pt, dash: "dashed"))
+    grid(
+      columns: (ancho,) * 8 + (10pt,) + (ancho,) * 2 + (14pt,) + (ancho,) * 2,
       column-gutter: 2pt,
       row-gutter: 5pt,
       // ── antes
       titulo[1. Antes],
       ..range(8).map(_ => c("", fondo: rust-orange.lighten(88%))), limite,
-      c("N", fondo: verde, tinta: white), c("O", fondo: verde, tinta: white),
-      llave(8, [contraseña: 8 casilleros], rust-orange), [], llave(2, [permiso], verde),
-      // ── después
-      grid.cell(colspan: 11, v(4pt)),
-      titulo[2. El atacante escribe 10 letras: `AAAAAAAASÍ`],
+      c("N", fondo: verde, tinta: white), c("O", fondo: verde, tinta: white), [], [], [],
+      llave(8, [contraseña: 8 casilleros], rust-orange), [], llave(2, [permiso], verde), [], [], [],
+      // ── en C
+      hueco,
+      titulo[2. En C, el atacante escribe 10 letras: `AAAAAAAASÍ`],
       ..range(8).map(_ => c("A", fondo: rust-orange.lighten(65%))), limite,
-      c("S", fondo: rojo, tinta: white), c("Í", fondo: rojo, tinta: white),
-      llave(8, [8 letras: caben], rust-orange), [], llave(2, [2 de más], rojo),
-    ), align(center, pildora(false, [El permiso dice SÍ: el programa cree que puede entrar])))
+      c("S", fondo: rojo, tinta: white), c("Í", fondo: rojo, tinta: white), [], [], [],
+      llave(8, [8 letras: caben], rust-orange), [], llave(2, [2 de más], rojo), [], [], [],
+      nota(false, [El permiso dice SÍ: el programa cree que puede entrar]),
+      // ── en Rust
+      hueco,
+      titulo[3. En Rust, las mismas 10 letras],
+      ..range(8).map(_ => c("A", fondo: rust-orange.lighten(65%))), limite,
+      c("N", fondo: verde, tinta: white), c("O", fondo: verde, tinta: white), [],
+      fuera("S"), fuera("Í"),
+      llave(8, [8 letras: caben], rust-orange), [], llave(2, [no se toca], verde), [], llave(2, [no entran], luma(150)),
+      nota(true, [Rust se detiene: el permiso sigue diciendo NO]),
+    )
   },
 )
 

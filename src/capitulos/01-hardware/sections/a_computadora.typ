@@ -71,11 +71,11 @@ Imagina un programa que te pide una contraseña. Para guardarla, reserva 8 casil
 
 Ahora llega alguien y escribe 10 letras en lugar de 8. Lenguajes como C no comprueban si caben: simplemente siguen escribiendo, casillero tras casillero. Las 8 primeras letras llenan el espacio de la contraseña… y las 2 que sobran caen encima del permiso. Si esas 2 letras son «SÍ», el programa cree que esa persona puede entrar, aunque nunca supo la contraseña.
 
+Este truco se llama #termino("desbordamiento")[*_buffer overflow_*] (desbordamiento de búfer). Un #termino("bufer")[_buffer_] es solo un espacio reservado en la memoria, y desbordarlo (_overflow_) es pasarse de él, como cuando llenas un vaso con demasiada agua. Con trucos como este, un atacante puede llegar a tomar el control de un programa. No es solo teoría: en 1988, el gusano Morris usó un _buffer overflow_, entre otros fallos, para colarse en miles de computadoras conectadas a internet @spafford1989worm. Y no es cosa del pasado: el equipo de Google Chrome calcula que unos 7 de cada 10 fallos de seguridad graves de su navegador son descuidos con la memoria@chromium2026memoria.
+
 #desbordamiento
 
-Este truco se llama #termino("desbordamiento")[*_buffer overflow_*] (desbordamiento de búfer). Un #termino("bufer")[_buffer_] es solo un espacio reservado en la memoria, y desbordarlo (_overflow_) es pasarse de él, como cuando llenas un vaso con demasiada agua. Con trucos como este, un atacante puede llegar a tomar el control de un programa. No es solo teoría: en 1988, el gusano Morris usó un _buffer overflow_, entre otros fallos, para colarse en miles de computadoras conectadas a internet @spafford1989worm.
-
-En Rust esto no pasa: si un programa intenta escribir más allá del espacio reservado, se detiene con un error en lugar de pisar a los vecinos.
+En Rust esto no pasa. Rust sabe cuántos casilleros reservó para la contraseña y lo comprueba cada vez que escribe: si algo no cabe, el programa se detiene con un error en lugar de pisar a los vecinos, y el permiso sigue diciendo NO.
 
 #ya-sabes[
   Tu computadora son miles de millones de interruptores que hablan en ceros y unos: 8 bits forman un byte. Trabaja como una cocina: el procesador cocina, la memoria es la mesa y el disco, la despensa. La memoria es una fila de casilleros, cada uno con su dirección. Si un programa escribe donde no debe, pisa casilleros ajenos; Rust nació para que eso no ocurra, y en el próximo capítulo verás cómo.
