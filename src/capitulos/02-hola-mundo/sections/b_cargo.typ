@@ -88,18 +88,52 @@ Al compilar, Cargo crea dos cosas que tú no escribiste:
     [`cargo build`], [Compila en `target/debug/`], [Para tener el ejecutable],
     [`cargo build --release`], [Compila optimizado en `target/release/`], [Para publicar],
     [`cargo clean`], [Borra `target/`], [Para liberar espacio],
+    [`cargo fmt`], [Ordena el formato del código], [Antes de guardar cambios],
+    [`cargo clippy`], [Sugiere cómo escribirlo mejor], [De vez en cuando],
   ),
   caption: [Comandos de Cargo. Escribe `cargo --help` para ver más.],
   supplement: [Tabla],
 )
+
+== Dos ayudantes: `cargo fmt` y `cargo clippy`
+
+Cada persona escribe a su manera: unos ponen espacios de más, otros abren la llave en la línea siguiente. Cuando lees el código de otro, esas diferencias distraen. Rust trae dos ayudantes que ya se instalaron con él.
+
+#termino("rustfmt")[`cargo fmt`] ordena el *formato*: sangría, espacios y llaves, siempre de la misma manera. No cambia lo que hace el programa, solo cómo se ve. Este código funciona, pero está desordenado:
+
+#en-archivo("src/main.rs")[```rust
+fn main()
+{
+println!(  "Hola, Rust"  );
+        println!("");
+}
+```]
+
+Después de `cargo fmt`, el mismo archivo queda así:
+
+#en-archivo("src/main.rs")[```rust
+fn main() {
+    println!("Hola, Rust");
+    println!("");
+}
+```]
+
+Todo el mundo usa el mismo formato, así que cualquier proyecto de Rust se lee igual que el tuyo.
+
+#termino("clippy")[`cargo clippy`] va más lejos: lee tu código y te avisa de cosas que funcionan pero se pueden escribir mejor. Cada aviso trae una explicación y un enlace. En el programa de arriba encuentra esto:
+
+#salida("warning: empty string literal in `println!`\n --> src/main.rs:3:5\n  |\n3 |     println!(\"\");\n  |     ^^^^^^^^^--^\n  |              |\n  |              help: remove the empty string",
+  colores: ("1": rgb("#e0c053"), "7": rgb("#53e055")))
+
+`println!("")` imprime una línea vacía, pero `println!()` hace lo mismo y se lee mejor. Clippy conoce cientos de consejos así; leerlos es una forma muy buena de aprender Rust.
 
 #pruebalo[
   Abre `src/main.rs`, borra el `!` de `println!` y ejecuta `cargo check`. Lee el mensaje: el compilador te dice en qué línea está el error y hasta te sugiere cómo arreglarlo (`help: use ! to invoke the macro`). Vuelve a poner el `!`.
 ]
 
 #ya-sabes[
-  Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás.
+  Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás. `cargo fmt` ordena tu código y `cargo clippy` te enseña a escribirlo mejor.
 ]
 
 #v(1fr)
-#camino-ferris([¡Hola, mundo!], [Compilar y ejecutar], [Crear un proyecto], [Comandos de Cargo])
+#camino-ferris([¡Hola, mundo!], [Compilar y ejecutar], [Crear un proyecto], [Comandos de Cargo], [fmt y clippy])
