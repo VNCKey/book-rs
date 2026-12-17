@@ -21,7 +21,7 @@
 #let por-escribir(t) = box(
   width: 100%, inset: (x: 7pt, y: 5pt), radius: 3pt,
   stroke: (paint: tenue.transparentize(30%), thickness: 0.6pt, dash: "dashed"),
-  text(9.5pt, style: "italic", fill: tenue, t),
+  text(9.5pt, style: "italic", fill: claro, t),
 )
 
 // cabecera: un trozo del cielo de la portada, con tu logo, tu nombre y un cometa
