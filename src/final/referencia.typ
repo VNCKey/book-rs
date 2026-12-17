@@ -21,8 +21,11 @@ Los métodos y detalles de cada tipo, para buscar cuando los necesites. No hace 
     [`0o`], [Escribe en octal], [```rs 0o17```], [`15`],
     [`u128`, `i128`], [Enteros de 16 bytes, para números gigantes], [```rs u128::MAX```], [39 cifras],
     [`b'A'`], [El número de una letra (su código ASCII)], [```rs b'A'```], [`65` de tipo `u8`],
+    [`checked_add(n)`], [Suma, o `None` si no cabe (con un `Option`)], [```rs 255_u8.checked_add(1)```], [`None`],
+    [`saturating_add(n)`], [Suma y se queda en el máximo si no cabe], [```rs 250_u8.saturating_add(10)```], [`255`],
+    [`wrapping_add(n)`], [Suma y vuelve a empezar desde 0], [```rs 255_u8.wrapping_add(1)```], [`0`],
   ),
-  caption: [Detalles de los enteros.],
+  caption: [Detalles de los enteros. Para restar y multiplicar: `checked_sub`, `checked_mul`, etc.],
   supplement: [Tabla],
 )
 

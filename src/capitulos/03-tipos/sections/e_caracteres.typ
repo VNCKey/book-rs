@@ -4,7 +4,7 @@
 
 == Un carácter: `char`
 
-Un `char` guarda *un solo* carácter: una letra, una cifra, un signo o incluso un emoji. Se escribe entre comillas simples: `'A'`. Las comillas dobles, `"Hola"`, son para textos de varias letras, que tienen su propio capítulo.
+Un `char` guarda *un solo* carácter: una letra, una cifra, un signo o incluso un emoji. Se escribe entre comillas simples: `'A'`. Las comillas dobles, `"Hola"`, son para textos de varias letras, que verás más adelante.
 
 ```rust
 let letra = 'A';

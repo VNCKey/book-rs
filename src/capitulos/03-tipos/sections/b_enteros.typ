@@ -92,4 +92,4 @@ let y = x + 1;  // el inspector lo ve: no compila
   `this arithmetic operation will overflow`: esa cuenta se sale del tipo. Usa un tipo más grande o revisa el cálculo. Si dudas, `i32`.
 ]
 
-Hay formas de controlar el desbordamiento a mano; las verás en el capítulo de errores.
+También puedes decidir tú qué pasa cuando no cabe: que la suma se quede en 255, que vuelva a 0 o que te avise. Está en la #ver-referencia(<ref-enteros>).

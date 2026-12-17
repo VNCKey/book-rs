@@ -21,7 +21,7 @@ informe(&rectangulo);
 
 #salida("Área: 12.56\nÁrea: 12")
 
-Si le pasas un tipo que no cumple `Area`, no compila. El compilador lo comprueba *antes* de que el programa funcione:
+Si le pasas un tipo que no cumple `Area`, como un struct `Triangulo` sin su `impl`, no compila. El compilador lo comprueba *antes* de que el programa funcione:
 
 #puerta
 

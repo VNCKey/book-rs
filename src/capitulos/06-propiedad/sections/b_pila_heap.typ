@@ -34,4 +34,4 @@ let nombre = String::from("Ana");      // un String
 
 Fíjate en el `ptr`: vale `0x5a10`, la dirección de la `A`. Es un _puntero_: la dirección de un casillero de memoria. Las direcciones se escriben en hexadecimal (por eso empiezan con `0x`), que es solo otra forma de escribir un número. Las reales son más largas, algo como `0x6479d81bcd50`; aquí usamos una corta. Esa flecha es la clave de todo el capítulo. ¿Quién se encarga de borrar las letras del heap cuando ya no hacen falta? El dueño.
 
-Los textos tienen su propio capítulo, el siguiente. Aquí salen porque son el ejemplo más claro de un dato que vive en el heap.
+Los textos se ven a fondo un poco más adelante, con las colecciones. Aquí salen porque son el ejemplo más claro de un dato que vive en el heap.

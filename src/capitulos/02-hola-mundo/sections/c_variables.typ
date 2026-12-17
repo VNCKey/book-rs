@@ -73,7 +73,7 @@ Los dos guardan un valor que vive durante todo el programa y no cambia, pero no 
     [], [`const`], [`static`],
     [Qué es], [Un valor fijo que se copia en cada sitio donde se usa], [Un valor fijo guardado en un solo casillero de la memoria, con su dirección],
     [Se calcula], [Al compilar], [Al compilar],
-    [Puede cambiar], [Nunca], [No (hay una excepción avanzada que verás más adelante)],
+    [Puede cambiar], [Nunca], [Nunca],
     [Tipo], [Siempre escrito], [Siempre escrito],
     [Nombre], [`MAYUSCULAS_CON_GUIONES`], [`MAYUSCULAS_CON_GUIONES`],
   ),
@@ -140,7 +140,7 @@ Puedes poner varios huecos, que se llenan en orden, o escribir el nombre de la v
 
 ```rust
 println!("{} + {} = {}", 3, 4, 3 + 4);   // 3 + 4 = 7
-println!("{nombre} tiene {edad} años");  // Luis tiene 10 años
+println!("Tienes {edad} años");          // Tienes 10 años
 ```
 
 Hay un segundo hueco que verás mucho: `{:?}`, el formato _debug_ (para depurar). `{}` muestra el valor bonito, para quien usa tu programa; `{:?}` lo muestra tal cual, para ti, cuando buscas un error. Con un texto se nota en las comillas: `{}` imprime `Hola` y `{:?}` imprime `"Hola"`.

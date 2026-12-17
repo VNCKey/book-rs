@@ -96,6 +96,8 @@ for (i, nota) in notas.into_iter().enumerate() {
 }
 ```
 
+`into_iter()` prepara el array para recorrerlo paso a paso; lo entenderás a fondo con los iteradores.
+
 ==== Sumar y buscar el máximo
 
 Un uso muy común de `for` es recorrer valores y acumular algo. Antes del bucle se crean las variables; en cada vuelta, se ponen al día:
