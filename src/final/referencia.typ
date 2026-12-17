@@ -629,20 +629,7 @@ Dentro de `derive` puedes poner:
   supplement: [Tabla],
 )
 
-Todos los campos del struct deben saber hacer lo mismo: no puedes derivar `Copy` si hay un `String`, porque un `String` no se copia. Sin `derive`, tendrías que escribir el código tú. Para comparar dos puntos, `PartialEq` escribe algo así:
-
-```rust
-struct Punto {
-    x: i32,
-    y: i32,
-}
-
-impl PartialEq for Punto {
-    fn eq(&self, otro: &Self) -> bool {
-        self.x == otro.x && self.y == otro.y
-    }
-}
-```
+Todos los campos del struct deben saber hacer lo mismo: no puedes derivar `Copy` si hay un `String`, porque un `String` no se copia. Sin `derive`, tendrías que escribir el código tú: para `PartialEq`, un ```rs impl PartialEq for Punto``` con un método `eq` que compara campo a campo.
 
 Una *macro* escribe código antes de que el programa se compile. Hay cuatro clases:
 
@@ -659,16 +646,4 @@ Una *macro* escribe código antes de que el programa se compile. Hay cuatro clas
   supplement: [Tabla],
 )
 
-Las más sencillas se crean con `macro_rules!`. Esta recibe una expresión, a la que llama `$x`, y escribe la multiplicación:
-
-```rust
-macro_rules! cuadrado {
-    ($x:expr) => {
-        $x * $x
-    };
-}
-
-fn main() {
-    println!("{}", cuadrado!(5));   // 25
-}
-```
+Las más sencillas se crean con `macro_rules!`. Por ejemplo, una macro `cuadrado!` que, al escribir ```rs cuadrado!(5)```, pone en su lugar ```rs 5 * 5```. Cómo escribirlas: #link("https://doc.rust-lang.org/book/ch20-05-macros.html")[el libro oficial, capítulo de macros].
