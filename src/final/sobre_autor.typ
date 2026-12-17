@@ -31,7 +31,7 @@
     fill: gradient.radial(naranja.transparentize(88%), naranja.transparentize(100%))))
   cometa(13.9, 3.5, -22deg, 2.6, semilla: 900)
   // tu logo, solo, sin aro
-  place(dx: 0.8cm, dy: 0.75cm, box(width: 3.1cm, height: 3.1cm, align(center + horizon, logo-vnc(ancho: 2.5cm, letras: false))))
+  place(dx: 0.8cm, dy: 0.75cm, box(width: 3.1cm, height: 3.1cm, align(center + horizon, logo-vnc(ancho: 1.9cm, letras: false))))
   place(dx: 4.6cm, dy: 1.15cm, {
     set par(spacing: 0.5em, leading: 0.5em)
     text(21pt, weight: "bold", fill: claro, libro.autor-completo)
