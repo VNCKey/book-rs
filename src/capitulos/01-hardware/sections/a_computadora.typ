@@ -14,14 +14,11 @@ Piensa en el interruptor de la luz de tu cuarto: solo puede estar encendido o ap
 
 La computadora no entiende palabras ni dibujos: solo sabe si cada interruptor está encendido o apagado. Para anotarlo usamos dos números: *1* para encendido y *0* para apagado. Cada interruptor guarda un #termino("bit")[*bit*], el trocito de información más pequeño que existe.
 
-#grid(columns: (1fr, auto), column-gutter: 1cm, align: horizon,
-  [
-    Un bit solo puede decir «sí» o «no». Por eso se juntan de ocho en ocho, y a ese grupo lo llamamos #termino("byte")[*byte*]. Con ocho interruptores hay 256 combinaciones distintas, y a cada letra se le da una.
+Un bit solo puede decir «sí» o «no». Por eso se juntan de ocho en ocho, y a ese grupo lo llamamos #termino("byte")[*byte*]. Con ocho interruptores hay 256 combinaciones distintas, y cada una es un número del 0 al 255.
 
-    La `A`, por ejemplo, es la combinación `01000001`, que también es el número *65*.
-  ],
-  bits-a-letra,
-)
+¿Cómo se lee ese número? Cada casilla vale el doble que la de su derecha: la última vale 1, la de al lado 2, después 4, 8… hasta 128. Se suman las casillas encendidas, y las apagadas no cuentan. Para las letras, todas las computadoras usan la misma tabla, llamada _ASCII_, que le da a cada letra un número. Así, `01000001` es el número 65, y el 65 es la `A`:
+
+#bits-paso-a-paso
 
 ¿Y una foto, una canción o este mismo libro? Lo mismo, pero con muchísimos más bytes.
 

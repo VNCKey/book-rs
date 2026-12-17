@@ -51,29 +51,6 @@
 }
 
 // 1. ocho bits forman un byte: la letra A
-#let bits-a-letra = figure(
-  kind: image,
-  caption: [Ocho interruptores forman un byte. Este es el número 65: la letra A.],
-  {
-    let bits = (0, 1, 0, 0, 0, 0, 0, 1)
-    grid(
-      columns: (0.78cm,) * 8,
-      column-gutter: 3pt,
-      row-gutter: 4pt,
-      ..bits.map(b => _casilla(
-        str(b),
-        fondo: if b == 1 { rust-orange } else { luma(238) },
-        tinta: if b == 1 { white } else { rust-mid },
-      )),
-      grid.cell(colspan: 8, _corchete[1 byte = 8 bits = 65 = la letra *A*]),
-      grid.cell(colspan: 8, align(center, text(8.5pt, fill: rust-mid)[
-        #box(width: 7pt, height: 7pt, radius: 1.5pt, fill: rust-orange) encendido (1)
-        #h(10pt)
-        #box(width: 7pt, height: 7pt, radius: 1.5pt, fill: luma(225)) apagado (0)
-      ])),
-    )
-  },
-)
 
 // 2. procesador, memoria y disco, como una cocina: despensa → mesa → cocinero.
 // Cada pieza con su dibujo (la analogía), su nombre real y lo que la caracteriza.
@@ -943,3 +920,111 @@
   )
 }
 
+
+// ── La escalera de los lenguajes ──────────────────────────────
+// Abajo, cerca del cocinero (la CPU); arriba, cerca de las personas. Rust en naranja, en medio,
+// con dos flechas: toma el control de abajo y la comodidad de arriba.
+#let escalera-lenguajes = {
+  import "kit.typ": etiqueta
+  figure(
+    caption: [Cuanto más abajo, más cerca del procesador: más rapidez y control, pero más trabajo para ti. Cuanto más arriba, más cómodo, pero con alguien en medio. Rust está en medio y toma lo mejor de los dos lados.],
+    canvas(length: 1cm, {
+      import draw: *
+      let ancho = 8.4
+      let alto = 0.72
+      let paso = 0.86
+      let filas = (
+        // (nombre, nota, fondo, tinta)
+        ([Máquina], [ceros y unos: el idioma de la CPU], noche, white),
+        ([Ensamblador], [una palabra corta por instrucción], noche.lighten(22%), white),
+        ([C, C++], [rápidos; la mesa la recoges tú], luma(205), rust-dark),
+        ([Rust], [rápido; el inspector cuida la memoria], rust-orange, white),
+        ([Java, Go, C\#], [un ayudante recoge la mesa], luma(228), rust-dark),
+        ([Python, JavaScript], [muy cómodos, pero más lentos], luma(244), rust-dark),
+      )
+      for (i, (nombre, nota, fondo, tinta)) in filas.enumerate() {
+        let y = i * paso
+        let es-rust = i == 3
+        rect((0, y), (ancho, y + alto), radius: 0.1, fill: fondo,
+          stroke: if es-rust { 1.6pt + rust-orange.darken(15%) } else { none })
+        content((0.25, y + alto / 2), anchor: "west", text(10.5pt, weight: "bold", fill: tinta, nombre))
+        content((ancho - 0.25, y + alto / 2), anchor: "east", text(9pt, fill: tinta, nota))
+      }
+      // la regla de la izquierda
+      let top = 5 * paso + alto
+      line((-0.45, 0), (-0.45, top), stroke: 1pt + rust-mid, mark: (start: "stealth", end: "stealth", fill: rust-mid))
+      content((-0.7, top - 0.05), anchor: "north-east", align(right, etiqueta(tam: 8.5pt)[más cerca \ de las personas]))
+      content((-0.7, 0.05), anchor: "south-east", align(right, etiqueta(tam: 8.5pt)[más cerca \ del cocinero (CPU)]))
+      // Rust toma de los dos lados
+      let yr = 3 * paso + alto / 2
+      let c = rust-orange
+      bezier((ancho + 0.1, yr + 0.1), (ancho + 0.1, 4 * paso + alto / 2), (ancho + 0.9, yr + 0.3), (ancho + 0.9, 4 * paso + alto / 2 - 0.1),
+        stroke: 1.2pt + c, mark: (start: "stealth", fill: c))
+      bezier((ancho + 0.1, yr - 0.1), (ancho + 0.1, 2 * paso + alto / 2), (ancho + 0.9, yr - 0.3), (ancho + 0.9, 2 * paso + alto / 2 + 0.1),
+        stroke: 1.2pt + c, mark: (start: "stealth", fill: c))
+      content((ancho + 1.05, 4 * paso + alto / 2 - 0.25), anchor: "west", etiqueta(tam: 8.5pt, color: c)[la comodidad y \ la seguridad])
+      content((ancho + 1.05, 2 * paso + alto / 2 + 0.25), anchor: "west", etiqueta(tam: 8.5pt, color: c)[la rapidez \ y el control])
+    }),
+  )
+}
+
+// ── De ocho bits a la letra A, paso a paso (ancho completo) ──
+// Arriba los interruptores; debajo, lo que vale cada uno; los encendidos bajan y se suman;
+// el 65 se busca en la tabla de letras. Lo encendido, en naranja en todos los pasos.
+#let bits-paso-a-paso = {
+  import "kit.typ": etiqueta, codigo
+  figure(
+    kind: image,
+    caption: [Cada casilla vale el doble que la de su derecha. Se suman las encendidas: 64 + 1 = 65. Y en la tabla de letras que usan todas las computadoras, el 65 es la A.],
+    canvas(length: 1cm, {
+      import draw: *
+      let bits = (0, 1, 0, 0, 0, 0, 0, 1)
+      let valores = (128, 64, 32, 16, 8, 4, 2, 1)
+      let paso = 1.15
+      let lado = 0.9
+      let x(i) = i * paso
+      // fila 1: los interruptores
+      content((-0.75, 0), anchor: "east", etiqueta(tam: 9pt)[interruptores])
+      for (i, b) in bits.enumerate() {
+        let on = b == 1
+        rect((x(i) - lado / 2, -lado / 2), (x(i) + lado / 2, lado / 2), radius: 0.08,
+          fill: if on { rust-orange } else { luma(238) }, stroke: none)
+        content((x(i), 0), text(13pt, weight: "bold", fill: if on { white } else { rust-mid }, str(b)))
+      }
+      // fila 2: lo que vale cada casilla
+      content((-0.75, -1.05), anchor: "east", etiqueta(tam: 9pt)[lo que vale])
+      for (i, v) in valores.enumerate() {
+        let on = bits.at(i) == 1
+        content((x(i), -1.05), text(11pt, weight: if on { "bold" } else { "regular" },
+          fill: if on { rust-orange } else { luma(170) }, str(v)))
+        line((x(i), -lado / 2 - 0.05), (x(i), -0.82), stroke: 0.6pt + luma(215))
+      }
+      // los encendidos bajan a la suma
+      let ys = -2.35
+      let cx = x(3.5)
+      for i in (1, 7) {
+        line((x(i), -1.3), (cx + (if i == 1 { -0.6 } else { 0.6 }), ys + 0.32),
+          stroke: 1.2pt + rust-orange, mark: (end: "stealth", fill: rust-orange))
+      }
+      rect((cx - 1.55, ys - 0.32), (cx + 1.55, ys + 0.32), radius: 0.12, fill: rust-orange.lighten(88%), stroke: 1pt + rust-orange)
+      content((cx, ys), text(12pt, weight: "bold", fill: rust-dark)[64 + 1 = 65])
+      // la tabla de letras
+      let tx = x(8) + 0.4
+      content((tx + 1.7, 0.75), anchor: "south", etiqueta(tam: 9pt)[tabla de letras (ASCII)])
+      let filas = (("64", "@"), ("65", "A"), ("66", "B"), ("67", "C"), ("97", "a"))
+      for (k, (n, l)) in filas.enumerate() {
+        let y = 0.45 - k * 0.62
+        let es = n == "65"
+        if k == 4 { content((tx + 1.7, y + 0.0), text(8pt, fill: luma(160))[⋮]) }
+        let y2 = if k == 4 { y - 0.32 } else { y }
+        rect((tx, y2 - 0.27), (tx + 3.4, y2 + 0.27), radius: 0.06,
+          fill: if es { rust-orange } else { luma(244) }, stroke: none)
+        content((tx + 0.85, y2), codigo(n, tam: 10pt, color: if es { white } else { rust-mid }))
+        content((tx + 2.55, y2), text(12pt, weight: "bold", fill: if es { white } else { rust-dark }, l))
+      }
+      // del 65 de la suma al 65 de la tabla
+      line((cx + 1.6, ys), (tx - 0.25, ys), (tx - 0.25, 0.45 - 0.62), (tx - 0.05, 0.45 - 0.62),
+        stroke: 1.2pt + rust-orange, mark: (end: "stealth", fill: rust-orange))
+    }),
+  )
+}
