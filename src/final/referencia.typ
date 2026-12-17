@@ -444,22 +444,12 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
     [```rs fn main() -> Result<(), String>```], [Deja usar `?` dentro de `main`],
     [```rs assert!(edad > 0);```], [Pánico si la condición no se cumple],
     [```rs todo!()```], [Pánico: marca lo que aún no has escrito],
+    [`RUST_BACKTRACE=1 cargo run`], [Si hay un pánico, muestra qué funciones se llamaron hasta llegar a él (el _backtrace_). En Linux y macOS],
+    [`$env:RUST_BACKTRACE=1; cargo run`], [Lo mismo, en Windows (PowerShell)],
   ),
   caption: [Más sobre errores.],
   supplement: [Tabla],
 )
-
-Para ver qué funciones se llamaron hasta llegar a un pánico (el _backtrace_), en Linux y macOS:
-
-```sh
-RUST_BACKTRACE=1 cargo run
-```
-
-En Windows:
-
-```powershell
-$env:RUST_BACKTRACE=1; cargo run
-```
 
 == Iteradores <ref-iteradores>
 
