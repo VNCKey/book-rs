@@ -27,6 +27,7 @@
   (key: "paralelismo", short: "parallelism", description: [_Paralelismo_. Hacer varias tareas exactamente al mismo tiempo, en varios _cores_, como dos cocineros.]),
   (key: "hilo", short: "thread", description: [_Hilo_. Una tarea que el programa hace a la vez que las demás. Se crea con `thread::spawn`.]),
   (key: "iterador", short: "iterator", description: [_Iterador_. Un valor que da los elementos de algo de uno en uno, con `next()`, hasta que devuelve `None`.]),
+  (key: "lenguaje", short: "lenguaje de programación", description: [Idioma a medio camino entre las personas y la máquina, con palabras que se pueden leer y reglas exactas. Un traductor lo convierte en los ceros y unos del procesador. Rust es uno.]),
   (key: "lifetime", short: "lifetime", description: [_Tiempo de vida_. El trozo del programa en el que existe una variable o un préstamo. Se escribe con `'`: `'a`, `'static`.]),
   (key: "macro", short: "macro", description: [Instrucción que escribe código por ti al compilar. Casi siempre se reconoce por el `!`, como en `println!`; otras van dentro de `#[derive(…)]`.]),
   (key: "semver", short: "SemVer", description: [_Semantic Versioning_. Versiones de tres números, `MAYOR.MENOR.PARCHE`: si cambia el primero, la librería puede romper tu código.]),

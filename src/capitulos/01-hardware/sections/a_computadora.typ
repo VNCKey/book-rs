@@ -31,7 +31,11 @@ Imagina una cocina. El #termino("procesador")[*procesador*] (CPU) es el cocinero
 
 #tres-piezas
 
-Un programa es una receta para ese cocinero. Mientras no lo usas, descansa en la despensa; al abrirlo, se lleva a la mesa y el cocinero lo sigue paso a paso. Cuando escribas en Rust, estarás escribiendo recetas, y Rust tiene dos virtudes que lo hacen especial en esta cocina:
+Un programa es una receta para ese cocinero. Mientras no lo usas, descansa en la despensa; al abrirlo, se lleva a la mesa y el cocinero lo sigue paso a paso.
+
+Pero el cocinero solo entiende un idioma: pasos diminutos escritos en ceros y unos. `10110000 01100001`, por ejemplo, quiere decir «guarda la letra _a_ en tu mano». Escribir recetas enteras así sería agotador, y casi imposible de leer. Por eso existen los #termino("lenguaje")[*lenguajes de programación*]: idiomas a medio camino entre las personas y la máquina, con palabras que se pueden leer, como `println!("Hola")`, y reglas exactas, sin dobles sentidos. Un programa traductor convierte lo que escribes en los pasos del cocinero. Rust es uno de esos lenguajes; C, Java y Python son otros.
+
+Cuando escribas en Rust, estarás escribiendo recetas, y Rust tiene dos virtudes que lo hacen especial en esta cocina:
 
 - *Le habla al cocinero en su propio idioma.* Antes de que tu programa empiece, Rust lo traduce entero a las instrucciones que entiende el procesador. Otros lenguajes, como Python, eligen otro camino: un traductor trabaja al lado del cocinero mientras cocina. Es muy cómodo para probar ideas rápido; a cambio, el cocinero va algo más despacio. Cada forma tiene su sitio, y Rust eligió la velocidad.
 - *Cuida la mesa.* La mesa no es infinita: si se llena de platos que ya nadie usa, al final no cabe nada más. Rust sabe exactamente cuándo deja de usarse cada plato y lo retira en ese momento.
