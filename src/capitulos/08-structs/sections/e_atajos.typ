@@ -33,16 +33,40 @@ println!("{} - {} ({})", titulo, autor, año);
 
 #salida("Domina Rust II - Alex Villanueva (2025)")
 
-Hay más clases de structs (con campos sin nombre, sin campos…) en la #ver-referencia(<ref-structs>).
+== Structs con campos sin nombre: _newtype_
+
+En 1999, la sonda Mars Climate Orbiter se perdió al llegar a Marte. Un programa daba el empuje de los motores en unidades inglesas y otro la leía como si fueran del sistema métrico. Los dos eran solo números, y nadie notó la diferencia.
+
+Un struct puede tener campos sin nombre: se escriben entre paréntesis, como una tupla, y se leen con `.0`, `.1`… Con un solo campo sirven para darle a un número un tipo propio. Se llama patrón _newtype_ (tipo nuevo):
+
+```rust
+struct Metros(f64);
+struct Pies(f64);
+
+fn subir_a(altura: Metros) {
+    println!("Subiendo a {} metros", altura.0);
+}
+```
+
+Por dentro, `Metros` y `Pies` son un `f64`, pero para Rust son tipos distintos. `subir_a` solo acepta metros:
+
+#comparar(
+  "subir_a(Metros(1200.0));\n// Subiendo a 1200 metros",
+  "subir_a(Pies(3900.0));\n// error: no son Metros",
+)
+
+El error que costó una sonda aquí no compila: Rust avisa #raw("expected `Metros`, found `Pies`"). Y no cuesta nada: al compilar, `Metros` ocupa lo mismo y va igual de rápido que un `f64` suelto.
+
+Hay más clases de structs (sin campos…) en la #ver-referencia(<ref-structs>).
 
 #pruebalo[
   Crea un struct `Cancion` con su título y sus segundos. Dale un `new`, un método `minutos` que divida los segundos entre 60 (solo mira: `&self`) y otro, `alargar`, que le sume segundos (lo cambia: `&mut self`).
 ]
 
 #ya-sabes[
-  Un `struct` junta varios datos con nombre en un tipo nuevo. Sus campos se leen con un punto y cambian con `mut`. En `impl` van los métodos: `&self` mira, `&mut self` cambia y `self` se lo queda. Sin `self`, se llaman con `::`, como `Libro::new`. Y con `#[derive(…)]`, Rust escribe código por ti, como el de imprimir.
+  Un `struct` junta varios datos con nombre en un tipo nuevo. Sus campos se leen con un punto y cambian con `mut`. En `impl` van los métodos: `&self` mira, `&mut self` cambia y `self` se lo queda. Sin `self`, se llaman con `::`, como `Libro::new`. Con `#[derive(…)]`, Rust escribe código por ti, como el de imprimir. Y un struct de un solo campo sin nombre, como `Metros(f64)`, da a un número un tipo propio que no se puede confundir.
 ]
 
 #v(1fr)
 
-#camino-ferris([struct], [Campos], [impl], [self], [new], [derive])
+#camino-ferris([struct], [Campos], [impl], [self], [derive], [newtype])
