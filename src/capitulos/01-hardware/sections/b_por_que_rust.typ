@@ -4,11 +4,7 @@
 
 = ¿Por qué Rust?<intro>
 
-Programar no siempre fue escribir texto. Las primeras computadoras se programaban moviendo cables a mano. Desde entonces, cada lenguaje nuevo nos acercó un poco más al idioma de las personas:
-
-#linea-del-tiempo
-
-Cada paso hizo más fácil programar, pero dejó una pregunta abierta: ¿quién cuida los casilleros de la memoria? En C, esa tarea es tuya. Tienes que acordarte de pedir casilleros, de devolverlos cuando ya no los usas y de no tocar nunca los que no son tuyos. Y si un día te equivocas (todos nos equivocamos), aparecen fallos como el _buffer overflow_ que viste en el capítulo anterior.
+Ya viste qué pasa cuando un programa escribe donde no debe: un atacante cambia un NO por un SÍ. Durante décadas, evitarlo dependió de algo frágil: que quien programa no se equivoque nunca. Rust nació para cambiar eso.
 
 == Historia
 En 2006, Graydon Hoare, un programador de Mozilla, llegó a su edificio y encontró el ascensor fuera de servicio: su software se había colgado. Vivía en el piso 21, y mientras subía las escaleras pensó en algo que sabía bien: muchos de esos fallos vienen de cómo los programas usan la memoria@thompson2023rust.
@@ -28,26 +24,31 @@ Ya sabes que Rust es un lenguaje de programación. Con él puedes crear casi cua
 
 Su gran idea es juntar dos mundos que parecían opuestos: la comodidad de los lenguajes modernos, que se leen casi como texto, y el control total de la máquina que daban lenguajes como C. El resultado son programas rápidos, que gastan poca memoria y que esquivan los descuidos con ella más comunes.
 
-#escalera-lenguajes
-
 Rust destaca por tres cosas:
 
 #tres-virtudes
 
-== ¿Qué lo hace diferente?
-La cocina lo explica bien. Al cocinar, la mesa se llena de platos usados que ocupan sitio, y alguien tiene que recogerlos. Cada lenguaje lo resuelve a su manera:
+== El inspector: cómo lo consigue
+Al cocinar, la mesa se llena de platos usados que ocupan sitio, y alguien tiene que recogerlos. Si nadie lo hace, la mesa se llena; si alguien recoge un plato que todavía se estaba usando, todo se viene abajo.
 
-- *Java o Python* tienen un ayudante que recoge la mesa por ti; se llama #termino("recolector")[_garbage collector_] (recolector de basura). Es muy cómodo, pero de vez en cuando detiene la cocina un momento para limpiar, y no sabes cuándo.
-- *C o C++* te dejan recoger a ti. Es muy rápido, pero si se te olvida, la mesa se llena; y si recoges un plato que alguien todavía estaba usando, todo se viene abajo.
-- *Rust* tiene un inspector que revisa tus recetas _antes_ de abrir la cocina. Si todo cuadra, cada plato se recoge solo, justo cuando deja de usarse.
-
-#quien-recoge
+Rust tiene un inspector que revisa tus recetas _antes_ de abrir la cocina. Si todo cuadra, cada plato se recoge solo, justo cuando deja de usarse, y nadie tiene que acordarse.
 
 Ese inspector es el #termino("compilador")[*compilador*]. Antes de que tu programa funcione, hay que traducir lo que escribiste a los ceros y unos que entiende la máquina: a eso se le llama _compilar_. El compilador de Rust, además de traducir, revisa las reglas de la memoria. Si algo no cuadra, no te deja seguir y te explica por qué, como un profesor que corrige tu examen antes de que lo entregues, no después.
 
 #que-es-compilar
 
 Así se evitan, antes de que existan, fallos que en otros lenguajes aparecen cuando el programa ya está en manos de la gente: aplicaciones que se cierran solas, datos que se mezclan cuando varias tareas trabajan a la vez o agujeros de seguridad como el _buffer overflow_. El resultado es un lenguaje casi tan cercano a la máquina como C, pero con la tranquilidad de que muchos de los errores más difíciles de encontrar simplemente no pueden ocurrir.
+
+== ¿Por qué elegir Rust?
+Las empresas tienen sus razones, y las verás enseguida. Estas son las tuyas, las de quien empieza a programar:
+
+- *Los errores aparecen mientras escribes,* no cuando el programa ya está en manos de la gente. Es mucho más barato arreglar un fallo en tu mesa que en el teléfono de otra persona.
+- *El compilador te enseña.* Sus mensajes no solo dicen qué está mal: te señalan la línea, te explican por qué y muchas veces te proponen el arreglo.
+- *Una sola herramienta para todo.* Con Cargo creas el proyecto, lo compilas, lo pruebas, le añades librerías y lo publicas, igual en Windows, macOS y Linux.
+- *Lo que aprendes sirve en todas partes:* servidores, aplicaciones, aparatos pequeños, la web, incluso el corazón de un sistema operativo.
+- *Es de todos.* Rust no pertenece a ninguna empresa: lo cuida la Rust Foundation, una organización sin ánimo de lucro, y su código es abierto (licencias MIT y Apache). Cualquiera puede usarlo, estudiarlo o proponer cambios@rustfoundation2021.
+
+También tiene un coste, y conviene saberlo desde el principio. Al principio cuesta: el inspector es exigente y a veces no te deja compilar hasta que entiendes por qué. Compilar tarda más que en otros lenguajes. Y para un programa pequeño de usar y tirar, lenguajes como Python son más cómodos. A cambio, lo que el inspector te enseña te sirve para siempre, también cuando programes en otros lenguajes.
 
 == ¿Para qué sirve?
 #grid(columns: (1fr, 4.5cm), column-gutter: 1cm, align: horizon,
@@ -113,10 +114,29 @@ Existe además un movimiento conocido como _"Rewrite it in Rust"_ (Reescríbelo 
 - *El kernel de Linux* (el corazón del sistema operativo, la parte que habla directamente con el hardware): durante décadas, C fue su lenguaje casi exclusivo. Hoy, Nova, el nuevo controlador abierto para las tarjetas gráficas NVIDIA, se escribe en Rust, y el equipo de gráficos del kernel calcula que pronto pedirá Rust para todo controlador nuevo@phoronix2026nova@lwn2025rust.
 - *La web:* muchas de las herramientas con las que se construyen páginas web, como SWC, Turbopack o Deno, están hechas con Rust y aceleran el trabajo diario de millones de personas que programan.
 
+== ¿Y los otros lenguajes?
+Programar no siempre fue escribir texto. Las primeras computadoras se programaban moviendo cables a mano. Desde entonces, cada lenguaje nuevo nos acercó un poco más al idioma de las personas:
+
+#linea-del-tiempo
+
+Cada paso hizo más fácil programar, pero dejó una pregunta abierta: ¿quién cuida los casilleros de la memoria? En C, esa tarea es tuya. Tienes que acordarte de pedir casilleros, de devolverlos cuando ya no los usas y de no tocar nunca los que no son tuyos. Y si un día te equivocas (todos nos equivocamos), aparecen fallos como el _buffer overflow_ del capítulo anterior.
+
+Hoy cada lenguaje ocupa un escalón distinto, entre el procesador y las personas:
+
+#escalera-lenguajes
+
+Y cada uno recoge la mesa a su manera:
+
+- *Java o Python* tienen un ayudante que recoge la mesa por ti; se llama #termino("recolector")[_garbage collector_] (recolector de basura). Es muy cómodo, pero de vez en cuando detiene la cocina un momento para limpiar, y no sabes cuándo.
+- *C o C++* te dejan recoger a ti. Es muy rápido, pero si se te olvida, la mesa se llena; y si recoges un plato que alguien todavía estaba usando, todo se viene abajo.
+- *Rust* tiene un inspector que revisa tus recetas _antes_ de abrir la cocina. Si todo cuadra, cada plato se recoge solo, justo cuando deja de usarse.
+
+#quien-recoge
+
 #ya-sabes[
-  Ya sabes por qué nació Rust, qué lo hace diferente y quién confía en él. Ahora toca instalarlo y escribir tu primer programa.
+  Rust nació para que la memoria dejara de depender de que nadie se equivoque. Su inspector, el compilador, revisa tus recetas antes de que funcionen; por eso es rápido y seguro a la vez. Te enseña con sus mensajes, trae Cargo para todo y es de la comunidad, aunque al principio cueste. Grandes empresas confían en él para sus partes más delicadas. Ahora toca instalarlo y escribir tu primer programa.
 ]
 
 // el camino del libro, abajo del todo de la página
 #v(1fr)
-#camino-ferris([La historia de Rust], [Qué lo hace diferente], [Para qué sirve], [Quién lo usa])
+#camino-ferris([La historia de Rust], [El inspector], [Por qué elegirlo], [Quién lo usa], [Otros lenguajes])
