@@ -4,7 +4,9 @@
 
 = Antes de Rust: tu computadora por dentro
 
-¿Qué pasa dentro de la computadora cuando un programa funciona? Muchos lenguajes te dejan programar sin saberlo. Rust no lo esconde: te deja decidir cómo se usa la memoria, y para decidir bien conviene saber qué hay dentro.
+Rust es un #termino("lenguaje")[*lenguaje de programación*]: una forma de decirle a la computadora qué tiene que hacer, con palabras que una persona puede leer. Lo que escribes con él es un _programa_, como las aplicaciones de tu teléfono o el navegador que usas cada día.
+
+Muchos lenguajes te dejan programar sin saber qué pasa dentro de la computadora. Rust no lo esconde: te deja decidir cómo se usa la memoria, y para decidir bien conviene saber qué hay dentro. Así que antes de la primera línea de Rust, una pregunta: ¿qué pasa dentro de tu computadora cuando un programa funciona?
 
 == Todo son ceros y unos
 
@@ -33,7 +35,7 @@ Imagina una cocina. El #termino("procesador")[*procesador*] (CPU) es el cocinero
 
 Un programa es una receta para ese cocinero. Mientras no lo usas, descansa en la despensa; al abrirlo, se lleva a la mesa y el cocinero lo sigue paso a paso.
 
-Pero el cocinero solo entiende un idioma: pasos diminutos escritos en ceros y unos. `10110000 01100001`, por ejemplo, quiere decir «guarda la letra _a_ en tu mano». Escribir recetas enteras así sería agotador, y casi imposible de leer. Por eso existen los #termino("lenguaje")[*lenguajes de programación*]: idiomas a medio camino entre las personas y la máquina, con palabras que se pueden leer, como `println!("Hola")`, y reglas exactas, sin dobles sentidos. Un programa traductor convierte lo que escribes en los pasos del cocinero. Rust es uno de esos lenguajes; C, Java y Python son otros.
+Pero el cocinero solo entiende un idioma: pasos diminutos escritos en ceros y unos. `10110000 01100001`, por ejemplo, quiere decir «guarda la letra _a_ en tu mano». Escribir recetas enteras así sería agotador, y casi imposible de leer. Por eso existen los lenguajes de programación, como Rust: idiomas a medio camino entre las personas y la máquina, con palabras que se pueden leer, como `println!("Hola")`, y reglas exactas, sin dobles sentidos. Un programa traductor convierte lo que escribes en los pasos del cocinero. C, Java y Python son otros lenguajes.
 
 Cuando escribas en Rust, estarás escribiendo recetas, y Rust tiene dos virtudes que lo hacen especial en esta cocina:
 
