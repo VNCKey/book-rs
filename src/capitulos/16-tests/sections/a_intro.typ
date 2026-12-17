@@ -8,7 +8,7 @@ Hasta ahora, para saber si una función hace lo que debe, la llamas desde `main`
 
 Un #termino("test")[_test_ (prueba)] es una función que comprueba otra: la llama con unos datos y mira si el resultado es el que esperabas. Rust los trae de serie: los escribes junto a tu código y `cargo test` los ejecuta todos de una vez. Si algo se rompe, te enteras en segundos, y sabes qué y dónde.
 
-El compilador ya revisa muchas cosas, pero no todas. Sabe si los tipos encajan; no sabe si tu descuento del 20 % da el precio correcto. Eso solo lo sabes tú, y un test lo deja escrito:
+El compilador ya revisa muchas cosas, pero no todas. Sabe si los tipos encajan; no sabe si tu descuento del 20~% da el precio correcto. Eso solo lo sabes tú, y un test lo deja escrito:
 
 #dos-revisiones
 

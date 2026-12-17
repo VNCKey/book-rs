@@ -1,25 +1,33 @@
 // Figuras del capítulo 19: Tests (hechas con el kit)
 #import "/src/config/tema.typ": *
 #import "kit.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
-// Dos revisiones: el compilador mira si la receta se puede cocinar; el test, si el plato sale bien
-#let dos-revisiones = figure(kind: image,
-  caption: [El compilador revisa las reglas antes de cocinar. Un test prueba el plato: comprueba que el resultado es el que esperabas.],
-  {
-    let col(emoji, titulo, pregunta, ejemplo) = box(width: 6.4cm, inset: (x: 10pt, y: 9pt), radius: 6pt,
-      fill: kit-gris, {
-        set par(justify: false, leading: 0.45em, spacing: 0.5em)
-        grid(columns: (auto, 1fr), column-gutter: 8pt, align: horizon,
-          text(20pt, font: "Noto Color Emoji", emoji),
-          [#text(11pt, weight: "bold", fill: rust-dark, titulo) \ #text(9.5pt, fill: rust-dark, pregunta)])
-        v(4pt)
-        etiqueta(ejemplo, tam: 9pt)
-      })
-    grid(columns: (auto, auto), column-gutter: 14pt,
-      col("🔎", [Compilador (inspector)], [¿Se puede cocinar?], [Tipos que encajan, préstamos bien hechos…]),
-      col("🥄", [Test (probar el plato)], [¿Sale bien?], [Que 1000 con un 20 % dé 800.]),
-    )
-  })
+// Dos controles en el camino del código: el compilador (reglas) y el test (resultado)
+#let dos-revisiones = {
+  let emoji(e) = text(18pt, font: "Noto Color Emoji", e)
+  let control(pos, e, nombre) = node(pos, width: 2.6cm, height: 1.5cm, fill: kit-gris, inset: 5pt,
+    align(center, stack(spacing: 5pt, emoji(e), text(10pt, weight: "bold", fill: rust-dark, nombre))))
+  figure(kind: image,
+    caption: [Dos controles. El compilador (el inspector) revisa las reglas; el test prueba el plato: que `con_descuento(1000, 20)` dé `800`.],
+    diagram(
+      spacing: (26pt, 14pt),
+      node-corner-radius: 6pt,
+      edge-stroke: 1.2pt + rust-mid,
+      node((0, 0), codigo("lib.rs", tam: 10pt), fill: noche.lighten(92%), inset: 8pt),
+      control((1, 0), "🔎", [compilador]),
+      control((2, 0), "🥄", [test]),
+      node((3, 0), pildora(true, [800])),
+      node((1, 1), pildora(false, [no compila])),
+      node((2, 1), pildora(false, [980 ≠ 800])),
+      edge((0, 0), (1, 0), "-|>"),
+      edge((1, 0), (2, 0), "-|>"),
+      edge((2, 0), (3, 0), "-|>", stroke: 1.4pt + kit-bien),
+      edge((1, 0), (1, 1), "--|>", stroke: 1pt + kit-error),
+      edge((2, 0), (2, 1), "--|>", stroke: 1pt + kit-error),
+    ),
+  )
+}
 
 // Qué compara assert_eq!: left (lo que da la función) y right (lo que esperabas)
 #let comprobar = figure(kind: image,

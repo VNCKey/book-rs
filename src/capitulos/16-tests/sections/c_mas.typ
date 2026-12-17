@@ -3,7 +3,7 @@
 
 == Probar que algo falla: `should_panic`
 
-Un descuento de más del 100 % no tiene sentido: el precio saldría negativo. Lo mejor es que la función se niegue, con un `panic!`:
+Un descuento de más del 100~% no tiene sentido: el precio saldría negativo. Lo mejor es que la función se niegue, con un `panic!`:
 
 #en-archivo("src/lib.rs")[```rust
 pub fn con_descuento(precio: u32, porcentaje: u32) -> u32 {

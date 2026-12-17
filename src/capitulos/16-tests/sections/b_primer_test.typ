@@ -18,7 +18,7 @@ pub fn con_descuento(precio: u32, porcentaje: u32) -> u32 {
 }
 ```]
 
-Un 20 % de 1000 céntimos son 200, así que `con_descuento(1000, 20)` tiene que dar `800`. Este test lo comprueba. Va en el mismo archivo, debajo:
+Un 20~% de 1000 céntimos son 200, así que `con_descuento(1000, 20)` tiene que dar `800`. Este test lo comprueba. Va en el mismo archivo, debajo:
 
 #resaltado(```rust
 #[cfg(test)]
