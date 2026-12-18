@@ -135,83 +135,78 @@
   // y el cubo de Hilbert también: el polvo pasa por detrás, muy suave
   let lejos-cubo(x, y) = calc.clamp((calc.sqrt(calc.pow(x - 17.3, 2) + calc.pow(y - 13.75, 2)) - 1.6) / 1.2, 0.15, 1)
   let lejos-galaxia(x, y) = lejos-solo-galaxia(x, y) * lejos-cubo(x, y)
-  // color según el sitio: cálido abajo a la izquierda, frío arriba a la derecha
-  let tono(t, k) = {
-    let base = if azar(k) < 0.2 { azul } else if azar(k) < 0.55 { oro } else { rust-orange }
-    color.mix((base, 70%), (if t < 0.5 { rust-orange } else { azul }, 30%))
-  }
+  // colores de la Vía Láctea: borde azul, cuerpo morado, centro cálido
+  let morado = rgb("#7A4CA8")
+  let magenta = rgb("#B4508E")
+  let durazno = rgb("#F2B98C")
+  // gauss(k): suma de tres azares, más denso en el centro de la franja
+  let gauss(k) = azar(k) + azar(k + 700) + azar(k + 1400) - 1.5
+  // punto de la franja: t a lo largo, w a lo ancho (en cm)
+  let en(t, w) = { let (x, y) = franja(t); (x + px * w, y + py * w) }
+  // el centro de la franja serpentea un poco
+  let eje(t) = 0.6 * calc.sin(t * 9 + 1) + 0.3 * calc.sin(t * 23)
+  let nube(x, y, r, c, a) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
+    fill: gradient.radial(c.transparentize(100% - a), c.transparentize(100%))))
 
-  // 1. nubes grandes y suaves
-  for i in range(80) {
+  // 1. resplandor ancho: azul por fuera, morado dentro, durazno en el corazón
+  for i in range(90) {
     let t = azar(i + 41000)
-    let (x, y) = franja(t)
-    let (x, y) = (x + (azar(i + 43000) - 0.5) * 3.5, y + (azar(i + 45000) - 0.5) * 3.5)
-    let r = 0.8 + 1.7 * azar(i + 47000)
+    let (x, y) = en(t, eje(t) + gauss(i + 42000) * 1.6)
     let f = lejos-galaxia(x, y)
     if f == 0 { continue }
-    let c = tono(t, i + 49000)
-    place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
-      fill: gradient.radial(c.transparentize(100% - 14% * f), c.transparentize(100%))))
+    nube(x, y, 2.2 + 1.6 * azar(i + 43000), if azar(i + 44000) < 0.5 { azul } else { morado }, 9% * f)
   }
-
-  // 2. filamentos: hebras finas que serpentean a lo largo de la franja
-  for j in range(120) {
-    let t0 = azar(j + 71000)
-    let (x0, y0) = franja(t0)
-    let lado = (azar(j + 72000) + azar(j + 72500) - 1) * 2.4
-    let fase = azar(j + 73000) * tau
-    let onda = 0.15 + 0.35 * azar(j + 74000)
-    let n = 14
-    let largo = 2.5 + 4 * azar(j + 75000)
-    let pts = range(n).map(k => {
-      let u = k / (n - 1) * largo
-      let w = lado + onda * calc.sin(fase + u * 1.4) + 0.12 * calc.sin(fase * 2 + u * 3.1)
-      (x0 + ux * u + px * w, y0 + uy * u + py * w)
-    })
-    let (mx, my) = pts.at(calc.div-euclid(n, 2))
-    let f = calc.min(lejos-galaxia(pts.first().at(0), pts.first().at(1)), lejos-galaxia(mx, my), lejos-galaxia(pts.last().at(0), pts.last().at(1)))
+  for i in range(120) {
+    let t = azar(i + 45000)
+    let (x, y) = en(t, eje(t) + gauss(i + 46000) * 0.8)
+    let f = lejos-galaxia(x, y)
     if f == 0 { continue }
-    let c = tono(t0, j + 76000)
-    linea(pts, (paint: c.lighten(25%).transparentize(100% - (30% + 25% * azar(j + 77000)) * f), thickness: (0.3 + 0.8 * azar(j + 78000)) * 1pt, cap: "round", join: "round"))
+    let c = if azar(i + 47000) < 0.45 { morado } else if azar(i + 47000) < 0.75 { magenta } else { durazno }
+    nube(x, y, 0.9 + 1.1 * azar(i + 48000), c, 12% * f)
   }
 
-  // 4. granos: sueltos por toda la franja y en grumos
-  for i in range(1300) {
+  // 2. textura: muchas nubecitas pequeñas que dan el aspecto moteado
+  for i in range(420) {
+    let t = azar(i + 71000)
+    let (x, y) = en(t, eje(t) + gauss(i + 72000) * 1.1)
+    let f = lejos-galaxia(x, y)
+    if f == 0 { continue }
+    let k = azar(i + 73000)
+    let c = if k < 0.3 { morado.lighten(20%) } else if k < 0.55 { magenta.lighten(15%) } else if k < 0.8 { durazno } else { azul.lighten(25%) }
+    nube(x, y, 0.15 + 0.4 * azar(i + 74000), c, (10% + 14% * azar(i + 75000)) * f)
+  }
+
+  // 3. vetas oscuras: polvo frío que tapa la luz; manchas difusas, nunca rayas
+  for i in range(160) {
+    let t = azar(i + 81000)
+    let rama = if azar(i + 82000) < 0.5 { 0.25 } else { -0.35 }
+    let (x, y) = en(t, eje(t) + rama + 0.25 * calc.sin(t * 40) + gauss(i + 83000) * 0.35)
+    let f = lejos-galaxia(x, y)
+    if f == 0 { continue }
+    nube(x, y, 0.3 + 0.45 * azar(i + 84000), noche, 32% * f)
+  }
+
+  // 4. el mar de estrellas: miles de puntos, más apretados en el centro de la franja
+  for i in range(4200) {
     let t = azar(i + 51000)
-    let (x, y) = franja(t)
-    let d = (azar(i + 53000) + azar(i + 55000) - 1) * 2.6
-    let (gx, gy) = (x + d * 0.55, y + d * 0.83)
-    let f = lejos-galaxia(gx, gy)
+    let (x, y) = en(t, eje(t) + gauss(i + 52000) * 1.5)
+    let f = lejos-galaxia(x, y)
     if f == 0 { continue }
-    place(dx: gx * 1cm, dy: gy * 1cm,
-      circle(radius: 0.06mm + 0.1mm * azar(i + 57000), stroke: none, fill: oro.transparentize(100% - (30% - 25% * azar(i + 59000)) * f)))
-  }
-  for g in range(60) {
-    let t = azar(g + 86000)
-    let (cx, cy) = franja(t)
-    let (cx, cy) = (cx + px * (azar(g + 87000) - 0.5) * 3, cy + py * (azar(g + 87000) - 0.5) * 3)
-    let f = lejos-galaxia(cx, cy)
-    if f == 0 { continue }
-    let c = tono(t, g + 88000)
-    for k in range(22) {
-      let a = azar(g * 31 + k + 89000) * tau
-      let r = 0.35 * calc.pow(azar(g * 31 + k + 90000), 1.6)
-      place(dx: (cx + r * calc.cos(a)) * 1cm, dy: (cy + r * calc.sin(a)) * 1cm,
-        circle(radius: 0.05mm + 0.12mm * azar(g * 31 + k + 91000), stroke: none, fill: c.lighten(30%).transparentize(100% - 55% * f)))
-    }
+    let k = azar(i + 53000)
+    let c = if k < 0.55 { white } else if k < 0.8 { azul.lighten(50%) } else { durazno.lighten(30%) }
+    let g = calc.pow(azar(i + 54000), 3)
+    place(dx: x * 1cm, dy: y * 1cm, circle(radius: 0.04mm + 0.16mm * g, stroke: none,
+      fill: c.transparentize(100% - (25% + 55% * azar(i + 55000)) * f)))
   }
 
-  // 5. estrellas jóvenes dentro del polvo, con un brillo pequeño
-  for i in range(22) {
+  // 5. unas pocas estrellas brillantes con halo
+  for i in range(26) {
     let t = azar(i + 95000)
-    let (x, y) = franja(t)
-    let (x, y) = (x + px * (azar(i + 96000) - 0.5) * 2.6, y + py * (azar(i + 96000) - 0.5) * 2.6)
+    let (x, y) = en(t, eje(t) + gauss(i + 96000) * 1.6)
     let f = lejos-galaxia(x, y)
     if f < 0.5 { continue }
-    let r = 0.12 + 0.12 * azar(i + 97000)
-    place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
-      fill: gradient.radial(white.transparentize(55%), azul.lighten(40%).transparentize(85%), azul.transparentize(100%))))
-    nodo(x, y, 0.018, color: white)
+    nube(x, y, 0.1 + 0.14 * azar(i + 97000), if azar(i + 98000) < 0.6 { azul.lighten(40%) } else { morado.lighten(40%) }, 45%)
+    nodo(x, y, 0.016, color: white)
   }
 }
 
