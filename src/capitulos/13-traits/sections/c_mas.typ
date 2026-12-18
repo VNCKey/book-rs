@@ -91,3 +91,72 @@ println!("{:?}", leer_edad("200"));
 #salida("Ok(30)\nErr(NoEsNumero)\nErr(Imposible)")
 
 Cada error que viene de fuera se convierte en uno tuyo en un solo sitio, el `impl From`, y cada `?` del programa lo aprovecha. Es lo que hacen los programas grandes de Rust para tener un único tipo de error.
+
+== Convertir valores: `From`, `Into` y `TryFrom`
+
+`From` no es solo para errores. Ya lo usaste sin saberlo: `String::from("hola")` funciona porque `String` cumple `From<&str>`. Y sirve también para tus tipos. Con los `Metros` y los `Pies` que no se podían confundir, la conversión queda escrita en un solo sitio:
+
+```rust
+impl From<Pies> for Metros {
+    fn from(pies: Pies) -> Metros {
+        Metros(pies.0 * 0.3048)
+    }
+}
+```
+
+```rust
+let altura = Metros::from(Pies(1000.0));
+println!("{} metros", altura.0);   // 304.8 metros
+```
+
+=== `Into`: el mismo camino, escrito al revés
+
+Cuando cumples `From`, Rust te regala `into`. Hace la misma conversión, pero se escribe desde el valor que tienes:
+
+```rust
+let altura: Metros = Pies(1000.0).into();
+```
+
+Se lee «convierte estos pies en lo que haga falta». Lo que hace falta lo dice el tipo de la izquierda, `Metros`: sin él, Rust no sabría a qué convertir. Escribe siempre `From`; `Into` llega solo.
+
+=== `TryFrom`: cuando la conversión puede fallar
+
+No todo cabe en todas partes: un `u8` solo guarda números del 0 al 255. Para esos casos está `TryFrom`, que devuelve un `Result`:
+
+```rust
+let puntos: i32 = 300;
+println!("{:?}", u8::try_from(200));      // Ok(200)
+println!("{:?}", u8::try_from(puntos));   // Err: 300 no cabe
+```
+
+El segundo imprime `Err(TryFromIntError(PosOverflow))`: _overflow_ es «desbordarse», y _Pos_, que se pasa por arriba.
+
+Rust también tiene un atajo, `as`, que convierte sin preguntar: `puntos as u8` da *44*. No avisa: corta el número y sigue. Si un valor puede no caber, usa `try_from` y decide tú qué hacer con el error.
+
+Tus tipos también pueden cumplirlo. Una `Edad` que no acepta números imposibles:
+
+```rust
+struct Edad(u32);
+
+impl TryFrom<u32> for Edad {
+    type Error = String;
+    fn try_from(numero: u32) -> Result<Edad, String> {
+        if numero > 150 {
+            Err(format!("{} años es imposible", numero))
+        } else {
+            Ok(Edad(numero))
+        }
+    }
+}
+```
+
+`type Error = String` dice qué devuelve si falla. Ahora es imposible crear una `Edad` de 200 años sin enterarte:
+
+```rust
+if let Err(motivo) = Edad::try_from(200) {
+    println!("{}", motivo);   // 200 años es imposible
+}
+```
+
+Igual que `From` trae `into`, `TryFrom` trae `try_into`.
+
