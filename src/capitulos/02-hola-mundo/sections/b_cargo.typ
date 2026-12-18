@@ -1,6 +1,7 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_01.typ": camino-ferris
+#import "/src/figuras/capitulo_03.typ": editor-analyzer
 
 == De `rustc` a Cargo
 
@@ -162,12 +163,22 @@ Todo el mundo usa el mismo formato, así que cualquier proyecto de Rust se lee i
 
 `println!("")` imprime una línea vacía, pero `println!()` hace lo mismo y se lee mejor. Clippy conoce cientos de consejos así; leerlos es una forma muy buena de aprender Rust.
 
+=== En tu editor: rust-analyzer
+
+`rust-analyzer`, la extensión que instalaste con el editor, hace el trabajo del compilador *mientras escribes*, sin esperar a `cargo check`:
+
+- Subraya en rojo los errores en cuanto los escribes. Al pasar el ratón por encima, ves el mensaje.
+- Encima de `main` pone _Run_: con un clic se ejecuta, como con `cargo run`.
+- Completa las palabras por ti y, más adelante, te mostrará en gris cosas que Rust deduce solo.
+
+#editor-analyzer
+
 #pruebalo[
   Abre `src/main.rs`, borra el `!` de `println!` y ejecuta `cargo check`. Lee el mensaje: el compilador te dice en qué línea está el error y hasta te sugiere cómo arreglarlo (`help: use ! to invoke the macro`). Vuelve a poner el `!`.
 ]
 
 #ya-sabes[
-  Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás. `--help` te explica cualquier comando, `cargo fmt` ordena tu código y `cargo clippy` te enseña a escribirlo mejor.
+  Cargo crea, compila y ejecuta proyectos. Su ficha es `Cargo.toml`, tu código va en `src/main.rs`, y `cargo run` es el comando que más usarás. `--help` te explica cualquier comando, `cargo fmt` ordena tu código, `cargo clippy` te enseña a escribirlo mejor y rust-analyzer te avisa mientras escribes.
 ]
 
 #v(1fr)

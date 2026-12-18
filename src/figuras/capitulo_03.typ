@@ -88,3 +88,39 @@
     }),
   )
 }
+
+// rust-analyzer en el editor: «Run | Debug» encima de main y el error subrayado mientras escribes
+#let editor-analyzer = {
+  import "@preview/cetz:0.3.4": canvas, draw
+  import "kit.typ": kit-mono, kit-error, kit-contexto
+  let mono(t, tam: 9pt, color: rust-dark) = text(tam, font: kit-mono, fill: color, ligatures: false, t)
+  let cw = 9 * 0.6 * 0.03528   // ancho de una letra de 9pt, en cm
+  let x0 = 1.0
+  figure(kind: image,
+    caption: [rust-analyzer subraya el error en cuanto lo escribes, y al pasar el ratón muestra el mensaje del compilador. Encima de `main`, _Run_ lo ejecuta.],
+    canvas(length: 1cm, {
+      import draw: *
+      // la ventana
+      rect((0, 0), (11, 4.4), radius: 0.15, fill: white, stroke: 0.8pt + luma(200))
+      rect((0, 3.9), (11, 4.4), radius: (north: 0.15), fill: luma(242), stroke: none)
+      line((0, 3.9), (11, 3.9), stroke: 0.6pt + luma(215))
+      for (i, c) in (luma(200), luma(200), luma(200)).enumerate() { circle((0.3 + i * 0.25, 4.15), radius: 0.07, fill: c, stroke: none) }
+      content((1.2, 4.15), anchor: "west", mono([main.rs], tam: 8pt, color: kit-contexto))
+      // Run | Debug, encima de main
+      line((x0, 3.47), (x0, 3.63), (x0 + 0.14, 3.55), close: true, fill: luma(130), stroke: none)
+      content((x0 + 0.22, 3.55), anchor: "west", text(7.5pt, fill: luma(120))[Run | Debug])
+      // el código, con los números de línea
+      for (n, (y, t)) in ((3.1, "fn main() {"), (2.5, "    printn!(\"Hola, Rust\");"), (1.9, "}")).enumerate() {
+        content((0.55, y), anchor: "east", mono(str(n + 1), tam: 8pt, color: luma(170)))
+        content((x0, y), anchor: "west", mono(t))
+      }
+      // subrayado ondulado bajo printn
+      let (a, b) = (x0 + 4 * cw, x0 + 10 * cw)
+      let pasos = 18
+      line(..range(pasos + 1).map(k => (a + (b - a) * k / pasos, 2.3 + if calc.even(k) { 0.0 } else { -0.06 })), stroke: 0.8pt + kit-error)
+      // el mensaje, al pasar el ratón
+      rect((x0 + 4 * cw, 0.35), (10.6, 1.35), radius: 0.08, fill: luma(248), stroke: 0.7pt + luma(200))
+      content((x0 + 4 * cw + 0.2, 1.05), anchor: "west", text(7.5pt, weight: "bold", fill: kit-error)[error])
+      content((x0 + 4 * cw + 0.2, 0.65), anchor: "west", mono("cannot find macro `printn` in this scope", tam: 8pt))
+    }))
+}

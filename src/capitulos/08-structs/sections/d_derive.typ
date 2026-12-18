@@ -37,3 +37,16 @@ println!("{}", libro == copia);   // true
 ```
 
 Pon solo los que necesites. Los demás, y cómo funcionan por dentro los atributos y las macros, están en la #ver-referencia(<ref-macros>).
+
+=== Mirar un valor mientras pruebas: `dbg!`
+
+Cuando algo no sale como esperabas, quieres ver qué valen las cosas *en ese momento*. `dbg!` (de _debug_) te lo enseña con el archivo, la línea y lo que escribiste:
+
+```rust
+dbg!(&libro);
+let siguiente = dbg!(libro.año + 1);
+```
+
+#salida("[src/main.rs:14:5] &libro = Libro {\n    titulo: \"Domina Rust\",\n    autor: \"Alex Villanueva\",\n    año: 2025,\n}\n[src/main.rs:15:21] libro.año + 1 = 2026")
+
+Dos detalles lo hacen muy cómodo. Devuelve el mismo valor que recibe, así que puedes ponerlo en mitad de una cuenta sin cambiar nada (`siguiente` vale 2026). Y usa `Debug`, así que funciona con todo lo que lleve `#[derive(Debug)]`. Es una herramienta para buscar fallos: cuando lo encuentres, bórralo.
