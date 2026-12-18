@@ -1,7 +1,7 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_01.typ": camino-ferris
-#import "/src/figuras/capitulo_03.typ": editor-analyzer
+#import "/src/figuras/capitulo_03.typ": editor-analyzer, quien-revisa, un-formato
 
 == De `rustc` a Cargo
 
@@ -154,14 +154,34 @@ fn main() {
 }
 ```]
 
-Todo el mundo usa el mismo formato, así que cualquier proyecto de Rust se lee igual que el tuyo.
+Casi todo el mundo usa el mismo formato, así que cualquier proyecto de Rust se lee igual que el tuyo.
 
-#termino("clippy")[`cargo clippy`] va más lejos: lee tu código y te avisa de cosas que funcionan pero se pueden escribir mejor. Cada aviso trae una explicación y un enlace. En el programa de arriba encuentra esto:
+#un-formato
 
-#salida("warning: empty string literal in `println!`\n --> src/main.rs:3:5\n  |\n3 |     println!(\"\");\n  |     ^^^^^^^^^--^\n  |              |\n  |              help: remove the empty string",
-  colores: ("1": rgb("#e0c053"), "7": rgb("#53e055")))
+Esas reglas están escritas en la guía de estilo de Rust: #link("https://doc.rust-lang.org/style-guide/")[`doc.rust-lang.org/style-guide`]. No hace falta aprenderlas: `cargo fmt` las aplica por ti.
+
+#termino("clippy")[`cargo clippy`] va más lejos: lee tu código y te avisa de cosas que funcionan pero se pueden escribir mejor. El inspector solo mira si tu código es correcto; Clippy mira, además, si se puede escribir mejor.
+
+#quien-revisa
+
+En el programa de arriba, Clippy encuentra esto:
+
+#salida("warning: empty string literal in `println!`\n --> src/main.rs:3:5\n  |\n3 |     println!(\"\");\n  |     ^^^^^^^^^--^\n  |              |\n  |              help: remove the empty string\n  |\n  = help: for further information visit\n    https://rust-lang.github.io/rust-clippy/…#println_empty_string\n  = note: `#[warn(clippy::println_empty_string)]` on by default",
+  colores: ("1": rgb("#e0c053"), "2": rgb("#5ba4e6"), "7": rgb("#53e055"), "9": rgb("#e2623f"), "10": rgb("#e2623f"), "11": rgb("#c792ea")))
+
+#block(sticky: true)[Todos los avisos tienen las mismas partes:]
+
+#leyenda(lang: none,
+  (rgb("#c9a227"), "warning:", [*Qué pasa.* _Warning_ es un aviso: el programa compila igual.]),
+  (rgb("#3d85c6"), "-->", [*Dónde:* el archivo, la línea 3 y la columna 5.]),
+  (rgb("#2e9e4f"), "help:", [*Cómo arreglarlo:* quitar el texto vacío.]),
+  (rgb("#e2623f"), "= help:", [*Un enlace* a la explicación completa del aviso.]),
+  (rgb("#9b59b6"), "= note:", [*El nombre del aviso*, `clippy::println_empty_string`. _On by default_: viene activado.]),
+)
 
 `println!("")` imprime una línea vacía, pero `println!()` hace lo mismo y se lee mejor. Clippy conoce cientos de consejos así; leerlos es una forma muy buena de aprender Rust.
+
+El enlace abre la lista de todos los avisos de Clippy, justo en el tuyo. Está en inglés, y cada aviso se explica casi siempre con tres apartados cortos: _What it does_ (qué detecta), _Why is this bad_ (por qué conviene cambiarlo) y _Example_ (el código que lo provoca y cómo escribirlo mejor). Arriba tiene un buscador: con el nombre del aviso lo encuentras. Y si un día quieres saber todo lo que Clippy puede hacer, tiene su propio libro: #link("https://doc.rust-lang.org/clippy/")[`doc.rust-lang.org/clippy`].
 
 === En tu editor: rust-analyzer
 

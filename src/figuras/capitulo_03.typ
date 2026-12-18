@@ -124,3 +124,79 @@
       content((x0 + 4 * cw + 0.2, 0.65), anchor: "west", mono("cannot find macro `printn` in this scope", tam: 8pt))
     }))
 }
+
+// Quién revisa qué: rustc mira si el código es correcto; Clippy, si se puede escribir mejor
+#let quien-revisa = {
+  import "@preview/cetz:0.3.4": canvas, draw
+  import "kit.typ": kit-mono, kit-error, kit-contexto, kit-gris, kit-importante, pildora, etiqueta
+  let kit-aviso = rgb("#B7791F")
+  let mono(t, tam: 9.5pt, color: rust-dark, peso: "regular") = text(tam, font: kit-mono, fill: color, weight: peso, ligatures: false, t)
+  figure(kind: image,
+    caption: [`cargo clippy` hace las dos revisiones. Un error no deja compilar; un aviso sí, pero te enseña una forma mejor.],
+    canvas(length: 1cm, {
+      import draw: *
+      let flecha(a, b, color: luma(140)) = line(a, b, stroke: 1pt + color, mark: (end: ">", fill: color, scale: 0.8))
+      let caja(a, b, borde, titulo, pregunta) = {
+        rect(a, b, radius: 0.12, fill: white, stroke: 1.2pt + borde)
+        let cx = (a.at(0) + b.at(0)) / 2
+        content((cx, b.at(1) - 0.38), mono(titulo, tam: 10.5pt, peso: "bold"))
+        content((cx, a.at(1) + 0.36), text(9pt, fill: kit-contexto, pregunta))
+      }
+      // tu código
+      rect((0, 1.6), (2.4, 2.8), radius: 0.12, fill: kit-gris, stroke: none)
+      content((1.2, 2.42), mono("main.rs", tam: 9pt))
+      content((1.2, 1.95), etiqueta[tu código])
+      flecha((2.45, 2.2), (3.55, 2.2))
+      // rustc
+      caja((3.6, 1.6), (7.6, 2.8), kit-importante, "rustc", [el inspector: ¿es correcto?])
+      flecha((7.65, 2.2), (8.75, 2.2), color: kit-error)
+      content((8.2, 2.45), etiqueta(color: kit-error)[no])
+      content((8.85, 2.2), anchor: "west", pildora(false, [Error: no compila]))
+      flecha((5.6, 1.55), (5.6, 0.45))
+      content((5.75, 1.0), anchor: "west", etiqueta[sí])
+      // Clippy
+      caja((3.6, -0.8), (7.6, 0.4), kit-aviso, "Clippy", [¿se puede escribir mejor?])
+      flecha((7.65, -0.2), (8.75, -0.2), color: kit-aviso)
+      content((8.2, 0.05), etiqueta(color: kit-aviso)[sí])
+      // aviso: la misma píldora que el error, en naranja y con un triángulo
+      content((8.85, -0.2), anchor: "west", box(fill: kit-aviso.lighten(88%), radius: 20pt, inset: (left: 6pt, right: 9pt, y: 4pt), {
+        box(baseline: 18%, width: 12pt, height: 11pt, {
+          place(std.polygon(fill: kit-aviso, stroke: (paint: kit-aviso, thickness: 1pt, join: "round"), (6pt, 1pt), (11.5pt, 10.5pt), (0.5pt, 10.5pt)))
+          place(center + bottom, dy: -1.2pt, text(7.5pt, weight: "bold", fill: white, top-edge: "bounds", bottom-edge: "bounds")[!])
+        })
+        h(4pt)
+        text(9.5pt, weight: "bold", fill: kit-aviso.darken(10%))[Aviso: hay una forma mejor]
+      }))
+    }))
+}
+
+// cargo fmt: dos maneras de escribir lo mismo, un solo formato
+#let un-formato = {
+  import "@preview/cetz:0.3.4": canvas, draw
+  import "kit.typ": kit-mono, kit-contexto, kit-importante, etiqueta
+  let mono(t, tam: 9pt, peso: "regular") = text(tam, font: kit-mono, fill: rust-dark, weight: peso, ligatures: false, t)
+  figure(kind: image,
+    caption: [Cada persona escribe a su manera; `cargo fmt` lo deja todo con el mismo formato.],
+    canvas(length: 1cm, {
+      import draw: *
+      // una hoja de código: nombre encima y tres o cuatro líneas
+      let hoja(x, y, ancho, alto, nombre, lineas, borde: luma(200)) = {
+        rect((x, y), (x + ancho, y + alto), radius: 0.12, fill: white, stroke: 1pt + borde)
+        content((x + 0.05, y + alto + 0.22), anchor: "west", etiqueta(nombre))
+        for (i, t) in lineas.enumerate() {
+          content((x + 0.25, y + alto - 0.35 - i * 0.45), anchor: "west", mono(t))
+        }
+      }
+      let trazo = 1pt + luma(140)
+      hoja(0, 2.6, 4.5, 2.05, [Ana], ("fn main()", "{", "println!( \"Hola\" );", "}"))
+      hoja(0, 0, 4.5, 1.6, [Luis], ("fn main(){", "  println!(\"Hola\") ;", "      }"))
+      // las dos hojas entran en cargo fmt
+      line((4.55, 3.6), (5.2, 3.6), (5.2, 0.8), (4.55, 0.8), stroke: trazo)
+      line((5.2, 2.2), (5.95, 2.2), stroke: trazo, mark: (end: ">", fill: luma(140), scale: 0.8))
+      rect((6, 1.6), (8.7, 2.8), radius: 0.12, fill: white, stroke: 1.2pt + kit-importante)
+      content((7.35, 2.42), mono("cargo fmt", tam: 10.5pt, peso: "bold"))
+      content((7.35, 1.96), etiqueta[ordena el código])
+      line((8.75, 2.2), (9.75, 2.2), stroke: 1pt + kit-importante, mark: (end: ">", fill: kit-importante, scale: 0.8))
+      hoja(9.8, 1.4, 4.9, 1.6, [Los dos archivos quedan igual], ("fn main() {", "    println!(\"Hola\");", "}"), borde: kit-importante)
+    }))
+}
