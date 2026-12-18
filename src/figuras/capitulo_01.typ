@@ -1138,3 +1138,35 @@
     }),
   )
 }
+
+// El hacker de las películas: capucha, máscara y portátil (dibujado, sin imagen)
+#let hacker = canvas(length: 1cm, {
+  import draw: *
+  let tela = luma(60)
+  let sombra = luma(28)
+  // cuerpo con capucha: hombros redondeados que suben hasta la cabeza
+  merge-path(fill: tela, stroke: none, {
+    bezier((-1.45, 0), (-0.55, 1.35), (-1.45, 0.95), (-1.0, 1.3))
+    bezier((-0.55, 1.35), (0.55, 1.35), (-0.95, 2.95), (0.95, 2.95))
+    bezier((0.55, 1.35), (1.45, 0), (1.0, 1.3), (1.45, 0.95))
+    line((1.45, 0), (-1.45, 0))
+  })
+  // hueco de la capucha y la máscara blanca
+  circle((0, 1.78), radius: (0.5, 0.62), fill: sombra, stroke: none)
+  merge-path(fill: white, stroke: 0.5pt + luma(150), {
+    bezier((-0.36, 2.05), (0.36, 2.05), (-0.3, 2.42), (0.3, 2.42))
+    bezier((0.36, 2.05), (0, 1.22), (0.4, 1.55), (0.22, 1.25))
+    bezier((0, 1.22), (-0.36, 2.05), (-0.22, 1.25), (-0.4, 1.55))
+  })
+  // ojos rasgados
+  for s in (-1, 1) {
+    merge-path(fill: sombra, stroke: none, {
+      bezier((s * 0.06, 1.86), (s * 0.27, 1.9), (s * 0.12, 1.96), (s * 0.22, 1.97))
+      bezier((s * 0.27, 1.9), (s * 0.06, 1.86), (s * 0.2, 1.83), (s * 0.1, 1.82))
+    })
+  }
+  // el portátil, visto por detrás, con una luz naranja
+  rect((-1.05, 0.02), (1.05, 1.0), radius: 0.06, fill: luma(165), stroke: 0.6pt + luma(120))
+  circle((0, 0.51), radius: 0.09, fill: rust-orange, stroke: none)
+  rect((-1.3, -0.08), (1.3, 0.04), radius: 0.03, fill: luma(120), stroke: none)
+})

@@ -62,7 +62,7 @@ Más adelante leerás palabras como _referencia_ o _puntero_. No te asusten: gua
     En las películas, entrar en un sistema parece magia. En la realidad, muchos atacantes simplemente entendían la memoria mejor que quien había escrito el programa. Uno de sus trucos más conocidos empieza con algo tan sencillo como una contraseña.
   ],
   figure(
-    image("../assets/hacker.svg", width: 3.2cm),
+    hacker,
     caption: [El hacker de las películas. El de verdad solo conocía la memoria mejor que quien escribió el programa.],
   ),
 )
