@@ -61,15 +61,23 @@
   let oro-ang = tau * (1 - 1 / 1.6180339887)   // 137,5°
   let espora(n) = { let r = 0.092 * calc.sqrt(n); (ex + r * calc.cos(n * oro-ang), ey + r * calc.sin(n * oro-ang)) }
   // las espirales de Fibonacci (21 y 34 brazos) que salen solas
+  // como un cúmulo de estrellas: resplandor en el centro, hilos de luz muy tenues
+  let halo(x, y, r, c, a) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
+    fill: gradient.radial(c.transparentize(100% - a), c.transparentize(100%))))
+  halo(ex, ey, 1.9, oro, 14%)
+  halo(ex, ey, 0.7, white, 9%)
   for (salto, color) in ((21, rust), (34, azul)) {
     for k in range(salto) {
-      linea(range(k + salto, n-esporas, step: salto).map(espora), 0.45pt + color.transparentize(25%))
+      linea(range(k + salto, n-esporas, step: salto).map(espora), 0.3pt + color.transparentize(62%))
     }
   }
   let tono-esporas = gradient.linear(white, oro, rust)
   for n in range(1, n-esporas) {
     let (px, py) = espora(n)
-    nodo(px, py, 0.012 + 0.03 * n / n-esporas, color: tono-esporas.sample(n / n-esporas * 100%))
+    let c = tono-esporas.sample(n / n-esporas * 100%)
+    let brillo = calc.pow(azar(n + 99000), 3)
+    if brillo > 0.45 { halo(px, py, 0.06 + 0.08 * brillo, c, 45%) }
+    nodo(px, py, 0.008 + 0.018 * n / n-esporas + 0.012 * brillo, color: c.transparentize(25% - 25% * brillo))
   }
 
   // 2. curva de Hilbert en 3D: recorre los 64 casilleros de un cubo de memoria
@@ -98,11 +106,27 @@
   // de atrás hacia delante: lo lejano más apagado
   for (d, a, b, prof) in tramos.sorted(key: t => -t.at(3)) {
     let lejos = calc.clamp((prof + 2.2) / 4.4, 0, 1)
-    linea((a, b), (thickness: 1.5pt, cap: "round", join: "round", paint: tono-hilbert.sample(d / cubo.len() * 100%).transparentize(lejos * 45%)))
-    nodo(..b, 0.028, color: white.transparentize(30% + lejos * 50%))
+    // como una constelación: hilos de luz pálidos, apenas teñidos
+    let c = color.mix((tono-hilbert.sample(d / cubo.len() * 100%), 45%), (white, 55%))
+    linea((a, b), (thickness: 2.4pt, cap: "round", join: "round", paint: c.transparentize(90% + lejos * 6%)))
+    linea((a, b), (thickness: 0.4pt, cap: "round", join: "round", paint: c.transparentize(30% + lejos * 50%)))
   }
-  nodo(..proy3(cubo.first()).at(0), 0.065, color: white)
-  nodo(..proy3(cubo.last()).at(0), 0.065, color: white)
+  // cada casillero es una estrella: brillo distinto, las lejanas más apagadas
+  let estrella(x, y, r, c, a) = place(dx: (x - r) * 1cm, dy: (y - r) * 1cm, circle(radius: r * 1cm, stroke: none,
+    fill: gradient.radial(c.transparentize(100% - a), c.transparentize(100%))))
+  for (i, punto) in cubo.enumerate() {
+    let ((x, y), prof) = proy3(punto)
+    let lejos = calc.clamp((prof + 2.2) / 4.4, 0, 1)
+    let brillo = calc.pow(azar(i + 99500), 2.5) * (1 - lejos * 0.6)
+    let c = tono-hilbert.sample(i / cubo.len() * 100%).lighten(40%)
+    if brillo > 0.25 { estrella(x, y, 0.08 + 0.14 * brillo, c, 50%) }
+    nodo(x, y, 0.012 + 0.022 * brillo, color: white.transparentize(15% + lejos * 55%))
+  }
+  for p in (proy3(cubo.first()).at(0), proy3(cubo.last()).at(0)) {
+    let (x, y) = p
+    estrella(x, y, 0.3, azul.lighten(50%), 45%)
+    nodo(x, y, 0.04, color: white)
+  }
 
   // estrellas sueltas
   for (x, y) in ((6.2, 12.4), (14.4, 11.9), (2.3, 18.4), (18.8, 18.2), (6.4, 23.6), (14.8, 23.8)) {
