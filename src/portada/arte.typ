@@ -158,7 +158,7 @@
   let lejos-solo-galaxia(x, y) = calc.clamp((calc.sqrt(calc.pow((x - 10.5) / 7.5, 2) + calc.pow((y - 18.5) / 4.8, 2)) - 1) / 0.6, 0, 1)
   // y el cubo de Hilbert también: el polvo pasa por detrás, muy suave
   let lejos-cubo(x, y) = calc.clamp((calc.sqrt(calc.pow(x - 17.3, 2) + calc.pow(y - 13.75, 2)) - 1.6) / 1.2, 0.15, 1)
-  let lejos-galaxia(x, y) = lejos-solo-galaxia(x, y) * lejos-cubo(x, y)
+  let lejos-galaxia(x, y) = lejos-solo-galaxia(x, y)
   // colores de la Vía Láctea: borde azul, cuerpo morado, centro cálido
   let morado = rgb("#7A4CA8")
   let magenta = rgb("#B4508E")

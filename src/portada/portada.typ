@@ -13,23 +13,29 @@
   #let mayus(t, size: 11pt, fill: white, tracking: 4pt) = text(size, fill: fill, tracking: tracking, upper(t))
 
   // cabecera: marca en dos colores, arriba a la izquierda
-  #place(top + left, dx: margen, dy: 1.4cm, text(26pt, weight: "bold", tracking: 1pt, marca))
+  #place(top + left, dx: margen, dy: 1.4cm, text(21pt, weight: "bold", tracking: 1pt, marca))
 
   // título centrado
-  #place(top + center, dy: 4cm, text(112pt, weight: "bold", fill: cols.at(0), tracking: -2pt)[#libro.nombre])
-  #place(top + center, dy: 7.9cm, mayus(size: 21pt, tracking: 8pt)[#libro.subtitulo])
-  #place(top + center, dy: 9.3cm, text(17pt, style: "italic", fill: cols.at(1))[#libro.lema])
+  // un solo acento: el título naranja (el mismo de «Sobre el autor»), con un resplandor suave; lo demás en crema
+  #let crema = rgb("#F2EEE8")
+  #place(top + left, dx: 4.5cm, dy: 3.6cm, ellipse(width: 12cm, height: 5cm, stroke: none,
+    fill: gradient.radial(rust-orange.transparentize(84%), rust-orange.transparentize(100%))))
+  // estilo editorial: el nombre en mayúsculas espaciadas, una línea fina y el resto en voz baja
+  #place(top + center, dy: 4.1cm, text(100pt, weight: "medium", tracking: 16pt, fill: rgb("#E2623F"))[#upper(libro.nombre)#h(-16pt)])
+  #place(top + center, dy: 7.75cm, line(length: 2.6cm, stroke: 0.8pt + rgb("#E2623F")))
+  #place(top + center, dy: 8.25cm, text(font: "IBM Plex Mono", 14pt, weight: "light", tracking: 7pt, fill: crema)[#upper(libro.subtitulo)#h(-7pt)])
+  #place(top + center, dy: 9.45cm, text(15pt, style: "italic", fill: crema.transparentize(15%))[#libro.lema])
 
   // guiño a Rust: el primer programa, coloreado a mano
-  #place(top + center, dy: 25.2cm, {
-    set text(font: "JetBrains Mono", size: 11pt, fill: luma(190))
+  #place(top + center, dy: 24.6cm, {
+    set text(font: "JetBrains Mono", size: 13pt, fill: luma(190))
     let c(color, t) = text(fill: color, t)
     c(cols.at(0), "fn "); c(cols.at(2), "main"); "() { "
     c(cols.at(2), "println!"); "("; c(cols.at(1), "\"¡Hola, universo!\""); "); }"
   })
 
   // pie
-  #place(bottom + right, dx: -margen, dy: -1.25cm, mayus[#libro.autor])
+  #place(bottom + center, dy: -1.25cm, mayus[#libro.autor])
 ]
 
-#portada([#centro() #satelites()])
+#portada([#centro()])
