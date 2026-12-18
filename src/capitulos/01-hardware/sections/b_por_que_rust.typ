@@ -9,8 +9,6 @@ En 2006, Graydon Hoare, un programador de Mozilla, llegó a su edificio y encont
 
 Aquella experiencia le dio una idea: crear un lenguaje que fuera fiable sin dejar de ser rápido. Lo llamó *Rust*, por un grupo de hongos (la roya) famosos por lo difícil que es acabar con ellos.
 
-*El problema que Hoare identificó no era nuevo, pero su enfoque sí lo sería.*
-
 #quote(
   block: true,
 )[¿Y si un lenguaje pudiera ser tan rápido como C, pero cuidara la memoria por ti?]
