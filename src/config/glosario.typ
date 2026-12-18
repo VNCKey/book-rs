@@ -53,6 +53,7 @@
   (key: "target", short: "target", description: [_Objetivo_. El destino para el que el compilador traduce tu programa: un procesador y un sistema, como Linux en Intel/AMD, Android en ARM o la web con WebAssembly.]),
   (key: "utf8", short: "UTF-8", description: [La forma de guardar el texto en bytes que usa Rust: cada símbolo ocupa de 1 a 4 bytes, según lo necesite.]),
   (key: "unicode", short: "Unicode", description: [La lista mundial que le da un número a cada símbolo de todos los idiomas, emojis incluidos. La `A` es el 65; el 🦀, el 129 408.]),
+  (key: "slice", short: "slice", description: [Un trozo prestado de un vector, un array o un texto. Guarda dónde empieza y cuántos elementos tiene; no copia nada. Se escribe `&[i32]` (o `&str` para textos).]),
   (key: "rust-analyzer", short: "rust-analyzer", description: [Extensión para tu editor que te avisa de los errores y completa el código mientras escribes.]),
   (key: "tipo", short: "tipo", description: [Qué clase de dato es un valor (número, letra, sí o no…) y cuántos bytes ocupa en la memoria. Por ejemplo, `u8` es un número de 0 a 255 que ocupa un byte.]),
   (key: "terminal", short: "terminal", description: [Ventana donde le das órdenes a la computadora escribiendo, en lugar de hacer clic.]),

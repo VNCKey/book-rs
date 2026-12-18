@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_10.typ": vec-por-dentro, vec-crece, push-y-pop, match-option
+#import "/src/figuras/capitulo_10.typ": vec-por-dentro, vec-crece, push-y-pop, match-option, slice-vec
 
 == `Vec`: una lista que crece
 
@@ -123,6 +123,45 @@ fn main() {
     println!("{}", sumar(&notas));   // la presta para leerla: 29
 }
 ```
+
+=== Trozos de un vector: _slices_
+
+A veces solo necesitas una parte del vector. Con un rango puedes tomar prestado un trozo, sin copiar nada. Ese trozo se llama #termino("slice")[_slice_] (rebanada) y su tipo es `&[i32]`: «unos cuantos `i32` seguidos, prestados».
+
+```rust
+let notas = vec![7, 9, 5, 8];
+let trozo = &notas[1..3];       // las posiciones 1 y 2
+println!("{:?}", trozo);        // [9, 5]
+```
+
+Por dentro, un _slice_ es una ficha más pequeña que la del vector: solo guarda dónde empieza el trozo (`ptr`) y cuántos elementos tiene (`len`). No lleva `cap`, porque no puede crecer: los números siguen siendo del vector.
+
+#slice-vec
+
+Por eso, cuando una función solo va a leer, se escribe `&[i32]` en lugar de `&Vec<i32>`. Así sirve para un vector entero, para un trozo y también para un array:
+
+```rust
+fn sumar(notas: &[i32]) -> i32 {
+    let mut total = 0;
+    for nota in notas {
+        total += nota;
+    }
+    total
+}
+
+fn main() {
+    let notas = vec![7, 9, 5, 8];
+    println!("{}", sumar(&notas));        // todo el vector: 29
+    println!("{}", sumar(&notas[1..3]));  // solo el 9 y el 5: 14
+    println!("{}", sumar(&[10, 20]));     // un array: 30
+}
+```
+
+Si escribes `&Vec<i32>`, `cargo clippy` te lo recuerda: «writing `&Vec` instead of `&[_]`…», y te propone cambiarlo por `&[i32]`.
+
+#error-comun[
+  #raw("range end index 9 out of range for slice of length 4"): pediste `&notas[1..9]` y el vector solo tiene 4 números. Como con los corchetes, Rust no te deja salirte: el programa se detiene antes de leer memoria que no es suya.
+]
 
 === Cuando no queda sitio
 

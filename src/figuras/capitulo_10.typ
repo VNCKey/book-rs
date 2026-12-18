@@ -79,6 +79,43 @@
     ))
 }
 
+// Un slice: un préstamo de un trozo del vector. Guarda dónde empieza (ptr) y cuántos son (len), sin cap.
+// El ptr del trozo y la dirección del 9 llevan el mismo marco azul: es el mismo número.
+#let slice-vec = figure(kind: image,
+  caption: [`trozo` no copia nada: apunta al 9 (`0x5a14`) y dice que son 2. Los números siguen siendo de `notas`.],
+  canvas(length: 1.2cm, {
+    zona(0, 0, 4.3, 4.55, [Stack], fondo-pila)
+    zona(4.9, 0, 9.3, 4.55, [Heap], fondo-heap)
+    // notas: el dueño
+    string-en-pila(1.65, 1.85, "notas", 4, tipo: "Vec<i32>")
+    draw.circle((3.7, 3.21), radius: 0.06, fill: dueno, stroke: none)
+    flecha-c((3.7, 3.21), (5.28, 3.21), dueno)
+    // los números, con su dirección encima
+    let (x0, paso) = (5.3, 0.95)
+    for (i, (v, d)) in (("7", "0x5a10"), ("9", "0x5a14"), ("5", "0x5a18"), ("8", "0x5a1c")).enumerate() {
+      let x = x0 + i * paso
+      valor(x, 2.99, v)
+      let marco = if i == 0 { dueno } else if i == 1 { kit-dato } else { none }
+      if marco != none {
+        draw.rect((x + 0.275 - 0.4, 3.5), (x + 0.275 + 0.4, 3.84), fill: white, stroke: 0.8pt + marco, radius: 0.04)
+      }
+      draw.content((x + 0.275, 3.67), text(6.5pt, font: kit-mono, fill: if marco == none { kit-contexto } else { marco }, d))
+    }
+    // el trozo prestado: marco discontinuo alrededor del 9 y el 5
+    draw.rect((x0 + paso - 0.08, 2.91), (x0 + 2 * paso + 0.63, 3.51), stroke: (paint: kit-dato, thickness: 0.9pt, dash: "dashed"), radius: 0.08)
+    draw.content((x0 + paso + 0.45, 2.67), anchor: "west", text(7.5pt, font: kit-mono, fill: kit-dato, "&notas[1..3]"))
+    // trozo: un préstamo (cuadro discontinuo) con ptr y len
+    draw.rect((1.57, 0.45), (3.8, 1.6), fill: white, stroke: (paint: kit-dato, thickness: 0.9pt, dash: "dashed"), radius: 0.08)
+    nombre-y-tipo(1.45, 1.03, "trozo", "&[i32]", color: kit-dato)
+    draw.content((1.7, 1.28), anchor: "west", text(8.5pt, font: kit-mono, fill: kit-contexto, "ptr"))
+    celda(2.45, 1.08, 1.25, 0.4, "0x5a14", borde: kit-dato, tinta: kit-dato)
+    draw.content((1.7, 0.78), anchor: "west", text(8.5pt, font: kit-mono, fill: kit-contexto, "len"))
+    celda(2.45, 0.58, 1.25, 0.4, "2", fondo: kit-gris, borde: kit-gris)
+    draw.circle((3.7, 1.28), radius: 0.06, fill: kit-dato, stroke: none)
+    draw.line((3.7, 1.28), (x0 + paso + 0.275, 1.28), stroke: 1.1pt + kit-dato)
+    flecha-c((x0 + paso + 0.275, 1.28), (x0 + paso + 0.275, 2.97), kit-dato)
+  }))
+
 // UTF-8: dentro de un texto, cada símbolo ocupa lo justo: de 1 a 4 bytes
 #let utf8 = {
   let fila-simbolo(s, bytes) = (

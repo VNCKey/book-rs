@@ -50,7 +50,7 @@ for letra in "Año".chars() {
 
 === Trozos de texto: `&str`
 
-Con un rango puedes tomar prestado un trozo de un texto, que se llama _slice_ (rebanada). El resultado es un `&str`, como los textos entre comillas:
+Como con los vectores, con un rango puedes tomar prestado un trozo de un texto: un _slice_. El resultado es un `&str`, como los textos entre comillas:
 
 ```rust
 let saludo = String::from("Hola Ana");
