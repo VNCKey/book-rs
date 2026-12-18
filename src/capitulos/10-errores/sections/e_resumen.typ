@@ -26,7 +26,7 @@ Cómo leer un archivo, más métodos de `Result` y otros detalles están en la #
 ]
 
 #ya-sabes[
-  Una función que puede fallar devuelve un `Result`: `Ok(valor)` si salió bien o `Err(error)` si salió mal. Con `match` decides qué hacer en cada caso, y con `?` pasas el error a quien te llamó. Si el programa no puede seguir, se detiene con un `panic!`. `unwrap` y `expect` también lo provocan cuando no hay valor.
+  Una función que puede fallar devuelve un `Result`: `Ok(valor)` si salió bien o `Err(error)` si salió mal. Con `match` decides qué hacer en cada caso, y con `?` pasas el error a quien te llamó, incluso desde `main`. Si el programa no puede seguir, se detiene con un `panic!`. `unwrap` y `expect` también lo provocan cuando no hay valor.
 ]
 
 #v(1fr)

@@ -35,4 +35,22 @@ El `?` mira el `Result`. Si es un `Ok`, saca el valor y la función sigue. Si es
   #raw("the `?` operator can only be used in a function that returns `Result` or `Option`"): usaste `?` en una función que no devuelve un `Result`, así que no tiene cómo devolver el error.
 ]
 
+=== `?` también en `main`
+
+`main` también puede devolver un `Result`, y así puedes usar `?` dentro:
+
+```rust
+fn main() -> Result<(), String> {
+    let parte = repartir(90, 3)?;
+    println!("Cada uno paga {}", parte);
+    let otra = repartir(90, 0)?;
+    println!("Cada uno paga {}", otra);
+    Ok(())
+}
+```
+
+#salida("Cada uno paga 30\nError: \"no hay nadie para pagar\"")
+
+Si todo sale bien, `main` no tiene nada que devolver: por eso termina con `Ok(())`, un `Ok` con `()`, la «nada» de las funciones sin `->`. Si llega un `Err`, el programa termina ahí, muestra el error con `Error:` delante y avisa al sistema de que algo falló.
+
 El `?` devuelve el error tal cual, así que tiene que ser del mismo tipo que el de tu función. Si son distintos, el `?` también puede convertirlo solo; para eso hacen falta los _traits_, y se ve con ellos.
