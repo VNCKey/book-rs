@@ -47,7 +47,7 @@
   #set par(justify: false, leading: 0.55em, spacing: 1.1em)
   #let rotulo(t) = text(weight: "bold", fill: rust-orange)[#t]
 
-  #text(24pt, weight: "bold")[#libro.subtitulo con #libro.nombre]
+  #text(24pt, weight: "bold")[#libro.nombre · #libro.subtitulo]
 
   por #libro.autor-completo (#text(weight: "bold", marca))
 
@@ -56,7 +56,7 @@
 
   #v(1em)
   #grid(columns: (1fr, 1fr), column-gutter: 1.5em, row-gutter: 0.7em,
-    [#rotulo[Autor:] #libro.autor], [#rotulo[Diseño y portada:] VNCKey],
+    [#rotulo[Autor:] #libro.autor-completo], [#rotulo[Diseño y portada:] VNCKey],
     [#rotulo[Idioma original:] español], [#rotulo[Composición:] Typst],
   )
 

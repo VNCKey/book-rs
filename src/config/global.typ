@@ -206,9 +206,9 @@
   // ── Metadatos del PDF ──────────────────────────────────────
   set document(
   title: title,
-  author: (libro.autor,),
-  date: datetime(year: 2026, month: 7, day: 23, hour: 20, minute: 0, second: 0),
-  keywords: ("Rust", "Programación", "2026", "Tutorial"),
+  author: (libro.autor-completo,),
+  date: datetime(year: libro.anio, month: 7, day: 23, hour: 20, minute: 0, second: 0),
+  keywords: ("Rust", "Programación", str(libro.anio), "Tutorial"),
 )
 
   // ── Evitar saltos de página incorrectos ───────────────────

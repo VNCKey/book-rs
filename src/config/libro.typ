@@ -7,7 +7,7 @@
   lema: "Diviértete reescribiendo el universo",
   autor: "Alex Villanueva",
   autor-completo: "Luis Alexander Villanueva Alarcón",
-  anio: 2026,
+  anio: 2027,
   repo: "https://github.com/VNCKey/book-rs",
   licencia: "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
 )
