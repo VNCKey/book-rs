@@ -133,3 +133,34 @@
     _casillero(5.8, 0, "numero", "20", ancho: 2.3)
   })),
 )
+
+// Quién escribe el mensaje de error, y por dónde te llega
+#let quien-avisa = figure(kind: image,
+  caption: [El mensaje de `rustc` te llega por dos caminos: Cargo lo enseña en la terminal y rust-analyzer, en el editor.],
+  canvas(length: 1cm, {
+    import draw: *
+    let flecha(..p) = line(..p, stroke: 1pt + luma(120), mark: (end: ">", fill: luma(120), scale: 0.8))
+    let caja(x, y, ancho, titulo, nota, color: none) = {
+      rect((x, y - 0.6), (x + ancho, y + 0.6), radius: 0.12,
+        fill: if color == none { kit-gris } else { white }, stroke: if color == none { none } else { 1.2pt + color })
+      content((x + ancho / 2, y + 0.22), codigo(titulo, tam: 9.5pt))
+      content((x + ancho / 2, y - 0.24), nota)
+    }
+    caja(0, 0, 2.1, "main.rs", etiqueta[tu código])
+    flecha((2.15, 0), (2.95, 0))
+    caja(3.0, 0, 3.5, "rustc", etiqueta[escribe el mensaje], color: kit-error)
+    // dos caminos
+    line((6.55, 0), (7.1, 0), stroke: 1pt + luma(120))
+    flecha((7.1, 0), (7.1, 0.85), (7.75, 0.85))
+    flecha((7.1, 0), (7.1, -0.85), (7.75, -0.85))
+    caja(7.8, 0.85, 3.0, "Cargo", etiqueta[lo muestra], color: kit-dato)
+    caja(7.8, -0.85, 3.0, "rust-analyzer", etiqueta[lo muestra], color: kit-dato)
+    flecha((10.85, 0.85), (11.65, 0.85))
+    flecha((10.85, -0.85), (11.65, -0.85))
+    caja(11.7, 0.85, 2.7, "error[…]", etiqueta[en la terminal])
+    // en el editor: el código subrayado
+    rect((11.7, -1.45), (14.4, -0.25), radius: 0.12, fill: kit-gris, stroke: none)
+    content((13.05, -0.6), codigo("edad = 26", tam: 9.5pt))
+    line(..range(0, 17).map(i => (12.2 + i * 0.106, -0.83 + if calc.odd(i) { 0.05 } else { 0 })), stroke: 1pt + kit-error)
+    content((13.05, -1.15), etiqueta[en el editor])
+  }))

@@ -1,7 +1,7 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_01.typ": camino-ferris
-#import "/src/figuras/capitulo_05.typ": inmutable-mutable, sombreado, alcance
+#import "/src/figuras/capitulo_05.typ": inmutable-mutable, sombreado, alcance, quien-avisa
 
 = Variables y alcances
 
@@ -35,6 +35,68 @@ Si quieres que el valor pueda cambiar, añade `mut` (de _mutable_). No te obliga
   `cannot assign twice to immutable variable`: no puedes asignar dos veces a una variable inmutable. Lo bueno: el compilador te sugiere la solución, que es `let mut`.
 ]
 
+== Cómo leer un error <leer-error>
+
+Vas a ver muchos errores, y es normal: a quien lleva años con Rust también le salen. El mensaje parece largo, pero siempre tiene las mismas partes. Si sabes leer uno, sabes leerlos todos.
+
+Este programa cambia `edad` sin `mut` (`{edad}` imprime su valor):
+
+#en-archivo("src/main.rs")[```rust
+fn main() {
+    let edad = 25;
+    println!("{edad}");
+    edad = 26;
+    println!("{edad}");
+}
+```]
+
+Con `cargo run`, el compilador responde:
+
+#salida("error[E0384]: cannot assign twice to immutable variable `edad`\n --> src/main.rs:4:5\n  |\n2 |     let edad = 25;\n  |         ---- first assignment to `edad`\n3 |     println!(\"{edad}\");\n4 |     edad = 26;\n  |     ^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut edad = 25;\n  |         +++\n\nFor more information about this error, try `rustc --explain E0384`.",
+  colores: ("1": rgb("#e05353"), "2": rgb("#5ba4e6"), "5": rgb("#e0c053"), "8": rgb("#e2623f"), "10": rgb("#53e055"), "13": rgb("#53e055"), "15": rgb("#c792ea")))
+
+#block(sticky: true)[Arriba, el resumen:]
+
+#leyenda(lang: none,
+  (rgb("#c83c3c"), "error[E0384]:", [*Qué pasa*, en una frase: «no se puede asignar dos veces a la variable inmutable `edad`». `E0384` es el código de este error.]),
+  (rgb("#3d85c6"), "-->", [*Dónde:* el archivo, la línea 4 y la columna 5.]),
+)
+
+#block(sticky: true)[Después, tu código, con dos subrayados:]
+
+#leyenda(lang: none,
+  (rgb("#e2623f"), "^^^^^^^^^", [*El problema:* el trozo exacto que Rust no acepta.]),
+  (rgb("#c9a227"), "----", [*De dónde viene:* otro sitio que ayuda a entenderlo. Aquí, donde `edad` recibió su primer valor.]),
+)
+
+Esos dos son la clave: `^^^^` marca *dónde está* el problema, y `----`, *de dónde viene*. Muchas veces el arreglo está en el segundo.
+
+#block(sticky: true)[Y al final, la ayuda:]
+
+#leyenda(lang: none,
+  (rgb("#2e9e4f"), "help:  +++", [*Cómo arreglarlo.* Los `+` señalan lo que hay que añadir: `mut`.]),
+  (rgb("#9b59b6"), "--explain", [*Para saber más:* el comando que explica este error a fondo.]),
+)
+
+=== ¿Quién escribe ese mensaje?
+
+Lo escribe `rustc`, el compilador: encuentra el error, señala el sitio y propone el arreglo. Cargo solo lo llama y te enseña lo que dice. En el editor, `rust-analyzer` lo pide por ti y subraya el código; algunos errores los encuentra él mismo, mientras escribes.
+
+#quien-avisa
+
+=== Cuando salen muchos
+
++ *Empieza por el primero.* A veces, los demás son consecuencia de él.
++ Lee la línea de `error`: qué pasa.
++ Busca `^^^^` y `----` en tu código.
++ Lee `help`, si lo hay. Es una sugerencia: piensa si es lo que querías.
++ Arregla uno y vuelve a compilar.
+
+¿No lo entiendes? Escribe el código en la terminal, como en `rustc --explain E0384`, o búscalo en la lista oficial: #link("https://doc.rust-lang.org/error_codes/")[`doc.rust-lang.org/error_codes`]. Tiene unos 500 códigos, y no hay que aprenderse ninguno. Los que más salen están explicados en español en la #ver-referencia(<ref-compilador>).
+
+#pruebalo[
+  Quita el `;` de `let edad = 25;` y ejecuta `cargo run`. Busca las partes: qué pasa, dónde, `^` y `help`. Verás que este error no tiene código: los de escritura, como un `;` que falta, no lo llevan, porque el mensaje ya lo dice todo.
+]
 
 == Tipos: dejar que Rust deduzca
 
@@ -249,9 +311,9 @@ Lo curioso es que un bloque `{ }` también da un resultado: el de su última lí
 ]
 
 #ya-sabes[
-  Las variables se crean con `let` y son inmutables salvo que uses `mut`. Con `let` otra vez puedes _taparlas_. `const` y `static` guardan valores fijos. Los bloques `{ }` limitan hasta dónde vive cada variable, y casi todo lo que escribes es una expresión que produce un valor.
+  Las variables se crean con `let` y son inmutables salvo que uses `mut`. Un error te dice qué pasa, dónde (`^^^^`), de dónde viene (`----`) y cómo arreglarlo (`help`). Con `let` otra vez puedes _taparlas_. `const` y `static` guardan valores fijos. Los bloques `{ }` limitan hasta dónde vive cada variable, y casi todo lo que escribes es una expresión que produce un valor.
 ]
 
 #v(1fr)
 
-#camino-ferris([let y mut], [_Shadowing_], [println!], [Alcances], [Expresiones])
+#camino-ferris([let y mut], [Leer un error], [_Shadowing_], [println!], [Alcances], [Expresiones])

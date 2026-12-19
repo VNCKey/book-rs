@@ -454,6 +454,51 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
   supplement: [Tabla],
 )
 
+== Errores del compilador <ref-compilador>
+
+#block(sticky: true)[Los que más salen. Lo que va entre comillas en el mensaje cambia según tu código. Para entender sus partes, mira #link(<leer-error>)[«Cómo leer un error», página #context counter(page).at(<leer-error>).first()].]
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1.25fr),
+    [Código], [El mensaje], [Qué pasa y cómo se arregla],
+    [(sin código)], [_expected `;`_], [Falta un `;`, casi siempre al final de la línea que señala],
+    [`E0425`], [_cannot find value `edda` in this scope_], [Ese nombre no existe aquí: está mal escrito, o la variable vivía en otro bloque],
+    [`E0433`], [_cannot find type `HashMap` in this scope_], [Falta traerlo con `use`. El `help` suele dar la línea exacta],
+    [`E0432`], [_unresolved import `rand`_], [El `use` apunta a algo que no existe. Si es una librería, añádela con `cargo add`],
+    [`E0308`], [_mismatched types_], [Esperaba un tipo y le diste otro. Lee _expected_ (lo que quería) y _found_ (lo que encontró)],
+    [`E0277`], [_`Mascota` doesn't implement `Display`_], [A ese tipo le falta un _trait_. También sale al mezclar números, como `1 + 1.5`],
+    [`E0599`], [_no method named `saludar` found_], [Ese tipo no tiene ese método: revisa el nombre, o si el valor está dentro de un `Option`],
+    [`E0061`], [_this function takes 1 argument but 0 arguments were supplied_], [Diste más o menos argumentos de los que pide la función],
+    [`E0063`], [_missing field `edad`_], [Al crear el struct faltó un campo],
+    [`E0004`], [_non-exhaustive patterns_], [Al `match` le falta un caso. El mensaje dice cuál],
+    [`E0046`], [_not all trait items implemented_], [Al `impl` le falta una función que el _trait_ pide],
+    [`E0603`, `E0616`], [_function `abrir` is private_], [Es privado en su módulo. Hazlo público con `pub`, o usa otra función que sí lo sea],
+  ),
+  caption: [Errores de cada día.],
+  supplement: [Tabla],
+)
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1.25fr),
+    [Código], [El mensaje], [Qué pasa y cómo se arregla],
+    [`E0384`], [_cannot assign twice to immutable variable_], [Cambias una variable sin `mut`. Usa `let mut`],
+    [`E0596`], [_cannot borrow `notas` as mutable_], [Lo mismo, con un método que la cambia, como `push`. Usa `let mut`, o `&mut` si es un préstamo],
+    [`E0382`], [_borrow of moved value_], [El valor ya tiene otro dueño. Presta con `&` antes, o usa `clone()` si necesitas dos],
+    [`E0502`], [_cannot borrow as mutable because it is also borrowed as immutable_], [Lo cambias mientras alguien aún lo lee. Termina de leer antes de cambiarlo],
+    [`E0499`], [_cannot borrow as mutable more than once at a time_], [Hay dos `&mut` a la vez. Usa uno, termina, y después el otro],
+    [`E0505`], [_cannot move out of `nombre` because it is borrowed_], [Entregas un valor que aún está prestado. Muévelo después del último uso del préstamo],
+    [`E0507`], [_cannot move out of … behind a shared reference_], [Intentas quedarte con algo que solo te prestaron. Presta con `&`, o usa `clone()`],
+    [`E0597`], [_does not live long enough_], [El préstamo dura más que el valor. Crea el valor en un bloque más afuera],
+    [`E0515`], [_cannot return reference to local variable_], [Devuelves un préstamo de algo que se borra al salir. Devuelve el valor, no `&`],
+    [`E0106`], [_missing lifetime specifier_], [Rust no sabe de qué dato viene el préstamo. Añade un _lifetime_, como `'a`],
+    [`E0373`], [_closure may outlive the current function_], [El hilo puede durar más que la función. Pon `move` antes del _closure_],
+  ),
+  caption: [Errores de propiedad y préstamos.],
+  supplement: [Tabla],
+)
+
 == Iteradores <ref-iteradores>
 
 #figure(
