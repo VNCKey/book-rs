@@ -2,7 +2,7 @@
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_20.typ": orden-drop
 
-== `Drop`: el momento de borrar
+== `Drop`: el momento de borrar <pat-raii>
 
 Cuando un dueño termina, Rust borra su valor. Casi siempre pasa en silencio, pero puedes verlo: si un tipo cumple el _trait_ #termino("drop")[`Drop`] (soltar), Rust llama a su método `drop` *justo antes* de borrarlo. Dentro va lo que quieras hacer al final:
 
@@ -32,7 +32,7 @@ El `_` delante del nombre le dice a Rust que no vas a leer esa variable, y así 
 
 #orden-drop
 
-Con esto se hace algo más que liberar memoria. Un archivo abierto se cierra en su `drop`, y lo mismo una conexión a internet. No hay que acordarse de cerrarlos, aunque la función termine antes de tiempo por un `?`. Esta forma de trabajar tiene nombre, #termino("raii")[_RAII_]: lo que abres va unido a un dueño, y se cierra cuando el dueño termina.
+Con esto se hace algo más que liberar memoria. Un archivo abierto se cierra en su `drop`, y lo mismo una conexión a internet. No hay que acordarse de cerrarlos, aunque la función termine antes de tiempo por un `?`. Es un patrón de diseño, y se llama #termino("raii")[_RAII_]: lo que abres va unido a un dueño, y se cierra cuando el dueño termina.
 
 === Soltar antes de tiempo
 

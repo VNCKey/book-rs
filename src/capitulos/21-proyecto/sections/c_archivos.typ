@@ -28,7 +28,7 @@ fn ruta_del_archivo() -> Result<PathBuf, String> {
 
 === Escribir
 
-`fs::write(ruta, texto)` guarda un texto de una vez, pero *borra lo que había*. Para añadir una línea al final se abre el archivo con `OpenOptions`, que deja elegir cómo:
+`fs::write(ruta, texto)` guarda un texto de una vez, pero *borra lo que había*. Para añadir una línea al final se abre el archivo con `OpenOptions`, un _builder_ que deja elegir cómo:
 
 #en-archivo("src/main.rs")[```rust
 fn agregar(

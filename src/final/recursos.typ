@@ -1,7 +1,7 @@
 #import "/src/config/global.typ": *
 
 #pagebreak(weak: true)
-#heading(numbering: none)[Recursos]
+#heading(numbering: none)[Recursos] <recursos>
 
 Páginas gratuitas para seguir aprendiendo y para consultar. Todas están en inglés. Las marcadas como _oficial_ las mantiene el proyecto Rust.
 

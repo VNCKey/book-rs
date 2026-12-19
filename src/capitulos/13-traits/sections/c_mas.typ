@@ -119,7 +119,7 @@ let altura: Metros = Pies(1000.0).into();
 
 Se lee «convierte estos pies en lo que haga falta». Lo que hace falta lo dice el tipo de la izquierda, `Metros`: sin él, Rust no sabría a qué convertir. Escribe siempre `From`; `Into` llega solo.
 
-=== `TryFrom`: cuando la conversión puede fallar
+=== `TryFrom`: cuando la conversión puede fallar <pat-parse>
 
 No todo cabe en todas partes: un `u8` solo guarda números del 0 al 255. Para esos casos está `TryFrom`, que devuelve un `Result`:
 
@@ -157,6 +157,8 @@ if let Err(motivo) = Edad::try_from(200) {
     println!("{}", motivo);   // 200 años es imposible
 }
 ```
+
+Comprobar el dato una vez, al crearlo, y guardar el resultado en un tipo es una costumbre muy de Rust. Se llama _parse, don't validate_ (convierte, no solo compruebes).
 
 Igual que `From` trae `into`, `TryFrom` trae `try_into`.
 

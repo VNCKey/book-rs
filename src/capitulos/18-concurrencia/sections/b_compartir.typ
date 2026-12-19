@@ -46,7 +46,7 @@ El `_` del primer `for` dice que no usamos el número de la vuelta. Cada vuelta 
 
 `Send` y `Sync` son _traits_ que Rust pone solo a los tipos seguros entre hilos. Así es como el compilador detiene el código peligroso: no por magia, sino comprobando _traits_.
 
-== Mandar mensajes: canales
+== Mandar mensajes: canales <pat-canales>
 
 Otra forma de trabajar entre hilos es no compartir nada y *mandarse mensajes*. Un canal tiene dos extremos: uno para enviar y otro para recibir. `mpsc::channel()` crea los dos:
 
@@ -72,4 +72,4 @@ El hilo se queda con `enviar` y manda tres notas. `main` las recibe con un `for`
 
 #salida("Recibida: 7\nRecibida: 9\nRecibida: 5")
 
-`mpsc` significa _multiple producer, single consumer_: varios pueden enviar (con `enviar.clone()`), pero solo uno recibe.
+`mpsc` significa _multiple producer, single consumer_: varios pueden enviar (con `enviar.clone()`), pero solo uno recibe. Repartir así el trabajo, unos producen y otro consume, es un patrón de diseño: _Producer/Consumer_ (productor y consumidor).

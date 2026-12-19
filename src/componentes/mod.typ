@@ -7,3 +7,4 @@
 #import "arbol.typ": *
 #import "codigo.typ": *
 #import "salida.typ": *
+#import "mejor.typ": *

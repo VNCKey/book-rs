@@ -47,6 +47,8 @@ fn ejecutar() -> Result<(), Box<dyn Error>> {
 }
 ```]
 
+Guardar una orden como un valor del enum y decidir después qué hacer con ella es el patrón _Command_.
+
 Con `cargo run -- --help` aparece esto:
 
 #salida("Apunta tus gastos y mira cuánto llevas\n\nUsage: gastos <COMMAND>\n\nCommands:\n  agregar  Apunta un gasto\n  total    Muestra cuánto suma cada categoría\n  help     Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help  Print help")

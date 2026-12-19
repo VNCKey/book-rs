@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_23.typ": entra-y-sale
+#import "/src/figuras/capitulo_24.typ": entra-y-sale
 
 = Un programa completo
 

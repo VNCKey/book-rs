@@ -43,7 +43,7 @@ fn informe<T: Area>(figura: &T) {
 
 Para pedir varios _traits_ a la vez, se unen con `+`: `T: Area + Debug` es «cumple `Area` y también `Debug`».
 
-== Funciones que reciben un _closure_: `Fn`
+== Funciones que reciben un _closure_: `Fn` <pat-strategy>
 
 A `map` y `filter` les das un _closure_. Tus funciones también pueden recibir uno. Hace falta decir qué tipo tiene, y ese tipo es un _trait_: `Fn`.
 
@@ -70,6 +70,8 @@ println!("{:?}", cambiar(&notas, |n| if n < 5 { 5 } else { n }));
 #salida("[8, 5, 10]\n[7, 5, 9]")
 
 La primera regla suma un punto a todos; la segunda sube a 5 a quien no llegó. También vale una función con nombre: si tienes `fn doble(nota: i32) -> i32`, escribe `cambiar(&notas, doble)`, sin paréntesis, porque no la llamas tú: se la das.
+
+Dejar que quien llama elija una parte del trabajo es un patrón de diseño, _Strategy_ (estrategia). `map`, `filter` y `cambiar` lo siguen.
 
 Hay tres _traits_ de esta familia, según lo que el _closure_ hace con las variables que tiene alrededor:
 

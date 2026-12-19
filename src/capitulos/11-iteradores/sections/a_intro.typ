@@ -2,7 +2,7 @@
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_14.typ": siguiente
 
-= Iteradores
+= Iteradores <pat-iterator>
 
 Ya recorres un vector con `for`, valor a valor. Pero ¿cómo sabe `for` cuál es el siguiente valor, y cuándo se acaba? Se lo dice un iterador.
 
@@ -29,3 +29,5 @@ El iterador va con `mut` porque cambia: cada `next()` lo hace avanzar una casill
 #salida("Some(7)\nSome(4)\nSome(9)\nNone")
 
 Eso es lo que hace `for` por dentro: pide `next()` una y otra vez, y cada `Some(valor)` es una vuelta. Cuando llega `None`, el bucle termina. Por eso un `for` nunca se sale del vector.
+
+Recorrer algo sin saber cómo está guardado por dentro es un patrón de diseño clásico, _Iterator_. Rust lo trae dentro del lenguaje: cada `for` lo usa.

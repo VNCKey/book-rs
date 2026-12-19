@@ -27,7 +27,7 @@ Se lee: «*si* `pan` es un `Some`, llama `euros` a lo de dentro y haz esto». Si
 
 Vale para cualquier enum: `if let Pedido::Enviado(numero) = pedido1 { … }`.
 
-== Métodos en un enum
+== Métodos en un enum <pat-state>
 
 Un enum también puede tener un `impl` con sus métodos, igual que un struct:
 
@@ -47,6 +47,8 @@ Lo nuevo es `{ .. }`: «lleva datos, pero aquí no me importan».
 ```rust
 println!("{}", pedido2.ha_llegado());   // true
 ```
+
+Un valor que se comporta distinto según su estado también es un patrón de diseño conocido, _State_ (estado). En otros lenguajes hace falta una clase para cada estado; en Rust, un enum y un `match`.
 
 También puedes ponerle `#[derive(Debug)]` encima para imprimirlo con `{:?}`. Hay más patrones y métodos de `Option` en la #ver-referencia(<ref-enums>).
 

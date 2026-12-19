@@ -102,7 +102,7 @@ fn main() {
 
 Casi siempre usarás `&self`: si solo necesitas leer, no pidas más.
 
-=== Crear libros con `new`
+=== Crear libros con `new` <pat-new>
 
 Escribir todos los campos cada vez que creas un libro cansa. Lo normal es tener una función que lo haga:
 

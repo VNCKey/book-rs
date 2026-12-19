@@ -33,11 +33,11 @@ println!("{} - {} ({})", titulo, autor, año);
 
 #salida("Domina Rust II - Alex Villanueva (2025)")
 
-== Structs con campos sin nombre: _newtype_
+== Structs con campos sin nombre: _newtype_ <pat-newtype>
 
 En 1999, la sonda Mars Climate Orbiter se perdió al llegar a Marte. Un programa daba el empuje de los motores en unidades inglesas y otro la leía como si fueran del sistema métrico. Los dos eran solo números, y nadie notó la diferencia.
 
-Un struct puede tener campos sin nombre: se escriben entre paréntesis, como una tupla, y se leen con `.0`, `.1`… Con un solo campo sirven para darle a un número un tipo propio. Se llama patrón _newtype_ (tipo nuevo):
+Un struct puede tener campos sin nombre: se escriben entre paréntesis, como una tupla, y se leen con `.0`, `.1`… Con un solo campo sirven para darle a un número un tipo propio. Se llama _newtype_ (tipo nuevo), y es un #termino("patron-diseno")[_design pattern_ (patrón de diseño)]: una solución conocida, con nombre propio, a un problema que se repite.
 
 ```rust
 struct Metros(f64);

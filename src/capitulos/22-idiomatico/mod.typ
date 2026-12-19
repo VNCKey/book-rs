@@ -1,0 +1,5 @@
+#include "sections/a_habitos.typ"
+#include "sections/b_escribir.typ"
+#include "sections/c_patrones.typ"
+#include "sections/d_tipos.typ"
+#include "sections/e_resumen.typ"

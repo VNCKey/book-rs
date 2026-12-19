@@ -17,5 +17,6 @@
 #include "17-punteros/mod.typ"
 #include "18-concurrencia/mod.typ"
 #include "19-async/mod.typ"
+#include "22-idiomatico/mod.typ"
 #include "21-proyecto/mod.typ"
 #include "20-conclusion/mod.typ"
