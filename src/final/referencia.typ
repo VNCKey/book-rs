@@ -681,6 +681,30 @@ Todo con Tokio (`cargo add tokio --features full`).
   supplement: [Tabla],
 )
 
+== Programas de terminal <ref-terminal>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs env::args().skip(1)```], [Los argumentos del programa, sin su nombre],
+    [```rs env::var("HOME")```], [Una variable del sistema: `Ok` con su texto o `Err` si no existe],
+    [```rs env::home_dir()```], [La carpeta personal, si la encuentra (`Option<PathBuf>`)],
+    [```rs ruta.join("gastos.txt")```], [Añade un nombre a una ruta, con el separador de tu sistema],
+    [```rs ruta.exists()```], [¿Existe ese archivo o carpeta?],
+    [```rs ruta.display()```], [Para imprimir una ruta con `{}`],
+    [```rs fs::write(ruta, texto)?```], [Guarda el texto y borra lo que había],
+    [```rs OpenOptions::new().append(true).open(ruta)?```], [Abre un archivo para escribir al final],
+    [```rs fs::create_dir_all(ruta)?```], [Crea una carpeta, y las de encima si faltan],
+    [```rs fs::remove_file(ruta)?```], [Borra un archivo],
+    [```rs BufReader::new(archivo).lines()```], [Lee línea a línea, sin cargar entero un archivo enorme],
+    [```rs BufWriter::new(archivo)```], [Junta muchas escrituras pequeñas y las hace de una vez: más rápido],
+    [```rs std::process::exit(2)```], [Termina ya, con ese código de salida],
+  ),
+  caption: [Argumentos, archivos y salida.],
+  supplement: [Tabla],
+)
+
 == Atributos y macros <ref-macros>
 
 #block(sticky: true)[Un *atributo* es una nota para el compilador. Con ```rs #[…]``` habla de lo que viene justo debajo; con ```rs #![…]```, al principio de un archivo, habla del archivo entero.]

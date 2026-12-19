@@ -1,0 +1,6 @@
+#include "sections/a_intro.typ"
+#include "sections/b_ordenes.typ"
+#include "sections/c_archivos.typ"
+#include "sections/d_salidas.typ"
+#include "sections/e_clap.typ"
+#include "sections/f_resumen.typ"
