@@ -200,3 +200,28 @@
       hoja(9.8, 1.4, 4.9, 1.6, [Los dos archivos quedan igual], ("fn main() {", "    println!(\"Hola\");", "}"), borde: kit-importante)
     }))
 }
+
+// Versiones (una cada seis semanas) y ediciones (cada tres años, siempre con una versión)
+#let versiones-ediciones = {
+  import "@preview/cetz:0.3.4": canvas, draw
+  import "kit.typ": codigo, etiqueta, kit-importante, kit-contexto, kit-gris
+  figure(kind: image,
+    caption: [Cada marca pequeña es una versión. Las ediciones llegan siempre con una de ellas.],
+    canvas(length: 1cm, {
+      import draw: *
+      let x(v) = v * 0.14
+      line((x(0), 0), (x(100), 0), stroke: 1.2pt + luma(130))
+      for v in range(0, 101) { line((x(v), -0.1), (x(v), 0.1), stroke: 0.5pt + luma(170)) }
+      for (v, ed) in ((0, "2015"), (31, "2018"), (56, "2021"), (85, "2024")) {
+        line((x(v), 0.1), (x(v), 0.9), stroke: 1.2pt + kit-importante)
+        circle((x(v), 0), radius: 0.1, fill: kit-importante, stroke: none)
+        content((x(v), 1.3), box(fill: kit-importante.lighten(88%), stroke: 1pt + kit-importante, radius: 3pt,
+          inset: (x: 6pt, y: 4pt), text(9.5pt, weight: "bold", fill: kit-importante.darken(25%))[Edición #ed]))
+        content((x(v), -0.6), codigo("1." + str(v), tam: 9pt))
+      }
+      circle((x(100), 0), radius: 0.1, fill: rust-dark, stroke: none)
+      content((x(100), -0.6), codigo("1.100", tam: 9pt))
+      content((x(100), -1.05), etiqueta[hoy])
+      content((x(15.5), -1.05), etiqueta[una versión cada seis semanas])
+    }))
+}

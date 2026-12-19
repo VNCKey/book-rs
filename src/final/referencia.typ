@@ -630,6 +630,21 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
   supplement: [Tabla],
 )
 
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [`rustc --version`], [Muestra la versión de Rust que tienes],
+    [`rustup update`], [Sube tu Rust `stable` a la última versión],
+    [`rustup toolchain list`], [Lista las versiones y canales que tienes instalados],
+    [`rustup toolchain install nightly`], [Instala el canal `nightly`],
+    [`cargo +nightly build`], [Usa ese canal solo para este comando],
+    [`cargo fix --edition`], [Reescribe el código para la edición siguiente. Después cambia `edition` en `Cargo.toml`],
+  ),
+  caption: [Versiones, canales y ediciones. Para entenderlas, mira #link(<versiones>)[«Versión y edición», página #context counter(page).at(<versiones>).first()].],
+  supplement: [Tabla],
+)
+
 == Lifetimes <ref-lifetimes>
 
 #block(sticky: true)[Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.]

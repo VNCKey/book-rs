@@ -53,6 +53,15 @@ Páginas gratuitas para seguir aprendiendo y para consultar. Todas están en ing
   recurso("Refactoring.Guru", "https://refactoring.guru/design-patterns/rust", [Los patrones de diseño clásicos, con dibujos y ejemplos en Rust]),
 )
 
+== Seguir las novedades
+
+#lista(
+  recurso(oficial: true, "Notas de cada versión", "https://github.com/rust-lang/rust/blob/master/RELEASES.md", [Todo lo que cambia en cada versión, ordenado por apartados]),
+  recurso(oficial: true, "Guía de ediciones", "https://doc.rust-lang.org/edition-guide/", [Qué cambia en cada edición y cómo pasar a la siguiente]),
+  recurso(oficial: true, "Cambios de Cargo", "https://doc.rust-lang.org/cargo/CHANGELOG.html", [Lo nuevo de Cargo, versión por versión]),
+  recurso("Rust Changelogs", "https://releases.rs/", [Las notas de cada versión, una página por versión y más fáciles de leer]),
+)
+
 == Comunidad
 
 #lista(

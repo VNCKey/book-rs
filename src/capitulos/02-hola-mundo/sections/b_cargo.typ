@@ -1,7 +1,7 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
 #import "/src/figuras/capitulo_01.typ": camino-ferris
-#import "/src/figuras/capitulo_03.typ": editor-analyzer, quien-revisa, un-formato
+#import "/src/figuras/capitulo_03.typ": editor-analyzer, quien-revisa, un-formato, versiones-ediciones
 
 == De `rustc` a Cargo
 
@@ -76,6 +76,135 @@ Al compilar, Cargo crea dos cosas que tú no escribiste:
 
 - *`Cargo.lock`*: anota la versión exacta de cada librería que usas, para que otra persona compile lo mismo que tú. No lo edites a mano: Cargo se encarga.
 - *`target/`*: la carpeta donde van los ejecutables y los archivos temporales. Puede pesar varios GB; bórrala con `cargo clean` cuando quieras. Nunca se sube a Git: Cargo ya la excluye en `.gitignore`.
+
+== Versión y edición: no son lo mismo <versiones>
+
+En `Cargo.toml` viste `edition = "2024"`, pero tu Rust tiene otro número. ¿Cuál es cuál? Pregúntaselo a `rustc`:
+
+#block(breakable: false)[
+```bash
+rustc --version
+```
+
+#salida("rustc 1.100.1 (20ddd0171 2026-11-25)")
+]
+
+El tuyo tendrá otros números. `1.100.1` es la *versión* de Rust: el `100` sube cada seis semanas, y el último número solo sube cuando hace falta arreglar un fallo. Entre paréntesis van el identificador interno de esa compilación y su fecha.
+
+La #termino("edicion")[*edición*] es otra cosa. Son las reglas del lenguaje con las que escribes tu proyecto:
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    [], [Versión], [Edición],
+    [Qué es], [El compilador y Cargo: la herramienta], [Las reglas del lenguaje: cómo escribes],
+    [Cada cuánto], [Cada seis semanas], [Cada tres años, más o menos],
+    [Quién la elige], [Tú, al instalar o actualizar], [Cada proyecto, en `Cargo.toml`],
+    [Ejemplo], [`1.100`], [`2024`],
+    [Al subir], [Todo lo que compilaba sigue compilando], [Puede pedirte cambios pequeños],
+  ),
+  caption: [Versión frente a edición.],
+  supplement: [Tabla],
+)
+
+#versiones-ediciones
+
+Las ediciones salen siempre con una versión: la edición 2024 llegó con la versión 1.85, así que necesitas esa versión o una más nueva para usarla.
+
+=== ¿Para qué sirven las ediciones?
+
+A veces, mejorar Rust exige un cambio que rompería programas viejos. Por ejemplo, en la edición 2024 `gen` pasó a ser una palabra reservada: Rust la guarda para algo que traerá más adelante. Quien tuviera una variable llamada `gen` vería que su programa deja de compilar al actualizar.
+
+Para evitarlo, esos cambios solo se activan en una edición nueva, y *cada proyecto elige la suya*. Es como una reforma ortográfica: los textos de antes se siguen entendiendo, y cada autor decide con qué ortografía escribe.
+
+#en-archivo("src/main.rs")[```rust
+fn main() {
+    let gen = 5;
+    println!("{gen}");
+}
+```]
+
+#block(sticky: true)[Con `edition = "2021"` compila. Con `edition = "2024"`, el compilador dice:]
+
+#salida("error: expected identifier, found reserved keyword `gen`\n --> src/main.rs:2:9\n  |\n2 |     let gen = 5;\n  |         ^^^ expected identifier, found reserved keyword\n  |\nhelp: escape `gen` to use it as an identifier\n  |\n2 |     let r#gen = 5;\n  |         ++",
+  colores: ("1": rgb("#e05353"), "4": rgb("#e2623f"), "6": rgb("#53e055"), "8": rgb("#53e055")))
+
+Es un mensaje como el de antes: el `^^^` marca el problema y el `help` con `++` dice qué añadir. `r#gen` (_raw identifier_, identificador en crudo) deja usar como nombre una palabra reservada.
+
+Y las ediciones se llevan bien entre sí. Una librería escrita en 2021 puede usarse desde un proyecto 2024, aunque tenga una función llamada `gen`:
+
+```rust
+fn main() {
+    println!("{}", vieja::r#gen());
+}
+```
+
+#salida("7")
+
+=== Cambiar de edición
+
+Cuando salga una edición nueva no estás obligado a cambiar. Si quieres hacerlo, Cargo te ayuda:
+
+```bash
+cargo fix --edition
+```
+
+Ese comando reescribe lo que cambia (en el ejemplo, `let gen` pasó a `let r#gen`). Después cambias `edition` a mano en `Cargo.toml` y compilas. Antes, guarda tus cambios en Git: si no hay Git, Cargo se niega.
+
+=== Canales: `stable`, `beta` y `nightly`
+
+#block(sticky: true)[Rust se publica por tres canales. Casi siempre usarás el primero:]
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Canal], [Qué es], [Cada cuánto],
+    [`stable`], [La versión normal. Es la que instalaste], [Cada seis semanas],
+    [`beta`], [La que será `stable` en seis semanas. Sirve para probar tu proyecto antes], [Cada seis semanas],
+    [`nightly`], [La del día. Tiene cosas experimentales que aún no son oficiales], [Cada noche],
+  ),
+  caption: [Los tres canales de Rust.],
+  supplement: [Tabla],
+)
+
+Algunas herramientas necesitan `nightly`. Se instala con `rustup toolchain install nightly`, y se usa solo cuando lo pides, con un `+` delante: `cargo +nightly build`. El resto del tiempo, tu proyecto sigue en `stable`.
+
+=== Cómo enterarte de las novedades
+
+Rust cambia poco a poco, y este libro tiene fecha: está escrito con Rust 1.100 y la edición 2024, a finales de 2026. Para saber qué cambió desde entonces, o si un ejemplo de otro sitio es antiguo, mira estas páginas:
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Dónde], [Qué vas a encontrar],
+    [#link("https://blog.rust-lang.org/")[Blog de Rust]], [Un anuncio por versión, corto y con lo más importante. Empieza aquí],
+    [#link("https://github.com/rust-lang/rust/blob/master/RELEASES.md")[`RELEASES.md`]], [Las notas completas de cada versión, con un enlace a cada cambio. Es largo: busca tu versión],
+    [#link("https://doc.rust-lang.org/edition-guide/")[Guía de ediciones]], [Qué cambia en cada edición y cómo pasar de una a otra],
+    [#link("https://doc.rust-lang.org/cargo/CHANGELOG.html")[Cambios de Cargo]], [Lo mismo, pero solo de Cargo],
+  ),
+  caption: [Dónde mirar cuando sale una versión nueva.],
+  supplement: [Tabla],
+)
+
+Las notas completas están en inglés y siempre tienen los mismos apartados:
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Apartado], [Qué cuenta], [¿Lo miro?],
+    [_Language_], [Lo que puedes escribir de otra forma], [Sí],
+    [_Stabilized APIs_], [Funciones nuevas, ya listas para usar], [Sí],
+    [_Cargo_], [Cambios en Cargo], [Sí],
+    [_Libraries_ y _Compiler_], [Cambios por dentro de la biblioteca y del compilador], [Si te interesa],
+    [_Compatibility Notes_], [Lo único que podría romper algo tuyo], [Sí, primero],
+  ),
+  caption: [Los apartados de las notas de una versión.],
+  supplement: [Tabla],
+)
+
+#pruebalo[
+  Escribe `rustc --version` y `rustup toolchain list`. ¿Qué versión tienes? Después abre el `Cargo.toml` de uno de tus proyectos: ¿qué edición usa?
+]
 
 == Los comandos de todos los días
 
