@@ -616,6 +616,20 @@ Convertir un texto en número (```rs "42".parse::<i32>()```) devuelve un `Result
   supplement: [Tabla],
 )
 
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [`cargo fmt --check`], [Dice si falta ordenar algo, sin cambiar los archivos],
+    [`cargo clippy --fix`], [Aplica los arreglos que Clippy puede hacer solo. Guarda antes tus cambios en git: si no, se niega],
+    [`cargo clippy -- -D warnings`], [Trata los avisos como errores: si hay uno, falla],
+    [```rs #[allow(clippy::println_empty_string)]```], [Encima de una función: calla ese aviso, solo ahí],
+    [`rustc --explain E0384`], [Explica a fondo un error del compilador],
+  ),
+  caption: [Formato, Clippy y errores.],
+  supplement: [Tabla],
+)
+
 == Lifetimes <ref-lifetimes>
 
 #block(sticky: true)[Rust pone los _lifetimes_ por ti siguiendo tres reglas. Si después de aplicarlas el resultado sigue sin _lifetime_, hay que escribirlo.]
@@ -727,6 +741,21 @@ Todo con Tokio (`cargo add tokio --features full`).
     [`reqwest`], [Librería para pedir páginas web y datos de internet con `async`],
   ),
   caption: [Más herramientas para _async_.],
+  supplement: [Tabla],
+)
+
+== Unsafe <ref-unsafe>
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    [Escribes], [Qué hace],
+    [```rs unsafe { … }```], [Permite dentro lo que el compilador no puede comprobar. Los préstamos se comprueban igual],
+    [```rs let p = &raw const edad;```], [Crea un _raw pointer_. Es seguro; seguirlo, con `*p`, necesita `unsafe`],
+    [```rs // SAFETY: …```], [Encima del bloque: explica por qué es correcto],
+    [```rs #![forbid(unsafe_code)]```], [Al principio de `main.rs` o `lib.rs`: prohíbe `unsafe` en todo el _crate_],
+  ),
+  caption: [Lo básico de `unsafe`.],
   supplement: [Tabla],
 )
 
