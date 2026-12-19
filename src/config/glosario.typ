@@ -53,6 +53,8 @@
   (key: "target", short: "target", description: [_Objetivo_. El destino para el que el compilador traduce tu programa: un procesador y un sistema, como Linux en Intel/AMD, Android en ARM o la web con WebAssembly.]),
   (key: "utf8", short: "UTF-8", description: [La forma de guardar el texto en bytes que usa Rust: cada símbolo ocupa de 1 a 4 bytes, según lo necesite.]),
   (key: "unicode", short: "Unicode", description: [La lista mundial que le da un número a cada símbolo de todos los idiomas, emojis incluidos. La `A` es el 65; el 🦀, el 129 408.]),
+  (key: "drop", short: "Drop", description: [_Soltar_. El _trait_ con lo que un valor hace justo antes de borrarse. La función `drop(valor)` lo borra ya.]),
+  (key: "raii", short: "RAII", description: [_Resource Acquisition Is Initialization_. Lo que abres (un archivo, una conexión) va unido a un dueño, y se cierra solo cuando el dueño termina.]),
   (key: "argumento", short: "argumento", description: [Lo que escribes detrás del nombre de un programa para decirle qué hacer. En `cargo run`, `run` es un argumento.]),
   (key: "cli", short: "CLI", description: [_Command line interface_, interfaz de línea de comandos. Un programa que se usa escribiendo en la terminal, como `cargo` o `git`.]),
   (key: "codigo-salida", short: "código de salida", description: [_Exit code_. Número que deja un programa al terminar: 0 si todo fue bien, otro si algo falló.]),

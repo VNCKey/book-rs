@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_20.typ": box-en-heap, tamano-infinito
+#import "/src/figuras/capitulo_20.typ": box-en-heap, tamano-infinito, figuras-dyn
 
 == `Box`: un valor en el heap
 
@@ -49,7 +49,33 @@ let lista = Lista::Nodo(1, Box::new(Lista::Nodo(2, Box::new(Lista::Vacia))));
 
 Así se construyen los árboles, los menús con submenús o las carpetas dentro de carpetas: cosas que tienen dentro más cosas de su mismo tipo.
 
-`Box` también sirve para guardar en un vector tipos distintos que cumplen un mismo _trait_, como un `Circulo` y un `Rectangulo` que cumplen `Area`. Está en la #ver-referencia(<ref-traits>).
+=== Tipos distintos en un mismo vector: `dyn`
+
+Un vector guarda valores de *un solo tipo*. `Circulo` y `Rectangulo` cumplen el _trait_ `Area`, es decir, los dos tienen un método `area`. Aun así son tipos distintos, y `vec![circulo, rectangulo]` no compila: #raw("expected `Circulo`, found `Rectangulo`"). Además, no ocupan lo mismo: uno guarda un número y el otro, dos.
+
+La solución es poner cada figura en su `Box`:
+
+```rust
+let figuras: Vec<Box<dyn Area>> = vec![
+    Box::new(Circulo { radio: 2.0 }),
+    Box::new(Rectangulo { ancho: 3.0, alto: 4.0 }),
+];
+
+for figura in &figuras {
+    println!("Área: {}", figura.area());
+}
+```
+
+#termino("dyn")[`dyn`] `Area` quiere decir «algún tipo que cumple `Area`; cuál, se sabrá al ejecutar» (_dyn_ viene de _dynamic_, dinámico). En el vector solo hay cajas, todas del mismo tamaño:
+
+#figuras-dyn
+
+#salida("Área: 12.56\nÁrea: 12")
+
+En cada vuelta, el programa mira qué figura hay en la caja y llama a *su* `area`. ¿Cuándo usar `dyn` y cuándo `impl`?
+
+- `&impl Area`: el tipo se conoce *al compilar*. Es lo más rápido, y lo normal.
+- `Box<dyn Area>`: el tipo se conoce *al ejecutar*. Es para mezclar tipos distintos; a cambio, cada llamada cuesta un poco más.
 
 === Cualquier error: `Box<dyn Error>`
 
@@ -72,7 +98,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
-`fs::read_to_string` lee un archivo entero y te da su texto. Todos los errores de la biblioteca cumplen el _trait_ `Error`, y #termino("dyn")[`dyn`] `Error` quiere decir «algún tipo que cumple `Error`; cuál, se sabrá al ejecutar» (_dyn_ viene de _dynamic_, dinámico). Como cada error ocupa distinto, va en un `Box`, que siempre ocupa lo mismo: una dirección. El `?` mete cualquier error en la caja solo.
+`fs::read_to_string` lee un archivo entero y te da su texto. Todos los errores de la biblioteca cumplen el _trait_ `Error`, y `dyn Error` es «algún tipo que cumple `Error`». Como cada error ocupa distinto, va en un `Box`, que siempre ocupa lo mismo: una dirección. El `?` mete cualquier error en la caja solo.
 
 Si el archivo dice «treinta», o si no existe:
 

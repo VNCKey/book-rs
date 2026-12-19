@@ -9,6 +9,7 @@
     columns: (1fr, auto),
     [Si quieres…], [Usa],
     [Guardar un valor en el heap, o un tipo que se contiene a sí mismo], [`Box<T>`],
+    [Tipos distintos en un mismo vector], [`Vec<Box<dyn Area>>`],
     [Que un valor tenga varios dueños, solo para leer], [`Rc<T>`],
     [Que varios dueños puedan cambiarlo], [`Rc<RefCell<T>>`],
     [Lo mismo, pero entre hilos], [`Arc<T>` y `Mutex<T>`],
@@ -31,9 +32,9 @@ Otros punteros (`Weak`, para que dos `Rc` no se apunten en círculo y nunca se b
 ]
 
 #ya-sabes[
-  Un _smart pointer_ apunta a un valor y además hace algo más, como borrarlo al terminar. `Box` guarda un valor en el heap y permite tipos que se contienen a sí mismos. `Rc` da varios dueños a un valor y lo borra cuando la cuenta llega a 0; solo deja leer. `RefCell` deja cambiar un valor compartido con `borrow_mut()`, pero revisa las reglas mientras el programa funciona: si las rompes, pánico.
+  Un _smart pointer_ apunta a un valor y además hace algo más, como borrarlo al terminar. `Box` guarda un valor en el heap y permite tipos que se contienen a sí mismos; con `dyn`, tipos distintos en un mismo vector. `Drop` es lo que pasa justo antes de borrar un valor. `Rc` da varios dueños a un valor y lo borra cuando la cuenta llega a 0; solo deja leer. `RefCell` deja cambiar un valor compartido con `borrow_mut()`, pero revisa las reglas mientras el programa funciona: si las rompes, pánico.
 ]
 
 #v(1fr)
 
-#camino-ferris([Box], [Tipos recursivos], [Rc], [RefCell], [Cuál usar])
+#camino-ferris([Box], [dyn], [Drop], [Rc], [RefCell], [Cuál usar])

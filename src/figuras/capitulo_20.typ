@@ -81,3 +81,42 @@
     draw.content((6.7, 1.25), text(9.5pt, font: kit-mono, weight: "bold", fill: rust-dark, "\"tortilla\""))
     pestana(5.35, 1.55, "dueños: 3", dueno, ancho: 1.4)
   }))
+
+// Un vector de Box<dyn Area>: casillas iguales que apuntan a figuras de distinto tamaño
+#let figuras-dyn = figure(kind: image,
+  caption: [Las casillas del vector son iguales. Cada una apunta a su figura, que ocupa lo que necesite.],
+  canvas(length: 1.1cm, {
+    import draw: *
+    content((0.95, 2.3), codigo("figuras", tam: 10pt, color: dueno))
+    for (i, y) in (1.25, 0.15).enumerate() {
+      rect((0, y), (1.9, y + 0.75), fill: white, stroke: 1pt + dueno, radius: 0.05)
+      content((0.8, y + 0.375), codigo("Box", tam: 9.5pt))
+      circle((1.9, y + 0.375), radius: 0.06, fill: dueno, stroke: none)
+      flecha-c((1.9, y + 0.375), (3.55, y + 0.375), dueno)
+    }
+    circle((4.2, 1.625), radius: 0.4, fill: kit-dato.lighten(75%), stroke: 1pt + kit-dato)
+    content((5.0, 1.625), anchor: "west", codigo("Circulo { radio: 2.0 }", tam: 9pt))
+    rect((3.65, 0.2), (4.75, 0.85), fill: kit-dato.lighten(75%), stroke: 1pt + kit-dato)
+    content((5.0, 0.525), anchor: "west", codigo("Rectangulo { ancho: 3.0, alto: 4.0 }", tam: 9pt))
+  }))
+
+// Orden de drop: la vida de cada puerta es una barra; la última en abrirse se cierra primero
+#let orden-drop = figure(kind: image,
+  caption: [La vida de cada puerta. `_sala` se abre después y se cierra antes: queda siempre dentro de la vida de `_cocina`.],
+  canvas(length: 1cm, {
+    import draw: *
+    let barra(x0, x1, y, nombre, color, n) = {
+      rect((x0, y), (x1, y + 0.6), fill: color.lighten(80%), stroke: 1pt + color, radius: 0.08)
+      content(((x0 + x1) / 2, y + 0.3), codigo(nombre, tam: 9.5pt))
+      circle((x1, y + 0.3), radius: 0.2, fill: kit-importante, stroke: none)
+      content((x1, y + 0.3), text(8.5pt, weight: "bold", fill: white, str(n)))
+    }
+    barra(0, 10.4, 1.0, "_cocina", kit-dato, 2)
+    barra(2.2, 8.6, 0, "_sala", dueno, 1)
+    // final de main
+    line((7.6, -0.35), (7.6, 2.0), stroke: (paint: kit-contexto, thickness: 0.9pt, dash: "dashed"))
+    content((7.6, 2.2), etiqueta[fin de `main`])
+    content((9.5, -0.65), etiqueta(color: kit-importante)[orden de `drop`])
+    line((0, -0.4), (10.4, -0.4), stroke: 0.9pt + luma(170), mark: (end: ">", fill: luma(170), scale: 0.7))
+    content((0, -0.65), anchor: "west", etiqueta[tiempo])
+  }))

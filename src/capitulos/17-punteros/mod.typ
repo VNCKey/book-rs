@@ -1,5 +1,6 @@
 #include "sections/a_intro.typ"
 #include "sections/b_box.typ"
+#include "sections/bb_drop.typ"
 #include "sections/c_rc.typ"
 #include "sections/d_refcell.typ"
 #include "sections/e_resumen.typ"

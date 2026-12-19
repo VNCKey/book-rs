@@ -42,3 +42,47 @@ fn informe<T: Area>(figura: &T) {
 `T: Area` es una condición sobre el hueco: «`T` puede ser cualquier tipo que cumpla `Area`». Es lo mismo que `T: PartialOrd` en `mayor`. Usa la forma corta cuando puedas; la larga sirve, por ejemplo, para pedir que dos parámetros sean del *mismo* tipo (`a: &T, b: &T`).
 
 Para pedir varios _traits_ a la vez, se unen con `+`: `T: Area + Debug` es «cumple `Area` y también `Debug`».
+
+== Funciones que reciben un _closure_: `Fn`
+
+A `map` y `filter` les das un _closure_. Tus funciones también pueden recibir uno. Hace falta decir qué tipo tiene, y ese tipo es un _trait_: `Fn`.
+
+```rust
+fn cambiar(notas: &[i32], regla: impl Fn(i32) -> i32) -> Vec<i32> {
+    let mut nuevas = Vec::new();
+    for nota in notas {
+        nuevas.push(regla(*nota));
+    }
+    nuevas
+}
+```
+
+`impl Fn(i32) -> i32` se lee «cualquier cosa que se pueda llamar con un `i32` y devuelva otro `i32`». Dentro, `regla` se usa como una función más. `cambiar` recorre las notas; *qué hacer con cada una* lo decides al llamarla:
+
+```rust
+let notas = [7, 4, 9];
+let extra = 1;
+
+println!("{:?}", cambiar(&notas, |n| n + extra));
+println!("{:?}", cambiar(&notas, |n| if n < 5 { 5 } else { n }));
+```
+
+#salida("[8, 5, 10]\n[7, 5, 9]")
+
+La primera regla suma un punto a todos; la segunda sube a 5 a quien no llegó. También vale una función con nombre: si tienes `fn doble(nota: i32) -> i32`, escribe `cambiar(&notas, doble)`, sin paréntesis, porque no la llamas tú: se la das.
+
+Hay tres _traits_ de esta familia, según lo que el _closure_ hace con las variables que tiene alrededor:
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto),
+    [Trait], [Qué hace con lo de alrededor], [Se llama],
+    [`Fn`], [Solo lo lee], [las veces que quieras],
+    [`FnMut`], [Lo cambia, por ejemplo una cuenta], [las veces que quieras],
+    [`FnOnce`], [Se lo puede quedar], [una sola vez],
+  ),
+  caption: [Los tres _traits_ de los _closures_.],
+  supplement: [Tabla],
+)
+
+Empieza por `Fn`. Si tu _closure_ necesita cambiar algo, el compilador te lo dice: #raw("change this to accept `FnMut` instead of `Fn`").

@@ -27,7 +27,21 @@ fn main() {
 
 #varios-duenos
 
-Cuando un dueño termina, la cuenta baja en 1. Cuando llega a 0, el último en irse borra el texto. Nadie tiene que acordarse de hacerlo.
+Cuando un dueño termina, la cuenta baja en 1. Cuando llega a 0, el último en irse borra el valor. Con una `Puerta`, que avisa al cerrarse, se ve el momento exacto:
+
+```rust
+let sala = Rc::new(Puerta(String::from("la sala")));
+let ana = Rc::clone(&sala);
+
+drop(sala);
+println!("Ana sigue dentro");
+drop(ana);
+println!("Ya no queda nadie");
+```
+
+#salida("Ana sigue dentro\nSe cierra la puerta de la sala\nYa no queda nadie")
+
+El primer `drop` solo baja la cuenta de 2 a 1. El segundo la deja en 0, y entonces se cierra la puerta.
 
 #error-comun[
   #raw("cannot borrow data in an `Rc` as mutable") \
