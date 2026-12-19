@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_24.typ": dos-canales
+#import "/src/figuras/capitulo_25.typ": dos-canales
 
 == Responder: stdout, stderr y el código de salida
 

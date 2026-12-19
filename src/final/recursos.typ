@@ -49,6 +49,7 @@ Páginas gratuitas para seguir aprendiendo y para consultar. Todas están en ing
   recurso(oficial: true, "Opciones de rustfmt", "https://rust-lang.github.io/rustfmt/", [Lo que se puede cambiar en `rustfmt.toml`]),
   recurso(oficial: true, "Rust API Guidelines", "https://rust-lang.github.io/api-guidelines/", [Consejos para nombrar y diseñar una librería que otros usarán]),
   recurso("Rust Design Patterns", "https://rust-unofficial.github.io/patterns/", [Costumbres, patrones y errores frecuentes, reunidos por la comunidad]),
+  recurso("Effective Rust", "https://effective-rust.com/", [35 consejos cortos para pasar de saber Rust a escribirlo bien]),
   recurso("Refactoring.Guru", "https://refactoring.guru/design-patterns/rust", [Los patrones de diseño clásicos, con dibujos y ejemplos en Rust]),
 )
 

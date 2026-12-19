@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_23.typ": estados-puerta, tabla-patrones
+#import "/src/figuras/capitulo_24.typ": estados-puerta, tabla-patrones
 
 == Patrones idiomáticos de Rust
 

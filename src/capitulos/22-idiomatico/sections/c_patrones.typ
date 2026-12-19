@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_23.typ": tabla-patrones
+#import "/src/figuras/capitulo_24.typ": tabla-patrones
 
 == Patrones clásicos, adaptados a Rust
 

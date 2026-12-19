@@ -1,6 +1,6 @@
 #import "/src/config/global.typ": *
 #import "/src/componentes/mod.typ": *
-#import "/src/figuras/capitulo_23.typ": acepta-mas
+#import "/src/figuras/capitulo_24.typ": acepta-mas
 
 == Escribir como un _rustacean_
 
