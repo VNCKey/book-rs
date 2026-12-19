@@ -57,6 +57,7 @@ También tiene un coste, y conviene saberlo desde el principio. Al principio cue
     - *Aparatos pequeños.* El programa que va dentro de un reloj inteligente, un sensor o un coche. A esto se le llama software _embebido_.
     - *Programas para tu computadora.* Desde herramientas que se usan escribiendo comandos hasta aplicaciones con ventanas y botones.
     - *Videojuegos.*
+    - *Dentro del navegador.* Rust se puede compilar a #termino("webassembly")[_WebAssembly_], y así corre dentro de una página web, a buena velocidad.
     - *El corazón de los sistemas operativos.* Android y Linux ya tienen partes escritas en Rust, como verás enseguida.
   ],
   image("/src/assets/mainlogo.jpg", width: 100%),

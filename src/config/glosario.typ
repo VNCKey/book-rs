@@ -58,6 +58,7 @@
   (key: "unsafe", short: "unsafe", description: [_No seguro_. Marca el código que el compilador no puede comprobar; quien lo escribe responde de que es correcto.]),
   (key: "raw-pointer", short: "raw pointer", description: [_Puntero en crudo_. Una dirección de memoria sin garantías, como las de C. Crearlo es seguro; seguirlo necesita `unsafe`.]),
   (key: "ub", short: "undefined behavior", description: [_Comportamiento indefinido_. Lo que pasa cuando un programa rompe las reglas de la memoria: cualquier cosa, incluso parecer que funciona.]),
+  (key: "webassembly", short: "WebAssembly", description: [Un formato de programa que los navegadores saben ejecutar a gran velocidad. Rust y otros lenguajes se pueden compilar a él.]),
   (key: "rustacean", short: "rustacean", description: [Persona que programa en Rust. Viene de _crustacean_, crustáceo: la mascota de Rust es Ferris, un cangrejo.]),
   (key: "idiomatico", short: "idiomatic", description: [_Idiomático_. Código que sigue las costumbres de quienes dominan el lenguaje, no solo código que funciona.]),
   (key: "patron-diseno", short: "design pattern", description: [_Patrón de diseño_. Solución conocida, con nombre, a un problema que se repite al programar.]),
