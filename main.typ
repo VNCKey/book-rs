@@ -26,6 +26,7 @@
 
 #include "/src/final/glosario.typ"
 #include "/src/final/referencia.typ"
+#include "/src/final/recursos.typ"
 
 #pagebreak(weak: true)
 #bibliography("/refs.bib")
